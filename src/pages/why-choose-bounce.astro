@@ -1,7 +1,14 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import '../styles/webflow/pages/661ee7e37d14c8bf6a15bdac.87828c571.css';
-import MainWrapper from '../components/pages/why-choose-bounce/01-MainWrapper.astro';
+import HomeHero from '../components/pages/why-choose-bounce/01-HomeHero.astro';
+import LogoBanner from '../components/pages/why-choose-bounce/02-LogoBanner.astro';
+import QuestionFlow from '../components/pages/why-choose-bounce/03-QuestionFlow.astro';
+import ManifestoPreview from '../components/pages/why-choose-bounce/04-ManifestoPreview.astro';
+import AwardsWinningResearchers from '../components/pages/why-choose-bounce/05-AwardsWinningResearchers.astro';
+import Faq from '../components/pages/why-choose-bounce/06-Faq.astro';
+import CaseStudyList from '../components/pages/why-choose-bounce/07-CaseStudyList.astro';
+import BookDemoForm from '../components/shared/BookDemoForm.astro';
 const seo = {
   "title": "Why Choose Bounce",
   "description": "We are the insights platform for progressive brand leaders, combining deep expert consultancy with advanced technology.",
@@ -11,5 +18,12 @@ const seo = {
 };
 ---
 <BaseLayout seo={seo} gsap>
-  <MainWrapper />
+  <HomeHero />
+  <LogoBanner />
+  <QuestionFlow />
+  <ManifestoPreview />
+  <AwardsWinningResearchers />
+  <Faq />
+  <CaseStudyList />
+  <BookDemoForm />
 </BaseLayout>

@@ -1,7 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import '../../styles/webflow/pages/6645f753713bc3bee80605c0.274e2e3b5.css';
-import MainWrapper from '../../components/pages/legal-client-privacy-policy/01-MainWrapper.astro';
+import HomeHero from '../../components/pages/legal-client-privacy-policy/01-HomeHero.astro';
+import LegalDocument from '../../components/pages/legal-client-privacy-policy/02-LegalDocument.astro';
 const seo = {
   "title": "Client Privacy Policy",
   "ogTitle": "Client Privacy Policy",
@@ -9,5 +10,6 @@ const seo = {
 };
 ---
 <BaseLayout seo={seo}>
-  <MainWrapper />
+  <HomeHero />
+  <LegalDocument />
 </BaseLayout>

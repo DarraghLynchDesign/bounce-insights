@@ -64,7 +64,9 @@ const SITEWIDE_MARKERS = [
   'Footer-Newsletter-Form-Hubspot',
   'w-mod-',
 ];
-const isSitewide = (code) => SITEWIDE_MARKERS.some((m) => code.includes(m));
+// Code that is broken on the live site (e.g. jQuery written with typographic quotes) and is dropped.
+const BROKEN_MARKERS = ['.form_field-select-item'];
+const isSitewide = (code) => SITEWIDE_MARKERS.some((m) => code.includes(m)) || BROKEN_MARKERS.some((m) => code.includes(m));
 
 function pageSeo($) {
   const meta = (sel) => $(sel).attr('content') || undefined;
@@ -106,6 +108,7 @@ for (const page of PAGES) {
 
   // Page body: sections inside <main>, or page-wrapper children minus chrome
   let $main = $('main.main-wrapper').first();
+  if (!$main.length) $main = $('.page-wrapper > .main-wrapper').first();
   if (!$main.length) $main = $('main').first();
   const $sections = $main.length
     ? $main.children()

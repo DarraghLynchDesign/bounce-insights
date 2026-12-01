@@ -47,7 +47,9 @@ export const getTestimonials = () => fetchOr<Testimonial[]>(Q.testimonials, {}, 
 export const getClients = () => fetchOr<Client[]>(Q.clients, {}, () => seedClients as Client[]);
 export const getIndustries = () => fetchOr<Industry[]>(Q.industries, {}, () => seedIndustries as Industry[]);
 export const getPostCategories = () =>
-  fetchOr<PostCategory[]>(Q.postCategories, {}, () => seedPostCategories as PostCategory[]);
+  fetchOr<PostCategory[]>(Q.postCategories, {}, () =>
+    [...(seedPostCategories as PostCategory[])].sort((a, b) => a.name.localeCompare(b.name)),
+  );
 
 export const getPosts = (type: PostType) =>
   fetchOr<Post[]>(Q.posts, { type }, () =>

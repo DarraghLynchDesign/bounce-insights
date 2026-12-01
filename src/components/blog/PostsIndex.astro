@@ -1,0 +1,29 @@
+---
+// Blog / guides index (ported from Webflow blog.html), rendered from CMS posts.
+import PostCard from '../cards/PostCard.astro';
+import { getPosts, getPostCategories } from '../../lib/cms';
+import type { PostType } from '../../lib/types';
+interface Props { type: PostType; heading: string; intro: string }
+const { type, heading, intro } = Astro.props;
+const posts = await getPosts(type);
+const categories = await getPostCategories();
+const featured = posts.filter((p) => p.featured);
+const rest = posts.filter((p) => !p.featured);
+---
+<header class="section_posts"><div class="padding-global"><div class="container-large"><div class="padding-section-large"><div class="max-width-large"><h1>{heading}</h1><div class="spacer-small"></div><p class="text-size-medium text-color-secondary">{intro}</p></div><div class="spacer-xxlarge"></div><div class="posts_component"><div id="w-node-_06bdcc5e-073d-db69-524e-389c3eecda02-935b9f9f" class="posts_category-menu w-form"><form data-post-filter onsubmit="return false"><div class="posts_category-heading"><label class="posts_menu-link fs-cmsfilter_active w-radio"><input type="radio" name="Categories" class="w-form-formradioinput posts_menu-radio w-radio-input" checked value=""><span class="radio-button-label w-form-label">All Categories</span></label><div class="w-dyn-list"><div role="list" class="posts_menu-list w-dyn-items">{categories.map((cat) => (<div role="listitem" class="posts_menu-item w-dyn-item"><label class="posts_menu-link w-radio"><input type="radio" name="Categories" value={cat.slug} class="w-form-formradioinput posts_menu-radio w-radio-input" /><span class="posts_radio-label w-form-label">{cat.name}</span></label></div>))}</div></div></div></form><div class="w-form-done"><div>Thank you! Your submission has been received!</div></div><div class="w-form-fail"><div>Oops! Something went wrong while submitting the form.</div></div></div><div id="w-node-bc72507d-f81a-7540-5b56-cc00fdcce021-935b9f9f" class="posts_blog-posts"><div class="posts_featured-list-wrapper"><div class="w-dyn-list"><div role="list" class="posts_featured-list w-dyn-items">{featured.map((post) => <PostCard post={post} featured />)}</div></div></div><div class="posts_list-wrapper"><div class="w-dyn-list"><div role="list" class="posts_list w-dyn-items">{rest.map((post) => <PostCard post={post} />)}</div></div></div></div></div></div></div></div></header>
+
+<script>
+  // Category filter (replaces Finsweet CMS Filter)
+  document.querySelectorAll<HTMLFormElement>('form[data-post-filter]').forEach((form) => {
+    const root = form.closest('.posts_component') ?? document;
+    form.addEventListener('change', () => {
+      const value = (new FormData(form).get('Categories') as string) || '';
+      form.querySelectorAll('.posts_menu-link').forEach((l) =>
+        l.classList.toggle('fs-cmsfilter_active', (l.querySelector('input') as HTMLInputElement).checked),
+      );
+      root.querySelectorAll<HTMLElement>('[data-category]').forEach((item) => {
+        item.style.display = !value || item.dataset.category === value ? '' : 'none';
+      });
+    });
+  });
+</script>

@@ -30,7 +30,6 @@ export interface Testimonial {
   isBounceStaff?: boolean;
 }
 
-export type TeamGroup = 'executive' | 'board' | 'advisor' | 'team';
 export interface TeamMember {
   _id: string;
   name: string;
@@ -39,7 +38,9 @@ export interface TeamMember {
   headshot: Image | null;
   linkedin: string | null;
   x: string | null;
-  group: TeamGroup;
+  onExecutiveTeam: boolean;
+  onBoard: boolean;
+  seniorAdvisor: boolean;
   order: number;
 }
 
@@ -61,6 +62,7 @@ export interface Post {
   mainImage: (Image & { title?: string }) | null;
   featured: boolean;
   publishedAt: string;
+  updatedAt?: string;
   bodyHtml?: string;
   body?: unknown;
   seo?: Seo;

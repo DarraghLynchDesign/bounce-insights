@@ -1,0 +1,32 @@
+---
+// Ported from Webflow: about-us.html (section_cta-future)
+---
+<section class="section_cta-future"><div class="padding-global"><div class="container-large"><div class="padding-section-large"><div class="text-align-center"><div class="max-width-large align-center"><h2>Become a part of our future</h2><div class="spacer-small"></div><p class="text-size-medium text-color-secondary">We are on the lookout for top talent.</p></div></div><div class="spacer-xxlarge"></div><div class="w-layout-grid cta-future_component"><div class="cta-future_row"><a href="https://careers.bounceinsights.com/jobs" class="cta-future_card w-inline-block"><div id="w-node-_17acee47-4d00-5e12-ef6a-cd4a10715e78-192cacc3" class="cta-future_image-wrapper"><div class="cta-future_overlay"></div><img srcset="/assets/img/6a9fd298983dc258ee8d4b7b_bounce-team-sep-2026-400w.webp 400w, /assets/img/6a9fd298983dc258ee8d4b7b_bounce-team-sep-2026-800w.webp 800w, /assets/img/6a9fd298983dc258ee8d4b7b_bounce-team-sep-2026-1600w.webp 1600w, /assets/img/6a9fd298983dc258ee8d4b7b_bounce-team-sep-2026-2000w.webp 2000w" sizes="100vw" src="/assets/img/6a9fd298983dc258ee8d4b7b_bounce-team-sep-2026-1600w.webp" loading="lazy" alt="The bounce team on a company offsite in 2026
+" class="cta-future_image"></div><div class="cta-future_card-content"><h3 class="text-color-white">Careers at Bounce<br></h3><div class="cta-future_card-content-bottom"><div class="spacer-small"></div><p class="text-size-medium text-color-white">Join our growing team at Bounce. <br>Check out our open positions or send your CV to <!-- --> to be considered for future roles. </p></div></div></a><div class="cta-future_hover-content w-embed w-script"><style is:inline>
+.layout422_card-content {
+    opacity: 1;
+    transition: opacity 0.3s; /* Apply a transition to opacity changes */
+}
+
+/* Styling for the card content when it's inactive */
+.layout422_card-content.inactive {
+    opacity: 0;
+}
+
+</style>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js" is:inline></script>
+<script is:inline>
+$(document).ready(function() {
+    // Check if the screen width is above a certain threshold (e.g., 768px)
+    if (window.innerWidth >= 992) {
+        $(".layout422_card").hover(function() {
+            // When a card is hovered over
+             $(".layout422_card-content").not($(this).find(".layout422_card-content")).addClass("inactive");
+        }, function() {
+            // When the mouse leaves a card
+            $(".layout422_card-content").removeClass("inactive");
+        });
+    }
+});
+</script></div></div></div><div class="spacer-xxlarge"></div><div class="max-width-large align-center"><p class="text-size-medium text-color-secondary text-align-center">For Investor Relations, please contact <a href="mailto:ronan@bounceinsights.com?subject=Investment%20in%20Bounce%20Insights">ronan@bounceinsights.com</a></p></div></div></div></div></section>

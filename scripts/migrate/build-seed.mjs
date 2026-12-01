@@ -13,6 +13,9 @@ import { ROOT, findAssetUrls, rewriteAssetUrlsInText, downloadAll, internalHref 
 
 const EXPORT = path.join(ROOT, 'scripts/migrate/webflow-export');
 const read = (name) => JSON.parse(fs.readFileSync(path.join(EXPORT, `${name}.json`), 'utf8')).filter((i) => !i.isArchived);
+// Webflow's isDraft is true for live items that have unpublished edits; an item is live if it has ever been
+// published (lastPublished) and is not archived. Verified against the live site (e.g. a "draft" post returning 200).
+const unpublished = (i) => !i.lastPublished;
 const assets = new Set();
 
 // ---------- helpers ----------
@@ -24,17 +27,14 @@ function img(field, alt) {
   return { url: rewriteAssetUrlsInText(field.url), alt: alt ?? field.alt ?? '' };
 }
 
-/** Clean Webflow rich text: drop empty ids, zero-width spacers, rewrite assets + internal links. */
+/** Clean Webflow rich text: drop empty ids, rewrite assets + internal links.
+ *  Webflow's empty <p>‍</p> spacer paragraphs are kept for visual parity with the live site. */
 function rich(html) {
   if (!html) return '';
   findAssetUrls(html).forEach((u) => assets.add(u));
   const $ = cheerio.load(`<div id="__root">${html}</div>`, null, false);
   $('[id=""]').removeAttr('id');
   $('a[href]').each((_, a) => $(a).attr('href', internalHref($(a).attr('href'))));
-  // Webflow inserts <p>‍</p> (zero-width joiner) as spacing; keep the spacing semantics out of content
-  $('p').each((_, p) => {
-    if ($(p).text().replace(/[‍\s]/g, '') === '' && !$(p).find('img,iframe').length) $(p).remove();
-  });
   return rewriteAssetUrlsInText($('#__root').html().trim());
 }
 
@@ -137,30 +137,35 @@ const seedTestimonials = testimonials.map((t) => {
   };
 });
 
-const teamOrder = (t) => t.fieldData.slug;
+// Display order of the "Our team" grid as it appears on the live About page.
+const LIVE_TEAM_ORDER = [
+  'Cathal Maher', 'Josh Stafford', 'Seán Candon', 'Vivek Murarka', 'Madjda Zerrouk', 'John Keating', 'Brandon Dooley',
+  'Minhal Aftab', 'Charlie Butler', 'Ruzzell Widjaja', "Josie O'Brien", 'Stuart Herron', 'Fiona Kelly', "John O'Sullivan",
+  'Pierce Hahn', 'Dharanipathi Rathna Kumar', 'Rónan Dowling-Cullen', 'Liz Corcoran', 'Saljith Subhash', 'Máire McCarron',
+  'Shane Minogue', 'Rob Kiely',
+];
 const seedTeam = team
-  .filter((t) => !t.isDraft)
-  .map((t, i) => {
+  .filter((t) => !unpublished(t))
+  .map((t) => {
     const f = t.fieldData;
+    const name = f.name.trim();
+    const order = LIVE_TEAM_ORDER.indexOf(name);
     return {
       _id: `team-${f.slug}`,
       _type: 'teamMember',
-      name: f.name.trim(),
+      name,
       slug: f.slug,
       role: f.title?.trim() || '',
-      headshot: img(f.headshot, f.name.trim()),
+      headshot: img(f.headshot, name),
       linkedin: f['linkedin-profile'] || null,
       x: f['x-profile'] || null,
-      group: f['on-executive-team']
-        ? 'executive'
-        : f['on-board-of-directors']
-          ? 'board'
-          : f['are-they-a-senior-advisor']
-            ? 'advisor'
-            : 'team',
-      order: i,
+      onExecutiveTeam: !!f['on-executive-team'],
+      onBoard: !!f['on-board-of-directors'],
+      seniorAdvisor: !!f['are-they-a-senior-advisor'],
+      order: order === -1 ? 999 : order,
     };
-  });
+  })
+  .sort((a, b) => a.order - b.order);
 
 const seedPostCats = postCats.map((c) => ({
   _id: `postCategory-${c.fieldData.slug}`,
@@ -188,7 +193,8 @@ function post(p, type) {
     featured: !!f.featured,
     publishedAt: f['first-posted'],
     bodyHtml: rich(f['post-body']),
-    draft: p.isDraft,
+    updatedAt: p.lastPublished,
+    draft: unpublished(p),
   };
 }
 const seedPosts = [...blog.map((p) => post(p, 'blog')), ...guides.map((p) => post(p, 'guide'))];
@@ -237,7 +243,7 @@ writeCollection(
       businessQuestionsIntroHtml: rich(f['business-questions-for-insight-category-support-text']),
       explainerHtml: rich(f['insight-category-explainer-text']),
       cta: { heading: f['form-call-to-action-heading'], support: f['form-call-to-action-support-text'] || null },
-      draft: c.isDraft,
+      draft: unpublished(c),
     };
   }),
 );
@@ -263,7 +269,7 @@ writeCollection(
       relatedTestimonial: testimonialRef(f['related-testimonial']),
       iconSvg: svg(f['svg-code-for-icon']),
       cta: { heading: f['form-call-to-action-heading'], support: f['form-call-to-action-support-text'] || null },
-      draft: c.isDraft,
+      draft: unpublished(c),
     };
   }),
 );
@@ -283,7 +289,7 @@ writeCollection(
       businessQuestionsIntroHtml: rich(f['business-questions-for-business-area-support-text']),
       iconSvg: svg(f['business-area-icon-svg-code']),
       cta: { heading: f['form-call-to-action-heading'], support: f['form-call-to-action-support-text'] || null },
-      draft: c.isDraft,
+      draft: unpublished(c),
     };
   }),
 );
@@ -308,7 +314,7 @@ writeCollection(
         .map((n) => ({ person: teamRef(f[`bounce-team-message-${n}-person`]), message: f[`bounce-team-message-${n}`] || null }))
         .filter((m) => m.message),
       cta: { heading: f['form-call-to-action-heading'], support: f['form-call-to-action-heading-support-text'] || null },
-      draft: c.isDraft,
+      draft: unpublished(c),
     };
   }),
 );

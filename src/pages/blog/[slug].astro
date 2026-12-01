@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/webflow/pages/6663cf666d0b6221d9e0db44.d5e64e4fd.css';
+import PostHeader from '../../components/blog/PostHeader.astro';
+import LogoBanner from '../../components/shared/LogoBanner.astro';
+import OtherCategories from '../../components/shared/OtherCategories.astro';
+import BookDemoForm from '../../components/shared/BookDemoForm.astro';
+import { getPosts, richText } from '../../lib/cms';
+import { withToc } from '../../lib/toc';
+import { absolute, articleLd, breadcrumbLd } from '../../lib/seo';
+import type { Post } from '../../lib/types';
+
+export async function getStaticPaths() {
+  const posts = await getPosts('blog');
+  return posts.map((post) => ({ params: { slug: post.slug }, props: { post } }));
+}
+
+const { post } = Astro.props as { post: Post };
+const { html } = withToc(richText(post));
+const url = absolute(`/blog/${post.slug}`);
+const seo = {
+  title: post.seo?.title || post.title,
+  description: post.seo?.description || post.summary,
+  ogImage: post.seo?.ogImage?.url || post.mainImage?.url,
+  canonical: url,
+  noindex: post.seo?.noindex,
+  jsonLd: [articleLd(post), breadcrumbLd([{ name: 'Blog', path: '/blog' }, { name: post.title, path: `/blog/${post.slug}` }])],
+};
+---
+<BaseLayout seo={seo} gsap>
+  <PostHeader post={post} backHref="/blog" url={url} bodyHtml={html} />
+  <section class="section_post-content"><div class="padding-global"><div class="container-large"><div class="post-content_example"><div class="post-content_sidebar"></div></div></div></div></section>
+  <LogoBanner />
+  <OtherCategories />
+  <BookDemoForm />
+</BaseLayout>

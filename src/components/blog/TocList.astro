@@ -1,0 +1,16 @@
+---
+// Recursive TOC entries using the Webflow/Finsweet TOC classes (.post-content_link-wrapper-2.is-hN).
+import type { TocNode } from '../../lib/toc';
+interface Props { nodes: TocNode[] }
+const { nodes } = Astro.props;
+---
+{nodes.map((n) => (
+  <div class={`post-content_link-wrapper-2 is-h${n.level}`}>
+    <a href={`#${n.id}`} class:list={['post-content_link-2', n.level > 2 && `is-h${n.level}`, 'w-inline-block']} data-toc-link={n.id}>
+      <div class="post-content_label">o</div>
+      <div>{n.text}</div>
+    </a>
+    {n.level === 2 && <div class="post-content_h-trigger-2"></div>}
+    {n.children.length > 0 && <Astro.self nodes={n.children} />}
+  </div>
+))}

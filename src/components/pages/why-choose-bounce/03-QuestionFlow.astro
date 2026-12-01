@@ -1,0 +1,84 @@
+---
+// Ported from Webflow: why-choose-bounce.html (section_question-flow)
+---
+<header id="question-flow" class="section_question-flow"><div class="padding-global"><div class="container-large"><div class="padding-section-large"><div class="question-flow_component"><div class="text-align-center"><div class="max-width-large"><h2 class="heading-style-h1">We are Transforming the Insights Industry</h2><div class="spacer-small"></div><p class="text-size-medium text-color-secondary">Bounce helps brands act on what they already know, run new research to fill in the gaps, and make decisions with clarity and confidence</p></div></div><div class="spacer-xxlarge"></div><div class="question-flow-animation-desktop"><div class="question-flow-animation_input"><div class="question-flow-animation-box tracking-question">How do I...</div><div class="question-flow-animation-box testing-question">What can I...</div><div class="question-flow-animation-box u-a-question">How is my brand...</div><div class="question-flow-animation-box shopper-question">What market gaps...</div><div class="input-wires-back w-embed"><svg width="100%" viewBox="0 0 360 182" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M0.507812 1C42.1439 1 100.783 9.24797 157.913 28.9564C221.89 51.0272 307.193 56.9128 360 56.9128" stroke="#F9DCF6" stroke-width="2"></path>
+<path d="M0 61.3269C47.7292 61.3269 97.9278 61.9341 150.296 67.2125C208.688 73.098 318.364 77.5122 360 77.5122" stroke="#DCF7F9" stroke-width="2"></path>
+<path d="M0 120.673C47.7292 120.673 97.9278 120.066 150.296 114.788C208.688 108.902 318.364 104.488 360 104.488" stroke="#DCF7F9" stroke-width="2"></path>
+<path d="M0.507812 181C42.1439 181 100.783 172.752 157.913 153.044C221.89 130.973 307.193 125.087 360 125.087" stroke="#F9DCF6" stroke-width="2"></path>
+</svg></div><div class="input-wires-front w-embed"><style is:inline>
+@keyframes slideMask {
+  from {
+    x: -100%;
+  }
+  to {
+    x: 100%;
+  }
+}
+
+.mask-rect {
+  animation: slideMask 3s ease infinite;
+}
+</style>
+
+<svg width="100%" viewBox="0 0 360 182" fill="none" xmlns="http://www.w3.org/2000/svg">
+
+<defs>
+      <linearGradient id="gradient">
+        <!-- white shows, black hides-->
+        <stop offset="0" stop-color="white" stop-opacity="0"></stop>
+        <stop offset="0.8" stop-color="white" stop-opacity="1"></stop>
+        <stop offset="0.8" stop-color="white" stop-opacity="0"></stop>
+      </linearGradient>
+
+      <mask id="gradient-mask">
+        <rect class="mask-rect" x="0" y="0" width="100%" height="100%" fill="url(#gradient)"></rect>
+      </mask>
+    </defs>
+
+<path d="M0.507812 1C42.1439 1 100.783 9.24797 157.913 28.9564C221.89 51.0272 307.193 56.9128 360 56.9128" stroke="#3EDBDB" stroke-width="2" mask="url(#gradient-mask)"></path>
+<path d="M0 61.3269C47.7292 61.3269 97.9278 61.9341 150.296 67.2125C208.688 73.098 318.364 77.5122 360 77.5122" stroke="#FF41EC" stroke-width="2" mask="url(#gradient-mask)"></path>
+<path d="M0 120.673C47.7292 120.673 97.9278 120.066 150.296 114.788C208.688 108.902 318.364 104.488 360 104.488" stroke="#3EDBDB" stroke-width="2" mask="url(#gradient-mask)"></path>
+<path d="M0.507812 181C42.1439 181 100.783 172.752 157.913 153.044C221.89 130.973 307.193 125.087 360 125.087" stroke="#FF41EC" stroke-width="2" mask="url(#gradient-mask)"></path>
+</svg></div></div><div class="question-flow-animation-box"><div class="icon-embed-large align-center w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 47 47" fill="none" preserveAspectRatio="xMidYMid meet" aria-hidden="true" role="img">
+<path d="M25.9146 21.3856C27.1226 20.9158 28.2635 20.0769 28.9011 19.3051C30.2769 17.5938 30.5453 14.104 30.5789 13.7014C30.6124 12.9631 30.0755 12.3256 29.3373 12.292C28.5991 12.2585 27.9615 12.7954 27.928 13.5336C27.8609 14.7751 27.4582 16.8556 26.8542 17.6274C26.2837 18.332 24.8409 19.1038 24.1362 19.1038C24.1362 19.1038 19.9417 19.0031 18.3311 19.0031C13.9017 19.0031 11.989 23.9694 10.479 27.9625C9.70727 30.0094 8.90193 32.0898 8.02949 32.6603C7.82815 32.7945 7.72748 32.9623 7.69393 33.1972C7.66037 33.4321 7.76104 33.6334 7.92882 33.8012C8.49926 34.3381 12.1904 34.9756 16.3177 35.4118L14.6735 41.0827C14.4386 41.9216 14.9084 42.8276 15.7808 43.0625C15.9151 43.0961 16.0828 43.1296 16.2171 43.1296C16.9217 43.1296 17.5593 42.6599 17.7606 41.9552L19.5726 35.7138C19.9753 35.7474 20.378 35.781 20.7806 35.8145L20.6464 41.4854C20.6128 42.3579 21.3175 43.0961 22.2235 43.1296C23.096 43.1632 23.8342 42.4585 23.8677 41.5525L24.002 36.0494C25.0757 36.1165 26.0824 36.1501 26.8877 36.1501C27.7602 36.1501 28.4313 36.1165 28.8675 36.0494C29.0689 36.0158 29.2702 35.8816 29.3709 35.6803C29.4715 35.479 29.4715 35.2441 29.3709 35.0427C28.6326 33.5327 26.9213 26.0163 25.9146 21.3856ZM9.67371 33.063C10.479 31.9892 11.1166 30.3449 11.7877 28.5329C13.0628 25.1774 14.5057 21.3856 17.2573 20.6138C17.2237 20.6474 17.1902 20.6809 17.1902 20.7145C16.7539 21.4191 14.4722 26.2847 14.0024 27.2578C13.7004 27.9289 13.9688 28.7007 14.6399 29.0027C14.8077 29.1034 15.0091 29.1369 15.2104 29.1369C15.7137 29.1369 16.1835 28.8685 16.4184 28.3652C17.1566 26.8216 17.9284 25.1774 18.4988 23.9694L18.264 28.5665L16.6533 34.0696C13.7004 33.7676 11.0159 33.365 9.67371 33.063ZM19.9417 34.4052L20.8477 31.2845L20.7806 34.4723C20.5122 34.4723 20.2102 34.4387 19.9417 34.4052ZM24.002 34.7072L24.1362 29.0363L24.7066 22.56C25.4113 25.8485 26.8206 32.0898 27.6931 34.7743C26.7871 34.8078 25.4784 34.7743 24.002 34.7072Z" fill="#E14ED2"></path>
+<path d="M21.8542 18.2313C23.763 18.2313 25.3104 16.6839 25.3104 14.7751C25.3104 12.8663 23.763 11.3188 21.8542 11.3188C19.9454 11.3188 18.3979 12.8663 18.3979 14.7751C18.3979 16.6839 19.9454 18.2313 21.8542 18.2313Z" fill="#E14ED2"></path>
+<path d="M37.3753 9.42939C36.351 9.4489 35.3801 9.06899 34.6411 8.35935C33.9011 7.64868 33.4821 6.69231 33.4613 5.66643C33.461 5.64815 33.4578 5.6306 33.4523 5.61412C33.4286 5.54324 33.3609 5.49281 33.2822 5.4944C33.1852 5.49636 33.1087 5.57783 33.1106 5.67479C33.1448 7.36395 32.0926 8.86067 30.4916 9.39692C30.1244 9.51993 29.739 9.58516 29.3478 9.59315C29.2508 9.59512 29.1736 9.67467 29.1755 9.77164C29.1759 9.78991 29.179 9.80717 29.1845 9.82362C29.2082 9.89451 29.2758 9.94476 29.3545 9.94317C30.3802 9.92232 31.3527 10.3022 32.0929 11.0131C32.833 11.7239 33.2522 12.6803 33.273 13.7062C33.2734 13.7245 33.2765 13.742 33.2821 13.7585C33.3058 13.8293 33.3735 13.8798 33.4522 13.8782C33.4704 13.8778 33.488 13.8746 33.5044 13.8691C33.5753 13.8454 33.6258 13.7777 33.6242 13.699C33.5898 12.0095 34.6422 10.5142 36.243 9.97796C36.6097 9.85514 36.9936 9.78872 37.3841 9.78053C37.3921 9.78051 37.4001 9.77992 37.4082 9.77877C37.4287 9.77588 37.4481 9.76944 37.4657 9.76011C37.5404 9.72069 37.5778 9.63182 37.55 9.5491C37.5245 9.47286 37.4518 9.42576 37.3753 9.42939Z" fill="#3EDADA"></path>
+<path d="M23.2315 8.3472C24.1416 8.70567 24.7271 9.58216 24.723 10.5802C24.7228 10.6258 24.7391 10.6673 24.7661 10.699C24.7768 10.7116 24.7894 10.7228 24.8036 10.7321C24.8136 10.7387 24.8243 10.7443 24.8356 10.7487C24.8444 10.7522 24.8535 10.7549 24.8629 10.7569C24.9475 10.7753 25.036 10.7288 25.0695 10.6438C25.0791 10.6194 25.0832 10.5943 25.0825 10.5698C25.0912 9.23748 26.1625 8.14224 27.4735 8.12687C27.5493 8.126 27.6144 8.07751 27.6411 8.00968C27.6493 7.98869 27.6539 7.96585 27.654 7.942C27.6544 7.84104 27.5743 7.76018 27.475 7.76134C27.1708 7.76491 26.8748 7.71091 26.5953 7.60083C25.6853 7.24243 25.0999 6.36593 25.1039 5.36785C25.1044 5.26692 25.0242 5.18604 24.925 5.1872C24.8492 5.18809 24.7841 5.23658 24.7574 5.3044C24.7492 5.32539 24.7446 5.34823 24.7445 5.37209C24.7419 6.0187 24.4916 6.6296 24.04 7.09224C23.5883 7.55484 22.9894 7.81373 22.3534 7.82119C22.2776 7.82208 22.2126 7.87056 22.1859 7.93838C22.1777 7.95937 22.1731 7.9822 22.173 8.00608C22.1726 8.08314 22.2193 8.14851 22.2855 8.17461C22.3061 8.18267 22.3285 8.18699 22.352 8.18673C22.6561 8.18313 22.952 8.23713 23.2315 8.3472Z" fill="#3EDADA"></path>
+<path d="M34.7315 16.9722C35.6416 17.3307 36.2271 18.2072 36.223 19.2052C36.2228 19.2508 36.2391 19.2923 36.2661 19.324C36.2768 19.3366 36.2894 19.3478 36.3036 19.3571C36.3136 19.3637 36.3243 19.3693 36.3356 19.3737C36.3444 19.3772 36.3535 19.3799 36.3629 19.3819C36.4475 19.4003 36.536 19.3538 36.5695 19.2688C36.5791 19.2444 36.5832 19.2193 36.5825 19.1948C36.5912 17.8625 37.6625 16.7672 38.9735 16.7519C39.0493 16.751 39.1144 16.7025 39.1411 16.6347C39.1493 16.6137 39.1539 16.5909 39.154 16.567C39.1544 16.466 39.0743 16.3852 38.975 16.3863C38.6708 16.3899 38.3748 16.3359 38.0953 16.2258C37.1853 15.8674 36.5999 14.9909 36.6039 13.9929C36.6044 13.8919 36.5242 13.811 36.425 13.8122C36.3492 13.8131 36.2841 13.8616 36.2574 13.9294C36.2492 13.9504 36.2446 13.9732 36.2445 13.9971C36.2419 14.6437 35.9916 15.2546 35.54 15.7172C35.0883 16.1798 34.4894 16.4387 33.8534 16.4462C33.7776 16.4471 33.7126 16.4956 33.6859 16.5634C33.6777 16.5844 33.6731 16.6072 33.673 16.6311C33.6726 16.7081 33.7193 16.7735 33.7855 16.7996C33.8061 16.8077 33.8285 16.812 33.852 16.8117C34.1561 16.8081 34.452 16.8621 34.7315 16.9722Z" fill="#3EDADA"></path>
+</svg></div><div>Retrieval Engine</div><div>Survey Engine</div><div>Data Engine</div><div>Insights Engine</div></div><div class="question-flow-animation_output"><div class="output-wires-back w-embed"><svg width="100%" viewBox="0 0 220 74" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M0 1H220" stroke="#D5D5D5" stroke-width="2"></path>
+<path d="M0 49H220" stroke="#D5D5D5" stroke-width="2"></path>
+<path d="M0 25H220" stroke="#D5D5D5" stroke-width="2"></path>
+<path d="M0 73H220" stroke="#D5D5D5" stroke-width="2"></path>
+</svg></div><div class="output-wires-front w-embed"><style is:inline>
+@keyframes slideMaskTwo {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+.mask-rect-two {
+  animation: slideMaskTwo 3s ease infinite;
+}
+</style>
+
+<svg viewBox="0 0 220 74" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="a" gradientUnits="userSpaceOnUse" x1="0%" y1="0%">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"></stop>
+      <stop offset=".8" stop-color="#fff"></stop>
+      <stop offset=".8" stop-color="#fff" stop-opacity="0"></stop>
+    </linearGradient>
+    <mask id="b" x="0" y="0">
+      <rect class="mask-rect-two" x="0" y="0" width="100%" height="100%" fill="url(#a)"></rect>
+    </mask>
+  </defs>
+  <path d="M0 1 H220" stroke="#000" stroke-width="2" mask="url(#b)"></path>
+  <path d="M0 25 H220" stroke="#000" stroke-width="2" mask="url(#b)"></path>
+  <path d="M0 49 H220" stroke="#000" stroke-width="2" mask="url(#b)"></path>
+  <path d="M0 73 H220" stroke="#000" stroke-width="2" mask="url(#b)"></path>
+</svg></div><div class="message-thread"><div class="message-thread-browser-bar"><div class="message-thread-browser-actions"><div class="browser-action green"></div><div class="browser-action yellow"></div><div class="browser-action pink"></div></div></div><div class="message-thread-animation-wrap"><div class="bounce-message" data-reveal="up"><img src="/assets/img/6626a42f0de36e876af5bd8a_liz-694w.webp" loading="lazy" alt="" class="message-headshot"><div class="message-wrap"><div class="message-name-and-time"><div class="persons-name">Liz</div><div class="timestamp-text">Thursday 11:40am</div></div><div class="message-text">Hey team, your insights<br>are ready!</div></div></div><div class="bounce-message client" data-reveal="up"><div class="message-wrap"><div class="message-name-and-time"><div class="persons-name">You</div><div class="timestamp-text">Thursday 11:41am</div></div><div class="message-text client">Awesome! Thanks.</div></div></div><div class="bounce-message" data-reveal="up"><img src="/assets/wf/6626a5059d476477fd93c8ee_Maire-Headshot.svg" loading="lazy" alt="" class="message-headshot"><div class="message-wrap"><div class="message-name-and-time"><div class="persons-name">Máire</div><div class="timestamp-text">Thursday 11:42am</div></div><div class="message-text">You can test the following marketing strategy based on our insights : <br><br><strong>- Create Valuable Content: </strong>Produce high-quality content that provides value to your audience and showcases...</div></div></div></div></div></div></div></div></div></div></div></header>

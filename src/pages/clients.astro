@@ -1,7 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import '../styles/webflow/pages/663bf93971adf118a709017d.840d6f98b.css';
-import MainWrapper from '../components/pages/clients/01-MainWrapper.astro';
+import HomeHero from '../components/pages/clients/01-HomeHero.astro';
+import LogoBanner from '../components/pages/clients/02-LogoBanner.astro';
+import TestimonialCards from '../components/pages/clients/03-TestimonialCards.astro';
+import CaseStudyList from '../components/pages/clients/04-CaseStudyList.astro';
+import Values from '../components/pages/clients/05-Values.astro';
+import BookDemoForm from '../components/shared/BookDemoForm.astro';
 const seo = {
   "title": "100+ clients make better business decisions with Bounce",
   "description": "We work with businesses who want to put their customers ate the heart of their business decisions",
@@ -11,5 +16,10 @@ const seo = {
 };
 ---
 <BaseLayout seo={seo} gsap>
-  <MainWrapper />
+  <HomeHero />
+  <LogoBanner />
+  <TestimonialCards />
+  <CaseStudyList />
+  <Values />
+  <BookDemoForm />
 </BaseLayout>

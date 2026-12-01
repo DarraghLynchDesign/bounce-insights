@@ -1,7 +1,10 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import '../../styles/webflow/pages/663410cdc00fd468aa88bfb6.81ff0e5f9.css';
-import MainWrapper from '../../components/pages/business-questions/01-MainWrapper.astro';
+import HomeHero from '../../components/pages/business-questions/01-HomeHero.astro';
+import BizQuestionList from '../../components/pages/business-questions/02-BizQuestionList.astro';
+import OtherCategories from '../../components/shared/OtherCategories.astro';
+import BookDemoForm from '../../components/shared/BookDemoForm.astro';
 const seo = {
   "title": "Business Questions",
   "description": "We combine the power of our AI Insights Platform with the expertise of our research team to answer your most important business questions.",
@@ -11,5 +14,8 @@ const seo = {
 };
 ---
 <BaseLayout seo={seo}>
-  <MainWrapper />
+  <HomeHero />
+  <BizQuestionList />
+  <OtherCategories />
+  <BookDemoForm />
 </BaseLayout>

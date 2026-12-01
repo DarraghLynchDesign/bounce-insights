@@ -1,7 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import '../styles/webflow/pages/6629797fd3bc2634b9882043.6803122e5.css';
-import MainWrapper from '../components/pages/contact/01-MainWrapper.astro';
+import SpacerXlarge from '../components/pages/contact/01-SpacerXlarge.astro';
+import BookDemoForm from '../components/shared/BookDemoForm.astro';
+import ContactMethods from '../components/pages/contact/03-ContactMethods.astro';
+import OfficeLocations from '../components/pages/contact/04-OfficeLocations.astro';
+import LogoBanner from '../components/pages/contact/05-LogoBanner.astro';
 const seo = {
   "title": "Contact",
   "description": "Get in touch. Our team at Bounce would love to hear from you.",
@@ -11,5 +15,9 @@ const seo = {
 };
 ---
 <BaseLayout seo={seo} gsap>
-  <MainWrapper />
+  <SpacerXlarge />
+  <BookDemoForm />
+  <ContactMethods />
+  <OfficeLocations />
+  <LogoBanner />
 </BaseLayout>

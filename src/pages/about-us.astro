@@ -1,7 +1,14 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import '../styles/webflow/pages/663a7d75b7df5d27192cacc3.1f63feb7c.css';
-import MainWrapper from '../components/pages/about-us/01-MainWrapper.astro';
+import HomeHero from '../components/pages/about-us/01-HomeHero.astro';
+import OurTeam from '../components/pages/about-us/02-OurTeam.astro';
+import OurTeam2 from '../components/pages/about-us/03-OurTeam2.astro';
+import OurTeam3 from '../components/pages/about-us/04-OurTeam3.astro';
+import OurTeam4 from '../components/pages/about-us/05-OurTeam4.astro';
+import Values from '../components/pages/about-us/06-Values.astro';
+import OurStory from '../components/pages/about-us/07-OurStory.astro';
+import CtaFuture from '../components/pages/about-us/08-CtaFuture.astro';
 const seo = {
   "title": "The humans behind AI powered business insights",
   "description": "We are a constantly expanding team of individuals aiming to transform consumer research with Artificial Intelligence.",
@@ -11,5 +18,12 @@ const seo = {
 };
 ---
 <BaseLayout seo={seo}>
-  <MainWrapper />
+  <HomeHero />
+  <OurTeam />
+  <OurTeam2 />
+  <OurTeam3 />
+  <OurTeam4 />
+  <Values />
+  <OurStory />
+  <CtaFuture />
 </BaseLayout>

@@ -5,7 +5,7 @@ const testimonial = `{ _id, quote, name, role, "headshot": headshot${image}, "cl
 const quote = `{ text, name, role }`;
 
 export const team = `*[_type == "teamMember" && !(_id in path("drafts.**"))] | order(order asc, name asc){
-  _id, name, "slug": slug.current, role, "headshot": headshot${image}, linkedin, x, group, order
+  _id, name, "slug": slug.current, role, "headshot": headshot${image}, linkedin, x, onExecutiveTeam, onBoard, seniorAdvisor, order
 }`;
 
 export const testimonials = `*[_type == "testimonial"] | order(_createdAt desc)${testimonial}`;
@@ -21,7 +21,7 @@ export const posts = `*[_type == "post" && type == $type && defined(slug.current
   "category": category->{ name, "slug": slug.current },
   "author": author->{ name, role, "headshot": headshot${image} },
   "mainImage": mainImage${image},
-  "featured": coalesce(featured, false), publishedAt, body,
+  "featured": coalesce(featured, false), publishedAt, "updatedAt": coalesce(updatedAt, _updatedAt), body,
   "seo": seo{ title, description, noindex, "ogImage": ogImage${image} }
 }`;
 

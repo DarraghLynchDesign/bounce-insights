@@ -1,0 +1,51 @@
+---
+// Blog / guide card, ported from the Webflow posts grid (featured + regular variants).
+import type { Post } from '../../lib/types';
+import { srcset } from '../../lib/images';
+import { formatDate, postPath } from '../../lib/format';
+interface Props { post: Post; featured?: boolean }
+const { post, featured = false } = Astro.props;
+const href = postPath(post);
+const authorName = post.author?.name ?? 'Bounce Insights';
+const authorImage = post.author?.headshot?.url ?? '/assets/img/6642711fcd5731587068379e_Webclip-256w.webp';
+---
+<div role="listitem" class="w-dyn-item" data-category={post.category?.slug ?? ''}>
+  <div class="posts_item">
+    <a href={href} class="posts_image-link w-inline-block" tabindex="-1" aria-hidden="true">
+      <div class="posts_image-wrapper">
+        {post.mainImage && (
+          <img
+            src={post.mainImage.url}
+            srcset={srcset(post.mainImage.url)}
+            sizes={featured ? '(max-width: 767px) 100vw, 50vw' : '(max-width: 767px) 100vw, 33vw'}
+            loading="lazy"
+            alt={post.mainImage.alt ?? ''}
+            class="posts_image"
+          />
+        )}
+      </div>
+    </a>
+    {post.category && (
+      <div class="post-header_category-link"><div>{post.category.name}</div></div>
+    )}
+    {featured ? (
+      <>
+        <a href={href} class="posts_featured-title-link w-inline-block"><h3 class="heading-style-h4">{post.title}</h3></a>
+        <div class="text-size-regular text-color-secondary">{post.summary}</div>
+      </>
+    ) : (
+      <a href={href} class="posts_title-link w-inline-block"><h3 class="heading-style-h5">{post.title}</h3></a>
+    )}
+    <div class="posts_author-wrapper">
+      <div class="posts_author-image-wrapper">
+        <img src={authorImage} loading="lazy" alt="" class="posts_author-image" />
+      </div>
+      <div class="posts_author-text">
+        <div class="text-size-small text-weight-medium">{authorName}</div>
+        <div class="posts_date-wrapper">
+          <div class="text-size-small text-color-secondary">{formatDate(post.publishedAt)}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,45 @@
+---
+// Guide body with sticky table of contents (ported from the Webflow guide template).
+import TocList from './TocList.astro';
+import type { TocNode } from '../../lib/toc';
+interface Props { html: string; toc: TocNode[] }
+const { html, toc } = Astro.props;
+---
+<section class="section_post-content">
+  <div class="padding-global">
+    <div class="container-large">
+      <div class="post-content_example">
+        <div class="post-content_sidebar-2">
+          <nav class="post-content_link-content-2" aria-label="On this page">
+            <TocList nodes={toc} />
+          </nav>
+        </div>
+        <div class="post-content_rich-text">
+          <div class="post-content_richtext w-richtext" set:html={html} />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Highlight the TOC link for the heading currently in view (Finsweet added w--current the same way)
+  const links = new Map<string, HTMLElement>();
+  document.querySelectorAll<HTMLElement>('[data-toc-link]').forEach((a) => links.set(a.dataset.tocLink!, a));
+  if (links.size && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          links.forEach((a) => a.classList.remove('w--current'));
+          links.get(e.target.id)?.classList.add('w--current');
+        }
+      },
+      { rootMargin: '-96px 0px -70% 0px' },
+    );
+    links.forEach((_, id) => {
+      const h = document.getElementById(id);
+      if (h) io.observe(h);
+    });
+  }
+</script>

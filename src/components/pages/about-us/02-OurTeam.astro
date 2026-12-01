@@ -1,0 +1,7 @@
+---
+// Ported from Webflow: about-us.html (section_our-team); list rendered from CMS team data
+import TeamCard from '../../cards/TeamCard.astro';
+import { getTeam } from '../../../lib/cms';
+const team = await getTeam();
+---
+<section id="our-team" class="section_our-team"><div class="padding-global"><div class="container-large"><div class="padding-section-large"><div class="text-align-center"><div class="max-width-large align-center"><h2>Our team</h2><div class="spacer-small"></div><p class="text-size-medium text-color-secondary">Get to know the team at Bounce.</p></div></div><div class="spacer-xxlarge"></div><div class="our-team_component"><div class="our-team_list-wrapper"><div class="our-team_collection-list-wrapper w-dyn-list"><div role="list" class="our-team_list w-dyn-items">{team.map((member) => <TeamCard member={member} />)}</div></div></div></div></div></div></div><img src="/assets/wf/66317b21dfb710f8d661fb7f_FAQ-Green-Blob.svg" loading="lazy" alt="" class="our-team-blob-image image-2"><img src="/assets/wf/663aa2dfc68e154b764e7217_Blob-3.svg" loading="lazy" alt="" class="our-team-blob-image image-3"><img src="/assets/wf/663aa2dfbd3226fd9fac7e88_Blob-4.svg" loading="lazy" alt="" class="our-team-blob-image image-4"><img src="/assets/wf/66317b21c6af61f5da1744ee_FAQ-Pink-Blob.svg" loading="lazy" alt="" class="our-team-blob-image image-1"></section>

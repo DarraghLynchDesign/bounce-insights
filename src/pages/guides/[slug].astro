@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/webflow/pages/6673de68cbae51c127413494.8d0509edb.css';
+import PostHeader from '../../components/blog/PostHeader.astro';
+import GuideContent from '../../components/blog/GuideContent.astro';
+import { getPosts, richText } from '../../lib/cms';
+import { withToc } from '../../lib/toc';
+import { absolute, articleLd, breadcrumbLd } from '../../lib/seo';
+import type { Post } from '../../lib/types';
+
+export async function getStaticPaths() {
+  const posts = await getPosts('guide');
+  return posts.map((post) => ({ params: { slug: post.slug }, props: { post } }));
+}
+
+const { post } = Astro.props as { post: Post };
+const { html, toc } = withToc(richText(post));
+const url = absolute(`/guides/${post.slug}`);
+const seo = {
+  title: post.seo?.title || post.title,
+  description: post.seo?.description || post.summary,
+  ogImage: post.seo?.ogImage?.url || post.mainImage?.url,
+  canonical: url,
+  noindex: post.seo?.noindex,
+  jsonLd: [articleLd(post), breadcrumbLd([{ name: 'Guides', path: '/guides' }, { name: post.title, path: `/guides/${post.slug}` }])],
+};
+---
+<BaseLayout seo={seo}>
+  <PostHeader post={post} backHref="/guides" url={url} />
+  <GuideContent html={html} toc={toc} />
+</BaseLayout>
