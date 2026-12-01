@@ -1,0 +1,5 @@
+---
+interface Props { d: any }
+const { d } = Astro.props;
+---
+{d.stats.length > 0 && (<section class="section_stats"><div class="padding-global"><div class="container-large"><div class="padding-section-large"><div class="stats_component"><div class="max-width-large"><div class="html-embed w-embed"><h2>The Bounce Insights impact on {d.name}.</h2></div></div><div class="spacer-xxlarge"></div><div class="w-layout-grid stats_list">{d.stats.map((st) => <div class="stats_item"><div class="stat-figure">{st.value}</div><div class="stat-text">{st.label}</div></div>)}</div></div></div></div></div></section>)}

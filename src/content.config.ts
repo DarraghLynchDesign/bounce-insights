@@ -20,6 +20,7 @@ const insightCategories = defineCollection({
     businessQuestionsIntroHtml: z.string(),
     explainerHtml: z.string(),
     cta,
+    createdOn: z.string().optional(),
     draft: z.boolean().default(false),
   }),
 });
@@ -41,6 +42,7 @@ const insights = defineCollection({
     relatedTestimonial: z.string().nullable(),
     iconSvg: z.string().nullable(),
     cta,
+    createdOn: z.string().optional(),
     draft: z.boolean().default(false),
   }),
 });
@@ -58,6 +60,7 @@ const businessAreas = defineCollection({
     businessQuestionsIntroHtml: z.string(),
     iconSvg: z.string().nullable(),
     cta,
+    createdOn: z.string().optional(),
     draft: z.boolean().default(false),
   }),
 });
@@ -78,6 +81,7 @@ const businessQuestions = defineCollection({
     iconSvg: z.string().nullable(),
     teamMessages: z.array(z.object({ person: z.string().nullable(), message: z.string() })),
     cta,
+    createdOn: z.string().optional(),
     draft: z.boolean().default(false),
   }),
 });

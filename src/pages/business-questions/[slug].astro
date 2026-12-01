@@ -1,0 +1,39 @@
+---
+// Business area hub, e.g. /business-questions/brand. Content: src/content/business-areas/*.json
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/webflow/pages/66083ffaf9f32d65dc158848.ab08fe16d.css';
+import Hero from '../../components/seo/business-area/Hero.astro';
+import Explainer from '../../components/seo/business-area/Explainer.astro';
+import BizQuestionList from '../../components/seo/business-area/BizQuestionList.astro';
+import OtherCategories from '../../components/shared/OtherCategories.astro';
+import BookDemoForm from '../../components/shared/BookDemoForm.astro';
+import { getBusinessAreas, getInsights, getBusinessQuestions } from '../../lib/hub';
+import { breadcrumbLd } from '../../lib/seo';
+
+export async function getStaticPaths() {
+  const [areas, insights, questions] = await Promise.all([getBusinessAreas(), getInsights(), getBusinessQuestions()]);
+  return areas.map((d) => ({
+    params: { slug: d.slug },
+    props: {
+      d,
+      insights: insights.filter((i) => i.businessAreas.includes(d.slug)),
+      questions: questions.filter((q) => q.businessArea === d.slug),
+    },
+  }));
+}
+
+const { d, insights, questions } = Astro.props;
+const seo = {
+  title: `Insights for ${d.name} teams. ${d.h1}`,
+  description: d.shortDescription,
+  ogImage: d.headerImage?.url,
+  jsonLd: breadcrumbLd([{ name: 'Business Questions', path: '/business-questions' }, { name: d.name, path: `/business-questions/${d.slug}` }]),
+};
+---
+<BaseLayout seo={seo}>
+  <Hero d={d} />
+  <Explainer d={d} insights={insights} />
+  <BizQuestionList heading={`So... What does your ${d.name} team want to know?`} questions={questions} />
+  <OtherCategories />
+  <BookDemoForm heading={d.cta.heading} support={d.cta.support ?? ''} />
+</BaseLayout>

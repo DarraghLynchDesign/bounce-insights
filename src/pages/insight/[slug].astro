@@ -1,0 +1,42 @@
+---
+// Individual insight (SEO hub leaf), e.g. /insight/concept-testing. Content: src/content/insights/*.json
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/webflow/pages/6605de1a77cbfa2a3dd39792.0308e79dd.css';
+import Header from '../../components/seo/insight/Header.astro';
+import Stats from '../../components/seo/insight/Stats.astro';
+import Explainer from '../../components/seo/insight/Explainer.astro';
+import CaseStudyPreview from '../../components/seo/insight/CaseStudyPreview.astro';
+import RelatedCards from '../../components/seo/insight/RelatedCards.astro';
+import OtherCategories from '../../components/shared/OtherCategories.astro';
+import BookDemoForm from '../../components/shared/BookDemoForm.astro';
+import { getInsights, getExperts, getTestimonialById } from '../../lib/hub';
+import { breadcrumbLd } from '../../lib/seo';
+
+export async function getStaticPaths() {
+  const insights = await getInsights();
+  return insights.map((d) => ({ params: { slug: d.slug }, props: { d, all: insights } }));
+}
+
+const { d, all } = Astro.props;
+const experts = await getExperts(d.slug);
+const testimonial = await getTestimonialById(d.relatedTestimonial);
+const related = all
+  .filter((o) => o.slug !== d.slug && o.businessAreas.some((a) => d.businessAreas.includes(a)))
+  .map((o) => ({ href: `/insight/${o.slug}`, name: o.name, description: o.shortDescription, iconSvg: o.iconSvg }));
+
+const seo = {
+  title: `${d.h1}`,
+  description: `${d.shortDescription} Let Bounce help your team with ${d.name}`,
+  ogImage: d.headerImage?.url,
+  jsonLd: breadcrumbLd([{ name: 'Business Questions', path: '/business-questions' }, { name: d.name, path: `/insight/${d.slug}` }]),
+};
+---
+<BaseLayout seo={seo}>
+  <Header d={d} />
+  <Stats d={d} />
+  <Explainer d={d} experts={experts} />
+  <CaseStudyPreview caseStudy={d.relatedCaseStudy} testimonial={testimonial} />
+  <RelatedCards heading="Discover more insights." related={related} />
+  <OtherCategories />
+  <BookDemoForm heading={d.cta.heading} support={d.cta.support ?? ''} />
+</BaseLayout>

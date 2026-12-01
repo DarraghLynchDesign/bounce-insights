@@ -1,0 +1,51 @@
+---
+// Individual business question, e.g. /business-question/how-is-my-brand-performing-versus-competitors.
+// Content: src/content/business-questions/*.json
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/webflow/pages/66083eb0f2e22996f7641275.764adf379.css';
+import Header from '../../components/seo/business-question/Header.astro';
+import Explainer from '../../components/seo/business-question/Explainer.astro';
+import RelatedCards from '../../components/seo/business-question/RelatedCards.astro';
+import CaseStudyPreview from '../../components/seo/business-question/CaseStudyPreview.astro';
+import OtherCategories from '../../components/shared/OtherCategories.astro';
+import BookDemoForm from '../../components/shared/BookDemoForm.astro';
+import { getBusinessQuestions, getBusinessAreas, getInsights, getExperts, getTestimonialById } from '../../lib/hub';
+import { getTeam } from '../../lib/cms';
+import { breadcrumbLd } from '../../lib/seo';
+
+export async function getStaticPaths() {
+  const questions = await getBusinessQuestions();
+  return questions.map((d) => ({ params: { slug: d.slug }, props: { d } }));
+}
+
+const { d } = Astro.props;
+const [areas, insights, team, experts] = await Promise.all([getBusinessAreas(), getInsights(), getTeam(), getExperts(d.slug)]);
+const area = areas.find((a) => a.slug === d.businessArea);
+const testimonial = await getTestimonialById(d.relatedTestimonial);
+// Webflow hides a chat card whose team member is unset, so only messages with a person are shown
+const messages = d.teamMessages
+  .map((m) => ({ message: m.message, person: team.find((t) => t._id === m.person) ?? null }))
+  .filter((m) => m.person);
+const related = insights
+  .filter((i) => d.businessArea && i.businessAreas.includes(d.businessArea))
+  .map((o) => ({ href: `/insight/${o.slug}`, name: o.name, description: o.shortDescription, iconSvg: o.iconSvg }));
+
+const seo = {
+  title: d.name,
+  description: d.shortDescription,
+  ogImage: d.headerImage?.url,
+  jsonLd: breadcrumbLd([
+    { name: 'Business Questions', path: '/business-questions' },
+    ...(area ? [{ name: area.name, path: `/business-questions/${area.slug}` }] : []),
+    { name: d.name, path: `/business-question/${d.slug}` },
+  ]),
+};
+---
+<BaseLayout seo={seo}>
+  <Header d={d} messages={messages} />
+  <Explainer d={d} experts={experts} />
+  <RelatedCards heading={` Discover more ${area?.name ?? ''} insights`} related={related} />
+  <CaseStudyPreview caseStudy={d.relatedCaseStudy} testimonial={testimonial} />
+  <OtherCategories />
+  <BookDemoForm heading={d.cta.heading} support={d.cta.support ?? ''} />
+</BaseLayout>

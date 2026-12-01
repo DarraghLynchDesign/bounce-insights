@@ -86,6 +86,15 @@ const caseById = byId(caseStudies);
 const industryById = byId(industries);
 const postCatById = byId(postCats);
 const slugOf = (map, id) => (id && map[id] ? map[id].fieldData.slug : null);
+// Legacy /client/* case studies are rebuilt under /case-studies/* (see src/data/redirects.mjs)
+const CASE_SLUGS = {
+  'on-a-quest-for-consumer-centricity-with-pernod-ricard': 'pernod-ricard',
+  'bouncing-ahead-coca-cola-hbcs-strategic-leap': 'coca-cola-hbc',
+};
+const caseSlug = (id) => {
+  const s = slugOf(caseById, id);
+  return s ? CASE_SLUGS[s] ?? s : null;
+};
 
 // ---------- Sanity-backed seed ----------
 const seedDir = path.join(ROOT, 'src/data/seed');
@@ -243,6 +252,7 @@ writeCollection(
       businessQuestionsIntroHtml: rich(f['business-questions-for-insight-category-support-text']),
       explainerHtml: rich(f['insight-category-explainer-text']),
       cta: { heading: f['form-call-to-action-heading'], support: f['form-call-to-action-support-text'] || null },
+      createdOn: c.createdOn,
       draft: unpublished(c),
     };
   }),
@@ -265,10 +275,11 @@ writeCollection(
       stats: [1, 2, 3]
         .map((n) => ({ value: f[`insight-stat-${n}-large-number`], label: f[`insight-stat-${n}-support-text`] }))
         .filter((s) => s.value),
-      relatedCaseStudy: slugOf(caseById, f['related-case-study']),
+      relatedCaseStudy: caseSlug(f['related-case-study']),
       relatedTestimonial: testimonialRef(f['related-testimonial']),
       iconSvg: svg(f['svg-code-for-icon']),
       cta: { heading: f['form-call-to-action-heading'], support: f['form-call-to-action-support-text'] || null },
+      createdOn: c.createdOn,
       draft: unpublished(c),
     };
   }),
@@ -289,6 +300,7 @@ writeCollection(
       businessQuestionsIntroHtml: rich(f['business-questions-for-business-area-support-text']),
       iconSvg: svg(f['business-area-icon-svg-code']),
       cta: { heading: f['form-call-to-action-heading'], support: f['form-call-to-action-support-text'] || null },
+      createdOn: c.createdOn,
       draft: unpublished(c),
     };
   }),
@@ -307,13 +319,14 @@ writeCollection(
       explainerHtml: rich(f['business-question-explainer-text']),
       businessArea: slugOf(bizAreaById, f['business-area']),
       insightCategory: slugOf(insightCatById, f['insights-category']),
-      relatedCaseStudy: slugOf(caseById, f['related-case-study']),
+      relatedCaseStudy: caseSlug(f['related-case-study']),
       relatedTestimonial: testimonialRef(f['related-testimonial-2']),
       iconSvg: svg(f['svg-icon-code']),
       teamMessages: [1, 2, 3]
         .map((n) => ({ person: teamRef(f[`bounce-team-message-${n}-person`]), message: f[`bounce-team-message-${n}`] || null }))
         .filter((m) => m.message),
       cta: { heading: f['form-call-to-action-heading'], support: f['form-call-to-action-heading-support-text'] || null },
+      createdOn: c.createdOn,
       draft: unpublished(c),
     };
   }),
