@@ -1,0 +1,16 @@
+---
+// Decorative abstract shapes positioned by the case-study CSS (.cs-motif.is-a … is-g).
+import { srcset } from '../../lib/images';
+const MOTIFS: Record<string, { src: string; sizes: string }> = {
+  a: { src: '/assets/img/66348af7287ce7c2a304e3a4_Abstract-Shape-3-1600w.webp', sizes: '(max-width: 2000px) 100vw, 2000px' },
+  b: { src: '/assets/img/66348af7a0774210bafec23e_Abstract-Shape-2-1600w.webp', sizes: '(max-width: 991px) 100vw, 860px' },
+  c: { src: '/assets/img/66348af7287ce7c2a304e3a4_Abstract-Shape-3-1600w.webp', sizes: '100vw' },
+  d: { src: '/assets/img/66348a02c0b49cc1e6670385_Abstract-Shape-1-1600w.webp', sizes: '(max-width: 991px) 100vw, 960px' },
+  e: { src: '/assets/img/66348a2e912ec5fe0fce931c_Abstract-Shape-3-1600w.webp', sizes: '(max-width: 2000px) 100vw, 2000px' },
+  f: { src: '/assets/img/66348af7287ce7c2a304e3a4_Abstract-Shape-3-1600w.webp', sizes: '100vw' },
+  g: { src: '/assets/img/66348af7a0774210bafec23e_Abstract-Shape-2-1600w.webp', sizes: '(max-width: 991px) 100vw, 860px' },
+};
+interface Props { id: string }
+const m = MOTIFS[Astro.props.id];
+---
+{m && <img src={m.src} srcset={srcset(m.src)} sizes={m.sizes} loading="lazy" alt="" aria-hidden="true" class={`cs-motif is-${Astro.props.id}`} />}

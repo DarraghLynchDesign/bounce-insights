@@ -68,6 +68,14 @@ export async function getTestimonialById(id: string | null | undefined) {
   return (await getTestimonials()).find((t) => t._id === id) ?? null;
 }
 
+/** Block rich text (case study blocks): seed carries `html`, Sanity carries Portable Text `body`.
+ *  `inline` unwraps the single paragraph (quote text is rendered inside an existing <p>). */
+export function html(value: { html?: string; body?: unknown }, inline = false): string {
+  let out = value.body ? toHTML(value.body as Parameters<typeof toHTML>[0], { components: ptComponents }) : value.html ?? '';
+  if (inline) out = out.replace(/^<p>([\s\S]*)<\/p>$/, '$1').replace(/<\/p>\s*<p>/g, '<br><br>');
+  return out;
+}
+
 /** Rich text: seed records carry HTML, Sanity records carry Portable Text. */
 export function richText(value: { bodyHtml?: string; body?: unknown } | undefined | null): string {
   if (!value) return '';
@@ -76,6 +84,9 @@ export function richText(value: { bodyHtml?: string; body?: unknown } | undefine
 }
 
 const ptComponents = {
+  marks: {
+    highlight: ({ children }: { children: string }) => `<span class="cs-highlight">${children}</span>`,
+  },
   types: {
     image: ({ value }: { value: Image & { caption?: string } }) =>
       `<figure class="w-richtext-figure-type-image w-richtext-align-fullwidth"><div><img src="${imageUrl(value, 1600)}" alt="${escapeAttr(value.alt ?? '')}" loading="lazy"></div>${value.caption ? `<figcaption>${value.caption}</figcaption>` : ''}</figure>`,

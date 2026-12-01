@@ -1,0 +1,50 @@
+---
+// Case study template. All case studies share the block format introduced on the Heineken page.
+// Data: Sanity `caseStudy` documents (fallback: src/data/seed/caseStudies.json).
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/webflow/pages/6af3c55f83bb0b99d925f4d1.1fd3dbd9d.css';
+import '../../styles/case-study.css';
+import CaseStudyHero from '../../components/case-study/CaseStudyHero.astro';
+import CaseStudyBody from '../../components/case-study/CaseStudyBody.astro';
+import { getCaseStudies } from '../../lib/cms';
+import { absolute, breadcrumbLd, organizationLd } from '../../lib/seo';
+import type { CaseStudy } from '../../lib/types';
+
+export async function getStaticPaths() {
+  const studies = await getCaseStudies();
+  return studies.map((study) => ({ params: { slug: study.slug }, props: { study } }));
+}
+
+const { study } = Astro.props as { study: CaseStudy };
+const path = `/case-studies/${study.slug}`;
+const title = study.seo?.title || `${study.client.name} Case Study | Bounce Insights`;
+const description = study.seo?.description || study.excerpt;
+const seo = {
+  title,
+  description,
+  ogTitle: study.seo?.ogTitle,
+  ogImage: study.seo?.ogImage?.url || study.heroImage?.url,
+  noindex: study.seo?.noindex,
+  jsonLd: [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: study.heading.replace(/\n/g, ' '),
+      description,
+      about: { '@type': 'Organization', name: study.client.name },
+      articleSection: 'Case Studies',
+      image: study.heroImage ? [absolute(study.heroImage.url)] : undefined,
+      datePublished: study.publishedAt,
+      dateModified: study.updatedAt ?? study.publishedAt,
+      author: organizationLd,
+      publisher: organizationLd,
+      mainEntityOfPage: absolute(path),
+    },
+    breadcrumbLd([{ name: 'Clients', path: '/clients' }, { name: study.client.name, path }]),
+  ],
+};
+---
+<BaseLayout seo={seo}>
+  <CaseStudyHero study={study} />
+  <CaseStudyBody study={study} />
+</BaseLayout>

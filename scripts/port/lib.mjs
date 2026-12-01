@@ -60,14 +60,29 @@ export async function downloadAll(urls, { concurrency = 8, log = true } = {}) {
   return failed;
 }
 
-/** Map a live-site URL (absolute or relative) to the clean root-relative path used by the Astro site. */
+// Legacy URLs that moved in the rebuild (kept in sync with src/data/redirects.mjs)
+const MOVED = {
+  '/client/on-a-quest-for-consumer-centricity-with-pernod-ricard': '/case-studies/pernod-ricard',
+  '/client/bouncing-ahead-coca-cola-hbcs-strategic-leap': '/case-studies/coca-cola-hbc',
+};
+
+/** Map a live-site URL (absolute or root-relative) to the clean root-relative path used by the Astro site. */
 export function internalHref(href) {
   if (!href) return href;
-  const m = href.match(/^https?:\/\/(?:www\.)?bounceinsights\.com(\/[^?#]*)?([?#].*)?$/);
-  if (!m) return href;
-  let p = (m[1] || '/').replace(/\/+$/, '') || '/';
-  p = p.replace(/%20/g, '').replace(/\/\s+/g, '/');
-  return p + (m[2] || '');
+  let path, rest = '';
+  const abs = href.match(/^https?:\/\/(?:www\.)?bounceinsights\.com(\/[^?#]*)?([?#].*)?$/);
+  if (abs) {
+    path = abs[1] || '/';
+    rest = abs[2] || '';
+  } else if (href.startsWith('/') && !href.startsWith('//')) {
+    const m = href.match(/^([^?#]*)([?#].*)?$/);
+    path = m[1];
+    rest = m[2] || '';
+  } else return href;
+  // Webflow emitted some links with a stray leading space in the slug ("/client/ bouncing-…")
+  path = path.replace(/%20/g, ' ').replace(/\/\s+/g, '/').replace(/\s+$/, '');
+  path = path.replace(/\/+$/, '') || '/';
+  return (MOVED[path] ?? path) + rest;
 }
 
 export function rewriteAssetUrlsInText(text) {

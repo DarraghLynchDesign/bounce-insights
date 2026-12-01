@@ -32,7 +32,8 @@ export const PAGES = [
   { route: 'app-support', file: 'app-support.html', pageId: '66a47f34e66a77a3c12a462a', name: 'app-support' },
   { route: 'blog/index', file: 'blog.html', pageId: '6678db567992a0c5935b9f9f', name: 'blog' },
   { route: 'guides/index', file: 'guides.html', pageId: '66790d5a78c3688c13b21278', name: 'guides' },
-  { route: 'case-studies/heineken', file: 'case-studies/heineken.html', pageId: '6af3c55f83bb0b99d925f4d1', name: 'case-study-heineken' },
+  // Heineken is converted to block data (scripts/migrate/extract-heineken.mjs) and rendered by /case-studies/[slug]
+  { route: null, file: 'case-studies/heineken.html', pageId: '6af3c55f83bb0b99d925f4d1', name: 'case-study-heineken' },
   { route: 'legal/client-terms-conditions', file: 'legal/client-terms-conditions.html', pageId: '664372ef27516cbdae0d03cb', name: 'legal-client-terms' },
   { route: 'legal/privacy-policy', file: 'legal/privacy-policy.html', pageId: '6645f6f0302265200ebd0fbf', name: 'legal-privacy-policy' },
   { route: 'legal/terms-and-conditions', file: 'legal/terms-and-conditions.html', pageId: '6645f72d84bfda7dca3e018b', name: 'legal-terms-and-conditions' },

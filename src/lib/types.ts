@@ -77,45 +77,43 @@ export interface Seo {
 }
 
 // ---------- Case studies (block-based, modelled on the Heineken page) ----------
+// Rich text fields are `html` in seed data and `body` (Portable Text, with a "highlight" decorator) from Sanity.
+type Rich = { html?: string; body?: unknown };
 
-export interface Quote {
-  text: string;
-  name?: string;
-  role?: string;
+export type CsBlock = { _key: string; motif?: string } & (
+  | { _type: 'csLabel'; text: string; spaced?: boolean }
+  | ({ _type: 'csText' } & Rich)
+  | { _type: 'csStoryHeading'; number: string; text: string }
+  | { _type: 'csChallenges'; items: { _key: string; icon?: string; title: string; quote?: string; text?: string }[] }
+  | ({ _type: 'csQuote'; intro?: string; attribution?: string } & Rich)
+  | { _type: 'csFigure'; image: Image | null; motifs?: string[] }
+  | { _type: 'csEmbed'; url: string; title?: string; kind?: string }
+  | { _type: 'csCta' }
+);
+
+export interface CaseStudySection {
+  _key: string;
+  style: 'panel' | 'grid';
+  gridVariant?: 'challenge' | 'next';
+  motifs?: string[];
+  blocks: CsBlock[];
 }
-
-export type CaseStudySection =
-  | { _type: 'csText'; _key: string; heading?: string; bodyHtml?: string; body?: unknown; quotes?: Quote[] }
-  | {
-      _type: 'csChallenges';
-      _key: string;
-      heading: string;
-      introHtml?: string;
-      items: { title: string; quote?: Quote; bodyHtml?: string }[];
-    }
-  | {
-      _type: 'csStories';
-      _key: string;
-      heading: string;
-      introHtml?: string;
-      quote?: Quote;
-      stories: { title: string; bodyHtml?: string; body?: unknown; quotes?: Quote[]; image?: Image | null }[];
-    }
-  | { _type: 'csStats'; _key: string; heading?: string; stats: { value: string; label: string }[] }
-  | { _type: 'csTestimonials'; _key: string; heading?: string; testimonials: Testimonial[] };
 
 export interface CaseStudy {
   _id: string;
   title: string;
-  /** Hero headline; supports line breaks with "\n" and <mark> for highlight */
-  heading: string;
   slug: string;
+  order?: number;
   client: Client;
-  summary: { heading?: string; bodyHtml?: string; body?: unknown; quotes?: Quote[] };
+  /** Hero headline; "\n" = line break */
+  heading: string;
+  meta: { label: string; value: string }[];
   heroImage: Image | null;
+  /** Short teaser used on cards (clients page, previews) */
+  excerpt?: string;
   sections: CaseStudySection[];
-  next?: { heading: string; bodyHtml?: string; body?: unknown } | null;
-  seo: Seo;
+  seo: Seo & { ogTitle?: string };
   publishedAt?: string;
+  updatedAt?: string;
   draft?: boolean;
 }

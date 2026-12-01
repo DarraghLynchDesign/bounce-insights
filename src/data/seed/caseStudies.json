@@ -1,1 +1,649 @@
-[]
+[
+  {
+    "_id": "caseStudy-heineken",
+    "_type": "caseStudy",
+    "title": "Heineken",
+    "slug": "heineken",
+    "order": 1,
+    "client": {
+      "_id": "client-heineken",
+      "name": "Heineken Ireland",
+      "slug": "heineken",
+      "logo": {
+        "url": "/assets/img/6a349461090fb3eb9097da03_logo_heineken-720w.webp",
+        "alt": "Heineken"
+      },
+      "industry": {
+        "_id": "industry-food-and-beverage",
+        "slug": "food-and-beverage"
+      }
+    },
+    "heading": "What You Know vs.\nWhat You Need:\nWhy Heineken Chose Bounce",
+    "meta": [
+      {
+        "label": "Region",
+        "value": "Ireland"
+      },
+      {
+        "label": "Industry",
+        "value": "FMCG, Alcohol"
+      },
+      {
+        "label": "Research type",
+        "value": "Pack testing,\nCreative testing,\nBrand perceptions"
+      }
+    ],
+    "heroImage": {
+      "url": "/assets/img/6af3da509d4ebef7d02917bf_heineken-cs-e671-1536w.webp",
+      "alt": "Mary McMahon of Heineken Ireland and Charlie Butler of Bounce Insights beside their session board at Quirk's Dallas 2026"
+    },
+    "sections": [
+      {
+        "_type": "csSection",
+        "_key": "b8",
+        "style": "panel",
+        "motifs": [
+          "b",
+          "a"
+        ],
+        "blocks": [
+          {
+            "_type": "csLabel",
+            "_key": "b1",
+            "text": "Summary"
+          },
+          {
+            "_type": "csText",
+            "_key": "b2",
+            "html": "<p>In today’s world of growing polarisation and loneliness, Heineken is on a mission to brew the joy of true togetherness. For 150 years, the brand has been bringing the world together over a beer and consumer understanding has been an integral part of this. When it came to choosing a research partner to deliver agile insights, Heineken Ireland needed a solution that could provide research expertise without sacrificing speed or affordability. That’s why they chose Bounce.</p>"
+          },
+          {
+            "_type": "csQuote",
+            "_key": "b3",
+            "html": "It always feels like there has to be a compromise. Choose two of these (speed, cost efficiency and expertise), but you can’t choose three. We use a lot of full-service agencies and local agencies and we’re really happy with them. But <span class=\"cs-highlight\">what stood out with Bounce is that we can still get access to research consultants.</span> They poached a lot of experienced researchers from some of the big agencies, so I get access to them but with speed and affordability.",
+            "attribution": "Mary McMahon, Head of Insights, Media and Innovation, Heineken Ireland said:"
+          },
+          {
+            "_type": "csText",
+            "_key": "b4",
+            "html": "<p>Agility plays a fundamental role in Heineken’s mission to delight more consumers globally, because it allows the team to pivot and iterate. It also frees up more of their time to focus on diagnosing the problem at hand, crafting stronger stories and recommendations and tying the insights back to decisions.</p>"
+          },
+          {
+            "_type": "csQuote",
+            "_key": "b5",
+            "html": "That’s one of the reasons we really value Bounce. <span class=\"cs-highlight\">The agility and speed.</span> I put a research request into the team a couple of weeks ago on a Thursday and by Monday, I had the full report, accessible on the dashboard. So I knew, on Monday, I was getting it, and I was able to carve out time in my diary to absorb it and look at the insights from my brand’s perspective.",
+            "intro": "Mary shared an example:"
+          },
+          {
+            "_type": "csText",
+            "_key": "b6",
+            "html": "<p>Since partnering with Bounce in 2025, they’ve informed the launch of a new music festival in Ireland using agile insights, they’ve delved into Heineken’s connection to the World Cup and they’re rolling out a new RTD using pack testing results. All delivered in days by their dedicated Bounce research team.</p><p>In fact, Mary spoke on stage at Quirk’s Dallas 2026 with Bounce’s Co-CEO and Co-Founder, Charlie Butler about her experience ditching DIY tools for The Insights Operating System. But what specific problems were Heineken trying to solve and what impact have they seen since?</p>"
+          },
+          {
+            "_type": "csEmbed",
+            "_key": "b7",
+            "url": "https://www.linkedin.com/embed/feed/update/urn:li:share:7437855637910323200",
+            "title": "Mary McMahon's LinkedIn post about speaking with Bounce Insights at Quirk's Dallas 2026",
+            "kind": "linkedin"
+          }
+        ]
+      },
+      {
+        "_type": "csSection",
+        "_key": "b15",
+        "style": "grid",
+        "gridVariant": "challenge",
+        "motifs": [],
+        "blocks": [
+          {
+            "_type": "csLabel",
+            "_key": "b9",
+            "text": "The Challenge"
+          },
+          {
+            "_type": "csText",
+            "_key": "b10",
+            "html": "<p>When the Heineken Ireland insights team decided to partner with Bounce, there were three core challenges they needed to solve:</p>"
+          },
+          {
+            "_type": "csChallenges",
+            "_key": "b12",
+            "items": [
+              {
+                "_key": "b11",
+                "icon": "/assets/wf/6af3e99f78559b87f3e8b5aa_glyph-chart-pie-slice.svg",
+                "title": "Budget limitations after mandated agency spend",
+                "quote": "On the 1st of January, I have a pretty decent research budget. By the 2nd of January, by the time the PO’s have been raised [for our full-service agency partners], the budget is a lot smaller [for unexpected requests]. This makes the budget a real pain point for me."
+              },
+              {
+                "_key": "b13",
+                "icon": "/assets/wf/6af3e9aa78559b87f3e8bb18_glyph-hourglass.svg",
+                "title": "Timing limitations to deliver actionable insights",
+                "quote": "If I use a full-service agency and go into fieldwork for a couple of months, so much can change between briefing the project and getting the debrief."
+              },
+              {
+                "_key": "b14",
+                "icon": "/assets/wf/6af3e9ad27bcde4f1d47413e_glyph-user-switch.svg",
+                "title": "Capacity limitations as a team of 5",
+                "quote": "If anyone from my team is on annual leave for a few weeks, I need to lean on a vendor and have a solution at hand that can scale up to meet those needs. So, instead of just getting the dashboard, I’d also ask one of Bounce’s research consultants to pull out insights for me, put it in a deck or scale it all the way up to a debrief."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "csSection",
+        "_key": "b31",
+        "style": "panel",
+        "motifs": [],
+        "blocks": [
+          {
+            "_type": "csLabel",
+            "_key": "b16",
+            "text": "What you know vs. what you need"
+          },
+          {
+            "_type": "csText",
+            "_key": "b17",
+            "html": "<p>As Heineken works with multiple research agencies and is mandated to use them for certain projects, they could have chosen to take their research needs to them. But the team saw an opportunity to deliver <span class=\"cs-highlight\">the same depth of insights, faster and more cost effectively</span> for projects that require an agile approach.</p>"
+          },
+          {
+            "_type": "csQuote",
+            "_key": "b18",
+            "html": "We have strong relationships with our full-service agencies. As a global organisation, we’re mandated to use them for certain things, like innovation and market rollouts. The times I choose not to use them are when agility is key. If I want to test a hypothesis or check the sentiment of a brand, I’ll use a company like Bounce.",
+            "attribution": "Mary McMahon, Head of Insights, Media and Innovation, Heineken Ireland",
+            "motif": "c"
+          },
+          {
+            "_type": "csLabel",
+            "_key": "b19",
+            "text": "What we’ve achieved together",
+            "spaced": true
+          },
+          {
+            "_type": "csStoryHeading",
+            "_key": "b20",
+            "number": "1",
+            "text": "Delivering a new chapter in Heineken’s music legacy"
+          },
+          {
+            "_type": "csText",
+            "_key": "b21",
+            "html": "<p>Music has played a fundamental role in Heineken’s history. Hosting 30 four-day multi-stage festivals between 1990 and 1996 and the Heineken Green Energy festival in Ireland from 1996 to 2008 made this one of the most ambitious corporate music initiatives ever seen.</p><p>After sponsoring hundreds of music festivals since then, Heineken wanted to take back the reins to create an intimate and immersive live music experience that fans could truly connect with. This wasn’t a one-off marketing campaign; it was a return to a category the brand has long invested in and the team needed local, current answers about what the Irish audience want from this type of experience.</p><p>Through pre-launch testing with over 1,000 respondents, Heineken learnt current preferences around live music events among Gen Z and millennials, including artists, beverages, music genres, venues types, preferred days of the week and ticket prices. They also tested a series of potential festival names to identify the most compelling option, with Green Light coming out on top.</p>"
+          },
+          {
+            "_type": "csFigure",
+            "_key": "b22",
+            "image": {
+              "url": "/assets/img/6af3da2e6fdaae059b436ab8_heineken-cs-808d-1186w.webp",
+              "alt": "Launch of Heineken GREENLIGHT, Heineken Ireland's live music experience"
+            },
+            "motifs": []
+          },
+          {
+            "_type": "csText",
+            "_key": "b23",
+            "html": "<p>Having these insights delivered in days by a dedicated research lead who could help unpick the results and identify what they meant for Heineken enabled the team to action the recommendations. As a result, Heineken GREENLIGHT launched in May 2026, turning Ireland’s bank holidays into city-wide music takeovers.</p><p>Total attendance across the May weekend reached several thousand, seeing performances from the likes of Mike Skinner, Basement Jaxx and DJ Seinfeld. Festival ambassador and BBC Radio 6 Music DJ Deb Grant said “the Dublin shows were some of the best I’ve ever experienced”.</p>"
+          },
+          {
+            "_type": "csQuote",
+            "_key": "b24",
+            "html": "Heineken has a long history of supporting music culture in Ireland, and Heineken GREENLIGHT marks an exciting evolution of that commitment.",
+            "intro": "Fiona Curtin, Marketing Director at Heineken Ireland shared:",
+            "motif": "d"
+          },
+          {
+            "_type": "csStoryHeading",
+            "_key": "b25",
+            "number": "2",
+            "text": "A growing presence in the RTD space",
+            "motif": "e"
+          },
+          {
+            "_type": "csText",
+            "_key": "b26",
+            "html": "<p>As a brewing powerhouse, Heineken spent decades prioritising its core beer portfolio. However, over the past 10 years, the brand has embraced the exploding global demand for ready-to-drink beverages.</p><p>This began with ‘beer-plus’ offerings like Desperados and Cider, followed by Hard Seltzer brand, Pure Piraña. In 2023, this expanded into premium canned cocktails. Heineken UK acquired a significant stake in SERVED, a fast-growing premium RTD brand co-owned by Ellie Goulding.</p><p>To support the brand into its next stage of growth, the team needed to understand consumer perceptions of the can and multipack designs for SERVED and why they felt that way. They also wanted to test which product description was clearest and most compelling.</p>"
+          },
+          {
+            "_type": "csFigure",
+            "_key": "b27",
+            "image": {
+              "url": "/assets/img/6af5a2927439356cf3a5f9c6_rtd-heineken-case-study-1600w.webp",
+              "alt": "Two people toasting with Pure Piraña Fruit Punch cans in Melon Berry and Pine Lime flavours"
+            },
+            "motifs": []
+          },
+          {
+            "_type": "csQuote",
+            "_key": "b28",
+            "html": "One of my colleagues was testing some RTD’s and a new pack design. We created a questionnaire, but we were very busy. You know, you’re writing the questionnaire and your Microsoft Teams is popping up and your emails are coming in and it’s hard to focus. We wrote it, we put it in and we thought we were happy with it. But <span class=\"cs-highlight\">one of the research consultants at Bounce proactively gave us his perspective.</span> ‘With what you’re trying to find out here, if you ask those three questions in a slightly different way, you’ll get better results.’ <span class=\"cs-highlight\">We trusted him, we changed it and got the results we actually needed.</span>"
+          },
+          {
+            "_type": "csText",
+            "_key": "b29",
+            "html": "<p>The results provided a distinct winner for both the pack design testing and the product description and the team are now implementing these learnings in an updated pack roll-out for SERVED.</p>"
+          },
+          {
+            "_type": "csQuote",
+            "_key": "b30",
+            "html": "Another problem brand-side is the pain of not being able to decide on something. But <span class=\"cs-highlight\">because of his guidance, we had a clear winner.</span> So we were able to make the decision and move on and now we’re rolling it out."
+          }
+        ]
+      },
+      {
+        "_type": "csSection",
+        "_key": "b36",
+        "style": "grid",
+        "gridVariant": "next",
+        "motifs": [],
+        "blocks": [
+          {
+            "_type": "csLabel",
+            "_key": "b32",
+            "text": "What’s next?"
+          },
+          {
+            "_type": "csText",
+            "_key": "b33",
+            "html": "<p>Right now, Heineken Ireland are using Bounce to find out how the GREENLIGHT events and campaign have influenced associations and perceptions of the brand, especially in relation to music.</p><p>So far, the results have seen a marked increase in unprompted and prompted music associations, ad recall and memorability, as well as growing sentiment that Heineken is ‘a brand for me’. A clear indication that the events resonated with the desired Gen Z audience in a way that ties Heineken back to its roots in music.</p>"
+          },
+          {
+            "_type": "csFigure",
+            "_key": "b34",
+            "image": {
+              "url": "/assets/img/6af3db399696dfdfa70e5c99_heineken-cs-9404-1600w.webp",
+              "alt": "Heineken Ireland and Bounce Insights teams at the Bounce stand at Quirk's Dallas 2026"
+            },
+            "motifs": [
+              "f",
+              "g"
+            ]
+          },
+          {
+            "_type": "csCta",
+            "_key": "b35"
+          }
+        ]
+      }
+    ],
+    "seo": {
+      "title": "Heineken Case Study: Agile Insights in Days | Bounce Insights",
+      "description": "How Heineken Ireland gets expert-led consumer insights in days with Bounce, from launching GREENLIGHT to testing new RTD pack designs.",
+      "ogTitle": "What You Know vs. What You Need: Why Heineken Chose Bounce",
+      "ogImage": {
+        "url": "/assets/wf/6af62c55caee8416ed3572c8_Case-Study-Heineken-Opengraph-Image.jpg",
+        "alt": ""
+      }
+    },
+    "publishedAt": "2026-11-11"
+  },
+  {
+    "_id": "caseStudy-pernod-ricard",
+    "_type": "caseStudy",
+    "title": "Pernod Ricard",
+    "slug": "pernod-ricard",
+    "order": 2,
+    "client": {
+      "_id": "client-pernod-ricard",
+      "name": "Pernod Ricard Irish Distillers",
+      "slug": "pernod-ricard",
+      "logo": {
+        "url": "/assets/wf/662781ec8b5fbbdf10786f69_Pernod-Ricard.svg",
+        "alt": "Pernod Ricard"
+      },
+      "industry": {
+        "_id": "industry-food-and-beverage",
+        "slug": "food-and-beverage"
+      }
+    },
+    "heading": "On a Quest for\nConsumer Centricity\nwith Pernod Ricard",
+    "excerpt": "In a one-year partnership, Pernod Ricard Irish Distillers spoke to 9,950 consumers with Bounce, turning real-time consumer connection into a game-changer across the business.",
+    "meta": [
+      {
+        "label": "Region",
+        "value": "Ireland"
+      },
+      {
+        "label": "Industry",
+        "value": "FMCG, Spirits"
+      },
+      {
+        "label": "Research type",
+        "value": "Brand perceptions,\nCampaign research,\nPackaging research"
+      }
+    ],
+    "heroImage": {
+      "url": "/assets/wf/6644b7555630a01dd535d1e2_Case-Study-Pernod-Ricard-Opengraph-image.png",
+      "alt": "Pernod Ricard and Bounce Insights case study"
+    },
+    "sections": [
+      {
+        "_type": "csSection",
+        "_key": "l3",
+        "style": "panel",
+        "motifs": [
+          "b",
+          "a"
+        ],
+        "blocks": [
+          {
+            "_type": "csLabel",
+            "_key": "l4",
+            "text": "Summary"
+          },
+          {
+            "_type": "csText",
+            "_key": "l5",
+            "html": "<p>Pernod Ricard Irish Distillers (IDL) was on a mission to build a truly ‘consumer-centric’ strategy across its wide portfolio of brands.</p><p>In the one-year partnership with Bounce, Pernod Ricard spoke to <span class=\"cs-highlight\">9,950 consumers</span>, turning their work together into a game-changer across the business.</p>"
+          },
+          {
+            "_type": "csQuote",
+            "_key": "l6",
+            "html": "Bounce is an exciting new addition to our insights partnerships here in Irish Distillers. The platform allows us to <span class=\"cs-highlight\">put the consumer at the heart of everything we do</span>. The agility and speed of results coupled with the user-friendly interface make it easy for our teams to get the answers to strategic questions and continue to enhance our product offerings",
+            "attribution": "Stuart Byrne, Global Senior Insights Manager Pernod Ricard IDL"
+          }
+        ]
+      },
+      {
+        "_type": "csSection",
+        "_key": "l7",
+        "style": "grid",
+        "gridVariant": "challenge",
+        "motifs": [],
+        "blocks": [
+          {
+            "_type": "csLabel",
+            "_key": "l8",
+            "text": "The Challenge"
+          },
+          {
+            "_type": "csText",
+            "_key": "l9",
+            "html": "<p>How can I improve my consumer-centric strategy? With a highly engaged marketing team focusing on growing their brands, Pernod Ricard needed to make the right decisions fast.</p>"
+          },
+          {
+            "_type": "csChallenges",
+            "_key": "l10",
+            "items": [
+              {
+                "_key": "l11",
+                "icon": "/assets/wf/6af3e99f78559b87f3e8b5aa_glyph-chart-pie-slice.svg",
+                "title": "Fragmented insights budgets",
+                "text": "The lack of providers’ agility led to fragmented insights budgets and challenges in accessing consumer sentiment among target audiences."
+              },
+              {
+                "_key": "l12",
+                "icon": "/assets/wf/6af3e9aa78559b87f3e8bb18_glyph-hourglass.svg",
+                "title": "Costly, time-consuming campaign measurement",
+                "text": "Measuring campaign performance was both costly and time-consuming."
+              },
+              {
+                "_key": "l13",
+                "icon": "/assets/wf/6af3e9ad27bcde4f1d47413e_glyph-user-switch.svg",
+                "title": "A short-term gap in brand momentum",
+                "text": "While using equity trackers helped longer-term brand performance, there was a shorter-term gap in understanding the momentum of the Pernod Ricard portfolio. They wanted answers to key business questions such as: how do consumers perceive our brands? And is there a need to drive further consumer-centricity within the business?"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "csSection",
+        "_key": "l14",
+        "style": "panel",
+        "motifs": [],
+        "blocks": [
+          {
+            "_type": "csLabel",
+            "_key": "l15",
+            "text": "How we helped"
+          },
+          {
+            "_type": "csText",
+            "_key": "l16",
+            "html": "<p>Bounce was the perfect partner for Pernod Ricard; with the dedicated support of an expert Research Lead, collaborative planning with the team, and access to the monthly consumer insights report, the client was able to conduct several projects in line with their annual insights priorities.</p><p>An in-person training session for the Pernod Ricard team taught them to be platform-fluent, discuss the various types of research that they use regularly, and plan for the following months ahead. With new and dynamic research techniques, Pernod Ricard started to adopt <span class=\"cs-highlight\">fresh approaches to their campaigns</span>, which helped them in their quest for consumer centricity.</p>"
+          },
+          {
+            "_type": "csLabel",
+            "_key": "l17",
+            "text": "What we’ve achieved together",
+            "spaced": true
+          },
+          {
+            "_type": "csStoryHeading",
+            "_key": "l18",
+            "number": "1",
+            "text": "Insights for Jameson, Absolut and new launches"
+          },
+          {
+            "_type": "csText",
+            "_key": "l19",
+            "html": "<p>The research conducted for St. Patrick’s Day provided valuable insights crucial for planning future Jameson campaigns. Similarly, Pride Month research shed light on Absolut’s Pride associations, guiding strategic decisions. Plus, packaging research streamlined product launches.</p><p>Having evidence-based validation at their fingertips helped Pernod Ricard IDL get the green light to dive into ambitious projects, secure bigger investments, and make the right decisions on the fly.</p>"
+          },
+          {
+            "_type": "csStoryHeading",
+            "_key": "l20",
+            "number": "2",
+            "text": "Real consumer feedback within 24 hours",
+            "motif": "e"
+          },
+          {
+            "_type": "csText",
+            "_key": "l21",
+            "html": "<p>Internally, this partnership has revolutionised how Pernod Ricard communicated, going from numbers only to offering <span class=\"cs-highlight\">real consumer feedback within 24 hours</span>, turbocharging meetings, and guiding high-level vision down to daily decisions. This shift was key to accelerating growth and forging internal alignment.</p><p>The partnership with Bounce didn’t just benefit the business regionally. Ireland’s role as a testbed market for other Pernod Ricard markets showed the global impact of this initiative, making it truly transformative.</p>"
+          }
+        ]
+      },
+      {
+        "_type": "csSection",
+        "_key": "l1",
+        "style": "grid",
+        "gridVariant": "next",
+        "motifs": [],
+        "blocks": [
+          {
+            "_type": "csCta",
+            "_key": "l2"
+          }
+        ]
+      }
+    ],
+    "seo": {
+      "title": "Pernod Ricard Case Study: Consumer Centricity | Bounce Insights",
+      "description": "How Pernod Ricard Irish Distillers spoke to 9,950 consumers in a year with Bounce to build a truly consumer-centric strategy.",
+      "ogImage": {
+        "url": "/assets/wf/6644b7555630a01dd535d1e2_Case-Study-Pernod-Ricard-Opengraph-image.png",
+        "alt": ""
+      }
+    },
+    "publishedAt": "2024-05-15"
+  },
+  {
+    "_id": "caseStudy-coca-cola-hbc",
+    "_type": "caseStudy",
+    "title": "Coca-Cola HBC",
+    "slug": "coca-cola-hbc",
+    "order": 3,
+    "client": {
+      "_id": "client-coca-cola-hbc",
+      "name": "Coca-Cola HBC",
+      "slug": "coca-cola-hbc",
+      "logo": {
+        "url": "/assets/wf/6632bbf32af7cff159503981_Coca-Cola-HBC.svg",
+        "alt": "Coca-Cola HBC"
+      },
+      "industry": {
+        "_id": "industry-food-and-beverage",
+        "slug": "food-and-beverage"
+      }
+    },
+    "heading": "Bouncing Ahead:\nCoca-Cola HBC’s\nStrategic Leap",
+    "excerpt": "Since 2021, Bounce has helped Coca-Cola HBC become an insights-driven organisation, with consumers at the front of their decision-making.",
+    "meta": [
+      {
+        "label": "Region",
+        "value": "Ireland"
+      },
+      {
+        "label": "Industry",
+        "value": "FMCG, Soft drinks"
+      },
+      {
+        "label": "Research type",
+        "value": "Consumer behaviour tracking,\nPackaging & flavour evaluation,\nNPD"
+      }
+    ],
+    "heroImage": {
+      "url": "/assets/wf/6644b6fc3fdfc03275530a2f_Case-Study-Coca-Cola-HBC-Opengraph-image.png",
+      "alt": "Coca-Cola HBC and Bounce Insights case study"
+    },
+    "sections": [
+      {
+        "_type": "csSection",
+        "_key": "l22",
+        "style": "panel",
+        "motifs": [
+          "b",
+          "a"
+        ],
+        "blocks": [
+          {
+            "_type": "csLabel",
+            "_key": "l23",
+            "text": "Summary"
+          },
+          {
+            "_type": "csText",
+            "_key": "l24",
+            "html": "<p>We have been working with Coca-Cola HBC (CCH) since 2021, helping them become an insights-driven organisation; with consumers at the front of their decision-making.</p><p>Working with Bounce has transformed Coca-Cola HBC’s approach to consumer insights. Quick access to actionable feedback through ad-hoc surveys has <span class=\"cs-highlight\">boosted research volume and decision-making confidence</span>, enabling CCH to provide customer-specific insights and making a step-change in customer-centricity.</p>"
+          },
+          {
+            "_type": "csQuote",
+            "_key": "l25",
+            "html": "In a fast-paced industry, the turnaround speed of survey concept to results delivery allows for our strategic questions to be answered quickly. Coupled with a very supportive and knowledgeable team who make a real effort to understand our business needs in detail, <span class=\"cs-highlight\">Bounce has firmly established itself as one of our most trusted and important research partners</span>, and one we look forward to collaborating further with in future.",
+            "attribution": "Richard Harten, Category Insights Manager, Coca-Cola HBC"
+          }
+        ]
+      },
+      {
+        "_type": "csSection",
+        "_key": "l26",
+        "style": "grid",
+        "gridVariant": "challenge",
+        "motifs": [],
+        "blocks": [
+          {
+            "_type": "csLabel",
+            "_key": "l27",
+            "text": "The Challenge"
+          },
+          {
+            "_type": "csText",
+            "_key": "l28",
+            "html": "<p>As the market bounced back from COVID-19 restrictions, CCH found itself racing to keep up with rapidly shifting consumer behaviours. The main challenge? Getting regular insights straight from the audience they cared about, to drive innovation and make effective decisions.</p>"
+          },
+          {
+            "_type": "csChallenges",
+            "_key": "l29",
+            "items": [
+              {
+                "_key": "l30",
+                "icon": "/assets/wf/6af3e99f78559b87f3e8b5aa_glyph-chart-pie-slice.svg",
+                "title": "Lacking insights into the “why”",
+                "text": "Despite having plenty of sales data, they struggled to understand why people were making certain choices and missed having direct connections with their target audience."
+              },
+              {
+                "_key": "l31",
+                "icon": "/assets/wf/6af3e9ad27bcde4f1d47413e_glyph-user-switch.svg",
+                "title": "Limited access to local consumers",
+                "text": "This lack of insight into the ‘why’ behind consumer actions, and limited access to local consumers, made it tough to make quick, and successful decisions."
+              },
+              {
+                "_key": "l32",
+                "icon": "/assets/wf/6af3e9aa78559b87f3e8bb18_glyph-hourglass.svg",
+                "title": "Research reserved for big budgets",
+                "text": "Market research was mainly reserved for big projects with big budgets, slowing down CCH’s ability to adapt to changing consumer needs."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "csSection",
+        "_key": "l33",
+        "style": "panel",
+        "motifs": [],
+        "blocks": [
+          {
+            "_type": "csLabel",
+            "_key": "l34",
+            "text": "How we helped"
+          },
+          {
+            "_type": "csText",
+            "_key": "l35",
+            "html": "<p>CCH got more than just the run-of-the-mill respondents. Our team of experts built a bespoke community that enabled CCH to ask <span class=\"cs-highlight\">the right questions to the right people at the right time</span>. They honed in on niche groups like energy drink enthusiasts, tackling smaller projects and diving deep into unanswered questions.</p><p>With our support, CCH’s internal team focused on actionable insights, from double-checking consumer responses to gathering feedback on freshly launched products.</p>"
+          },
+          {
+            "_type": "csQuote",
+            "_key": "l36",
+            "html": "Bounce is any Insights Manager’s dream come true – Agility, speed and great support from the team. They pair technological and consultancy expertise in an excellent end to end service. The platform is really user friendly and the turnover time is impressive, giving fast paced organisations a ready to use tool to answer strategic questions and capture market dynamics",
+            "attribution": "Sergio Salazzari, Head of Product, Coca-Cola",
+            "motif": "c"
+          },
+          {
+            "_type": "csLabel",
+            "_key": "l37",
+            "text": "What we’ve achieved together",
+            "spaced": true
+          },
+          {
+            "_type": "csStoryHeading",
+            "_key": "l38",
+            "number": "1",
+            "text": "Launching a premium sparkling soft drink with confidence"
+          },
+          {
+            "_type": "csText",
+            "_key": "l39",
+            "html": "<p>The strategic dips that CCH completed were often focused on New Product Development (NPD). For example, before launching a premium sparkling soft drink, CCH probed consumers about everything from flavour preferences to shelf placement. All of these questions were tested with the Bounce platform and the support of the research team, allowing them to enter the market confidently.</p><p>They were also able to follow up post-launch to gauge consumer feedback, make sense of sales data, and identify areas for improvement.</p>"
+          },
+          {
+            "_type": "csStoryHeading",
+            "_key": "l40",
+            "number": "2",
+            "text": "Becoming truly consumer-centric",
+            "motif": "e"
+          },
+          {
+            "_type": "csText",
+            "_key": "l41",
+            "html": "<p>Working with Bounce has led to initiatives such as the creation of an internal cross-functional team to investigate mixer strategy, from occasion to pricing.</p><p>CCH is staying ahead of market trends leveraging Bounce for different forms of tracking, monitoring consumer perceptions and reactions, and gaining regular insights across channels to support a holistic view of the market and optimise their innovation strategies. Beyond NPD, CCH continues to leverage Bounce for strategic projects across various product categories.</p>"
+          }
+        ]
+      },
+      {
+        "_type": "csSection",
+        "_key": "l1",
+        "style": "grid",
+        "gridVariant": "next",
+        "motifs": [],
+        "blocks": [
+          {
+            "_type": "csCta",
+            "_key": "l2"
+          }
+        ]
+      }
+    ],
+    "seo": {
+      "title": "Coca-Cola HBC Case Study: Becoming Consumer-Centric | Bounce Insights",
+      "description": "How Coca-Cola HBC uses Bounce for agile NPD research, tracking and expert research support to become truly consumer-centric.",
+      "ogImage": {
+        "url": "/assets/wf/6644b6fc3fdfc03275530a2f_Case-Study-Coca-Cola-HBC-Opengraph-image.png",
+        "alt": ""
+      }
+    },
+    "publishedAt": "2024-05-16"
+  }
+]

@@ -1,0 +1,33 @@
+---
+import type { CaseStudy } from '../../lib/types';
+import { srcset } from '../../lib/images';
+interface Props { study: CaseStudy }
+const { study } = Astro.props;
+const br = (s: string) => s.split('\n');
+---
+<section class="cs-hero">
+  <div class="cs-grid is-hero"></div>
+  <div class="padding-global"><div class="container-large"><div class="cs-hero_grid">
+    <div>
+      {study.client.logo && (
+        <div class="cs2-logo"><img src={study.client.logo.url} srcset={srcset(study.client.logo.url)} sizes="200px" alt={study.client.name} class="cs2-logo_img" /></div>
+      )}
+      <h1 class="cs2-title is-hero">{br(study.heading).map((l, i) => <>{i > 0 && <br />}{l}</>)}</h1>
+      {study.meta?.length > 0 && (
+        <div class="cs-hero-meta">
+          {study.meta.map((m) => (
+            <div>
+              <div class="cs-hero-meta_label">{m.label}</div>
+              <div class="cs-hero-meta_value">{br(m.value).map((l, i) => <>{i > 0 && <br />}{l}</>)}</div>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+    {study.heroImage && (
+      <div class="cs-hero_media"><div class="cs-hero_image-wrap">
+        <img src={study.heroImage.url} srcset={srcset(study.heroImage.url)} sizes="(max-width: 991px) 100vw, 50vw" fetchpriority="high" alt={study.heroImage.alt ?? ''} class="cs-image is-hero" />
+      </div></div>
+    )}
+  </div></div></div>
+</section>

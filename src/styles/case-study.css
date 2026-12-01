@@ -1,0 +1,14 @@
+/* Case study template styles (from the Heineken page custom code in Webflow). */
+.main-wrapper{overflow-x:clip;}
+.cs-highlight{-webkit-box-decoration-break:clone;box-decoration-break:clone;}
+/* Background grid lives in native styles: .cs-grid and its is-hero / is-challenge / is-next combos */
+.cs-grid{-webkit-mask-repeat:no-repeat;}
+.cs-grid.is-hero{-webkit-mask-image:radial-gradient(900px 900px at 30% 70%,#000 0%,transparent 100%);}
+.cs-grid.is-challenge{-webkit-mask-image:radial-gradient(1030px 1030px at 113% 40px,#000 0%,transparent 100%),radial-gradient(1030px 1030px at -14% calc(100% + 240px),#000 0%,transparent 100%);}
+.cs-grid.is-next{-webkit-mask-image:radial-gradient(1030px 1030px at 120% 210px,#000 0%,transparent 100%),radial-gradient(1030px 1030px at -7% calc(100% + 110px),#000 0%,transparent 100%);}
+/* Animated vertical lines: base fades in from 0 at the top, trail loops with no pause */
+.cs-line{-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 40%);mask-image:linear-gradient(180deg,transparent 0%,#000 40%);}
+.cs-line::after{content:"";position:absolute;left:0;top:0;width:100%;height:45%;background-image:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,0.38) 42%,#ff41ec 100%);transform:translateY(-100%);animation:cs-line-flow 2.4s cubic-bezier(.4,0,.6,1) infinite;will-change:transform;}
+.cs-line.is-center::after{animation-delay:-.8s;}
+@keyframes cs-line-flow{0%{transform:translateY(-100%);}100%{transform:translateY(222%);}}
+@media (prefers-reduced-motion: reduce){.cs-line::after{display:none;}}

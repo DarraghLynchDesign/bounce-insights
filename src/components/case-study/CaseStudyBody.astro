@@ -1,0 +1,104 @@
+---
+// Renders case study sections/blocks using the Heineken page's cs-* components.
+// Consecutive "prose" blocks (label, text, story heading, challenges) share one .cs-prose wrapper, exactly as
+// the hand-built page did; quotes, figures, embeds and the CTA sit between them.
+import type { CaseStudy, CsBlock } from '../../lib/types';
+import { srcset } from '../../lib/images';
+import { html as toHtml } from '../../lib/cms';
+import CaseStudyCta from './CaseStudyCta.astro';
+import Motif from './Motif.astro';
+
+interface Props { study: CaseStudy }
+const { study } = Astro.props;
+
+const PROSE = new Set(['csLabel', 'csText', 'csStoryHeading', 'csChallenges']);
+type Group = { kind: 'prose'; blocks: CsBlock[] } | { kind: 'single'; block: CsBlock };
+function group(blocks: CsBlock[]): Group[] {
+  const out: Group[] = [];
+  for (const b of blocks) {
+    const last = out.at(-1);
+    const startsNewProse = b.motif && PROSE.has(b._type); // a motif anchors a fresh prose group (.is-anchor)
+    if (PROSE.has(b._type) && last?.kind === 'prose' && !startsNewProse) last.blocks.push(b);
+    else if (PROSE.has(b._type)) out.push({ kind: 'prose', blocks: [b] });
+    else out.push({ kind: 'single', block: b });
+  }
+  return out;
+}
+---
+{study.sections.map((section) => (
+  <section class:list={[section.style === 'panel' ? 'cs-panel' : 'cs-section is-grid']}>
+    {section.style === 'grid' && <div class:list={['cs-grid', section.gridVariant && `is-${section.gridVariant}`]}></div>}
+    {(section.motifs ?? []).map((m) => <Motif id={m} />)}
+    <div class="padding-global">
+      <div class="cs-content">
+        {group(section.blocks).map((g, gi) =>
+          g.kind === 'prose' ? (
+            <div class:list={['cs-prose', g.blocks[0].motif && 'is-anchor']}>
+              {g.blocks[0].motif && <Motif id={g.blocks[0].motif} />}
+              {section.style === 'grid' && gi === 0 && <div class:list={['cs-line', section.gridVariant === 'next' && 'is-short']}></div>}
+              {g.blocks.map((b) =>
+                b._type === 'csLabel' ? (
+                  <div class:list={['cs-label-row', b.spaced && 'is-spaced']}><h2 class="cs-label">{b.text}</h2></div>
+                ) : b._type === 'csText' ? (
+                  <Fragment set:html={toHtml(b).replace(/<p>/g, '<p class="cs-text">')} />
+                ) : b._type === 'csStoryHeading' ? (
+                  <h3 class="cs-subheading"><span class="cs-number">{b.number}</span> {b.text}</h3>
+                ) : b._type === 'csChallenges' ? (
+                  b.items.map((it) => (
+                    <div class="cs-challenge">
+                      <div class="cs-challenge_header">
+                        {it.icon && <img src={it.icon} loading="lazy" alt="" class="cs-challenge_icon" />}
+                        <h3 class="cs-challenge_title">{it.title}</h3>
+                      </div>
+                      {it.text && <p class="cs-text" set:html={it.text} />}
+                      {it.quote && (
+                        <div class="cs-quote is-inline">
+                          <div class="cs-quote_mark is-inline">“</div>
+                          <p class="cs-quote_text is-plain" set:html={it.quote} />
+                        </div>
+                      )}
+                    </div>
+                  ))
+                ) : null,
+              )}
+            </div>
+          ) : g.block._type === 'csQuote' ? (
+            <div class:list={['cs-card', gi === group(section.blocks).length - 1 && 'is-last']}>
+              {g.block.motif && <Motif id={g.block.motif} />}
+              {g.block.intro && <p class="cs-card_heading">{g.block.intro}</p>}
+              {g.block.intro || !g.block.attribution ? (
+                <div class="cs-quote"><div class="cs-quote_mark">“</div><p class="cs-quote_text" set:html={toHtml(g.block, true)} /></div>
+              ) : (
+                <div>
+                  <div class="cs-quote"><div class="cs-quote_mark">“</div><p class="cs-quote_text" set:html={toHtml(g.block, true)} /></div>
+                  <p class="cs-card_heading is-attribution">{g.block.attribution}</p>
+                </div>
+              )}
+            </div>
+          ) : g.block._type === 'csFigure' ? (
+            <div class="cs-figure">
+              {g.block.image && (
+                <div class="cs-figure_image">
+                  <img src={g.block.image.url} srcset={srcset(g.block.image.url)} sizes="(max-width: 991px) 100vw, 860px" loading="lazy" alt={g.block.image.alt ?? ''} class="cs-image" />
+                </div>
+              )}
+              {(g.block.motifs ?? []).map((m) => <Motif id={m} />)}
+            </div>
+          ) : g.block._type === 'csEmbed' ? (
+            <div class="cs2-embed">
+              <div class="w-embed"><iframe class="cs2-li-frame" src={g.block.url} width="100%" height="780" frameborder="0" allowfullscreen loading="lazy" title={g.block.title}></iframe></div>
+            </div>
+          ) : g.block._type === 'csCta' ? (
+            <CaseStudyCta />
+          ) : null,
+        )}
+      </div>
+    </div>
+  </section>
+))}
+
+<style is:global>
+  .cs2-li-frame { display: block; width: 100% !important; max-width: none !important; height: 780px; border: 0; border-radius: 0.75rem; background: #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1); }
+  @media screen and (max-width: 767px) { .cs2-li-frame { height: 830px; } }
+  @media screen and (max-width: 479px) { .cs2-li-frame { height: 870px; } }
+</style>
