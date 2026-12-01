@@ -24,7 +24,7 @@ const updated = post.updatedAt ? formatDate(post.updatedAt) : null;
   <h1 class="heading-style-h1">{post.title}</h1>
   <div class="spacer-xsmall"></div>
   <div class="max-width-large"><div class="text-size-large text-color-secondary">{post.summary}</div></div>
-</div>
+</div></div>
 <div class="spacer-xlarge"></div>
 <div class="post-header_image-wrapper">
   {post.mainImage && <img src={post.mainImage.url} srcset={srcset(post.mainImage.url)} sizes="(max-width: 1280px) 100vw, 1280px" alt={post.mainImage.alt ?? ''} title={post.mainImage.title} fetchpriority="high" class="post-header_image" />}
@@ -62,4 +62,4 @@ const updated = post.updatedAt ? formatDate(post.updatedAt) : null;
   </div>
 </div>
 {bodyHtml && <div class="post-content_richtext w-richtext" set:html={bodyHtml} />}
-</div></div></div></div></header>
+</div></div></div></header>

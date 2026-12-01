@@ -164,7 +164,20 @@ const rest = posts.filter((p) => !p.featured);
         os.remove(comp)
 
 
+def promote_h1():
+    """Pages whose main heading Webflow marked up as <h2> get a proper <h1> (same classes, same look)."""
+    for path, old in [(f'{P}/app-support/02-BookDemoForm.astro', '<h2 class="heading-3">')]:
+        if os.path.exists(path):
+            s = read(path)
+            i = s.find(old)
+            if i != -1:
+                j = s.find('</h2>', i)
+                s = s[:i] + '<h1 class="heading-3">' + s[i + len(old):j] + '</h1>' + s[j + 5:]
+                write(path, s)
+
+
 if __name__ == '__main__':
+    promote_h1()
     use_shared()
     logo_banner()
     about_team()

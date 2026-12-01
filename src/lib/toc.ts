@@ -20,6 +20,11 @@ const slugify = (s: string) =>
 
 export function withToc(html: string, levels = [2, 3, 4, 5, 6]) {
   const $ = cheerio.load(`<div id="__toc">${html}</div>`, null, false);
+  // Only the page title should be an <h1>: demote H1s inside rich text (keeping their look) for SEO
+  $('h1').each((_, el) => {
+    el.tagName = 'h2';
+    $(el).addClass('heading-style-h1');
+  });
   const used = new Set<string>();
   const root: TocNode = { id: '', text: '', level: 1, children: [] };
   const stack: TocNode[] = [root];
