@@ -1,0 +1,35 @@
+{
+  "slug": "what-are-the-drivers-for-people-to-purchase-my-brands-products",
+  "name": "What are the drivers for people to purchase my brand's products?",
+  "shortDescription": "Uncover motivations, habits, and competitive advantages for smarter brand decisions.",
+  "additionalDescriptionHtml": "<p>Our brand experts support you in identifying growth opportunities.</p>",
+  "headerImage": {
+    "url": "/assets/img/663257e93af0167adf009163_pexels-photo-12360539-536w.webp",
+    "alt": ""
+  },
+  "explainerHtml": "<p>We're your strategic partners, powered by AI. Together we can explore the complex landscape of consumer behavior and market dynamics. Whether you're launching a new product, expanding your portfolio, or refining your brand's messaging, our platform provides you with the insights you need to make informed decisions and answer the core business questions.</p><p>We start by looking into the minds and hearts of consumers to understand what motivates their purchasing behavior. Through comprehensive analysis, we uncover consumption habits and the role your brand plays in their lives. By understanding product attributes and consumer perceptions, we help you identify the key drivers behind purchase decisions, giving you invaluable insights into what resonates with your target audience.</p><p>But we don't stop there. With our competitive landscape analysis you can go beyond observation to uncover the elements that make you bounce ahead the competition. We support you in identifying your distinctive advantages and highlighting areas where you can capitalize on opportunities for innovation and growth.</p><p>It's important to cover all grounds; as well as identifying your strengths we help you hold a mirror up to recognize weaknesses and unmet needs in the market. By pinpointing areas for improvement, you'll have the confidence to develop strategies that address consumer pain points and drive meaningful change.</p><p>With our expert team of researchers by your side, you're not navigating the market blindly – you're armed with the insights and knowledge needed to make strategic decisions that boost your brand forward.</p>",
+  "businessArea": "shopper",
+  "insightCategory": "usage-attitudes",
+  "relatedCaseStudy": "bouncing-ahead-coca-cola-hbcs-strategic-leap",
+  "relatedTestimonial": "testimonial-coca-cola-sergio-salazzari",
+  "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" aria-hidden=\"true\" role=\"img\" class=\"iconify iconify--ph\" width=\"100%\" height=\"100%\" preserveAspectRatio=\"xMidYMid meet\" viewBox=\"0 0 256 256\"><path fill=\"currentColor\" d=\"m216 64l-12.2 66.9a15.9 15.9 0 0 1-15.7 13.1H62.5L48 64Z\" opacity=\".2\"/><path fill=\"currentColor\" d=\"m211.7 132.3l12.2-66.9a7.7 7.7 0 0 0-1.8-6.5A7.9 7.9 0 0 0 216 56H54.7l-4.9-26.9A16 16 0 0 0 34.1 16H16a8 8 0 0 0 0 16h18.1l27.4 151a28 28 0 1 0 43.8 9h53.4a28 28 0 1 0 25.3-16H76.5l-4.4-24h116a24 24 0 0 0 23.6-19.7ZM92 204a12 12 0 1 1-12-12a12 12 0 0 1 12 12Zm104 0a12 12 0 1 1-12-12a12 12 0 0 1 12 12ZM57.6 72h148.8L196 129.4a8 8 0 0 1-7.9 6.6H69.2Z\"/></svg>",
+  "teamMessages": [
+    {
+      "person": "team-liz-corcoran",
+      "message": "I have the results of your business question ready!"
+    },
+    {
+      "person": "team-maire-mccarron",
+      "message": "You can test the following marketing strategy based on our insights..."
+    },
+    {
+      "person": null,
+      "message": "Based on this data, you should raise the price of..."
+    }
+  ],
+  "cta": {
+    "heading": "Find out what are the drivers for people to purchase your brand's products.",
+    "support": "Get a superfast answer backed up by real human insight. "
+  },
+  "draft": false
+}

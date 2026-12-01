@@ -1,0 +1,38 @@
+[
+  {
+    "_id": "client-heineken",
+    "_type": "client",
+    "name": "Heineken Ireland",
+    "slug": "heineken",
+    "logo": null,
+    "industry": {
+      "_id": "industry-food-and-beverage",
+      "slug": "food-and-beverage"
+    }
+  },
+  {
+    "_id": "client-pernod-ricard",
+    "_type": "client",
+    "name": "Pernod Ricard Irish Distillers",
+    "slug": "pernod-ricard",
+    "logo": null,
+    "industry": {
+      "_id": "industry-food-and-beverage",
+      "slug": "food-and-beverage"
+    }
+  },
+  {
+    "_id": "client-coca-cola-hbc",
+    "_type": "client",
+    "name": "Coca-Cola HBC",
+    "slug": "coca-cola-hbc",
+    "logo": {
+      "url": "/assets/img/664492f5e52314f184d1cb25_Screenshot-2024-05-15-at-11.46.09-1600w.webp",
+      "alt": ""
+    },
+    "industry": {
+      "_id": "industry-food-and-beverage",
+      "slug": "food-and-beverage"
+    }
+  }
+]

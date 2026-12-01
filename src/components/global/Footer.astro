@@ -1,0 +1,1181 @@
+---
+// Global footer, ported from Webflow. Newsletter submissions are handled by src/scripts/forms.ts.
+const year = new Date().getFullYear();
+---
+<footer class="footer_component">
+<div class="padding-global">
+<div class="container-large">
+<div class="footer-new_top-wrapper">
+<div id="w-node-e4305210-b4c2-c098-7e8f-b1828f9a93dd-5157c8b7" class="footer-new_col-1">
+<div class="footer-new_logo-wrapper">
+<img loading="lazy" src="/assets/wf/661ec0e12e8cd7d447aaad95_Bounce-Insights-Logo.svg" alt="Bounce Insights" class="footer-new_logo-link">
+</div>
+<div class="divider-line-h is-light-pink">
+</div>
+<div class="footer-new_hero-link-wrapper">
+<a href="/contact" class="footer-new_hero-link w-inline-block">
+<div class="footer-new_hero-link-text">Talk to a Bounce expert</div>
+<div class="icon-embed-footer-new_hero-link w-embed">
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 42 42" fill="none" preserveAspectRatio="xMidYMid meet" aria-hidden="true" role="img">
+<path opacity="0.2" d="M36.75 21.0005C36.7503 23.7665 36.0223 26.4838 34.639 28.8791C33.2557 31.2743 31.266 33.2631 28.8701 34.6452C26.4742 36.0273 23.7565 36.7541 20.9905 36.7525C18.2246 36.7508 15.5078 36.0207 13.1135 34.6357L6.97922 36.6816C6.74796 36.7587 6.4998 36.7699 6.26254 36.7139C6.02527 36.6579 5.8083 36.537 5.63592 36.3646C5.46354 36.1922 5.34258 35.9752 5.28659 35.738C5.23059 35.5007 5.24179 35.2525 5.31891 35.0213L7.36477 28.887C6.15548 26.7953 5.44362 24.4534 5.28429 22.0426C5.12495 19.6317 5.52241 17.2165 6.4459 14.9839C7.36939 12.7512 8.79416 10.761 10.61 9.16712C12.4258 7.57325 14.5839 6.4185 16.9175 5.79222C19.251 5.16595 21.6973 5.08493 24.0672 5.55544C26.437 6.02595 28.6668 7.03538 30.5841 8.50562C32.5014 9.97585 34.0547 11.8675 35.1239 14.0341C36.1931 16.2008 36.7495 18.5844 36.75 21.0005Z" fill="currentColor">
+</path>
+<path d="M21.0003 3.9375C18.0545 3.93686 15.1587 4.69889 12.5948 6.14944C10.0309 7.59998 7.88621 9.68962 6.36949 12.2149C4.85278 14.7403 4.01571 17.6153 3.93976 20.5601C3.8638 23.5049 4.55156 26.4192 5.93609 29.0194L4.07398 34.6057C3.91973 35.0682 3.89735 35.5646 4.00933 36.0391C4.12132 36.5136 4.36325 36.9476 4.708 37.2923C5.05275 37.6371 5.48671 37.879 5.96123 37.991C6.43576 38.103 6.93209 38.0806 7.3946 37.9263L12.9809 36.0642C15.2692 37.2813 17.8047 37.9611 20.395 38.052C22.9852 38.1429 25.5621 37.6425 27.9301 36.5888C30.2981 35.5351 32.3949 33.9557 34.0613 31.9707C35.7278 29.9856 36.9202 27.647 37.5479 25.1323C38.1756 22.6176 38.2221 19.993 37.684 17.4576C37.1459 14.9223 36.0373 12.5428 34.4423 10.4999C32.8473 8.45692 30.8079 6.8042 28.4788 5.66714C26.1497 4.53007 23.5921 3.93856 21.0003 3.9375ZM21.0003 35.4375C18.4622 35.4392 15.9687 34.7708 13.7717 33.4999C13.5723 33.3843 13.346 33.3231 13.1155 33.3227C12.9743 33.3228 12.834 33.3461 12.7004 33.3916L6.56281 35.4375L8.60867 29.3016C8.66764 29.1252 8.68848 28.9384 8.66982 28.7534C8.65115 28.5685 8.5934 28.3896 8.50038 28.2286C6.90893 25.4771 6.26997 22.2774 6.68262 19.1257C7.09527 15.974 8.53647 13.0466 10.7826 10.7976C13.0288 8.54859 15.9544 7.10369 19.1055 6.68706C22.2567 6.27043 25.4573 6.90535 28.2107 8.49333C30.9642 10.0813 33.1167 12.5336 34.3343 15.4697C35.5518 18.4058 35.7664 21.6617 34.9447 24.7322C34.123 27.8028 32.311 30.5163 29.7897 32.4519C27.2684 34.3875 24.1789 35.437 21.0003 35.4375ZM22.9691 21C22.9691 21.3894 22.8536 21.77 22.6373 22.0938C22.4209 22.4175 22.1135 22.6699 21.7537 22.8189C21.394 22.9679 20.9981 23.0069 20.6162 22.9309C20.2343 22.855 19.8835 22.6674 19.6082 22.3921C19.3329 22.1168 19.1453 21.766 19.0694 21.3841C18.9934 21.0022 19.0324 20.6063 19.1814 20.2466C19.3304 19.8869 19.5828 19.5794 19.9065 19.363C20.2303 19.1467 20.6109 19.0312 21.0003 19.0312C21.5225 19.0312 22.0232 19.2387 22.3924 19.6079C22.7616 19.9771 22.9691 20.4779 22.9691 21ZM15.7503 21C15.7503 21.3894 15.6348 21.77 15.4185 22.0938C15.2022 22.4175 14.8947 22.6699 14.535 22.8189C14.1752 22.9679 13.7794 23.0069 13.3975 22.9309C13.0156 22.855 12.6648 22.6674 12.3894 22.3921C12.1141 22.1168 11.9266 21.766 11.8506 21.3841C11.7747 21.0022 11.8137 20.6063 11.9627 20.2466C12.1117 19.8869 12.364 19.5794 12.6878 19.363C13.0115 19.1467 13.3922 19.0312 13.7816 19.0312C14.3037 19.0312 14.8045 19.2387 15.1737 19.6079C15.5429 19.9771 15.7503 20.4779 15.7503 21ZM30.1878 21C30.1878 21.3894 30.0723 21.77 29.856 22.0938C29.6397 22.4175 29.3322 22.6699 28.9725 22.8189C28.6127 22.9679 28.2169 23.0069 27.835 22.9309C27.4531 22.855 27.1023 22.6674 26.8269 22.3921C26.5516 22.1168 26.3641 21.766 26.2881 21.3841C26.2122 21.0022 26.2512 20.6063 26.4002 20.2466C26.5492 19.8869 26.8015 19.5794 27.1253 19.363C27.449 19.1467 27.8297 19.0312 28.2191 19.0312C28.7412 19.0312 29.242 19.2387 29.6112 19.6079C29.9804 19.9771 30.1878 20.4779 30.1878 21Z" fill="currentColor">
+</path>
+</svg>
+</div>
+</a>
+</div>
+<div class="divider-line-h is-light-pink">
+</div>
+<div class="footer-new_locations-wrapper">
+<div class="footer-new_location-wrap">
+<h2 class="heading-style-h5 text-color-secondary">Dublin</h2>
+<p>5 Harcourt Road,<br>Dublin 2, Ireland.<br>D02 FW64</p>
+</div>
+<div class="footer-new_location-wrap">
+<h2 class="heading-style-h5 text-color-secondary">London</h2>
+<p>Rivington House,<br>82 Great Eastern St,<br>London, UK<br>EC2A 3JF</p>
+</div>
+<div class="footer-new_location-wrap">
+<h2 class="heading-style-h5 text-color-secondary">New York</h2>
+<p>345 Park Ave #1702,<br>New York<br>NY 10154,<br>United States</p>
+</div>
+</div>
+</div>
+<div class="divider-line-v is-light-pink">
+</div>
+<div class="w-layout-grid footer-new_col-2">
+<div id="w-node-e4305210-b4c2-c098-7e8f-b1828f9a9409-5157c8b7" class="footer_links-list">
+<div class="footer-new_links-group-heading">Business Insights</div>
+<a href="/insight/brand-positioning" class="footer-new_hero-2-link w-inline-block">
+<div class="footer-new_hero-2-text">Brand Positioning</div>
+</a>
+<a href="/insight/creative-testing" class="footer-new_hero-2-link w-inline-block">
+<div class="footer-new_hero-2-text">Creative Testing</div>
+</a>
+<a href="/insight/price-testing" class="footer-new_hero-2-link w-inline-block">
+<div class="footer-new_hero-2-text">Price Testing</div>
+</a>
+<a href="/insight/brand-equity-tracking" class="footer-new_hero-2-link w-inline-block">
+<div class="footer-new_hero-2-text">Brand Equity Tracking</div>
+</a>
+<a href="/insight/shopper-journey" class="footer-new_hero-2-link w-inline-block">
+<div class="footer-new_hero-2-text">Shopper Journey</div>
+</a>
+<a href="/insight/concept-testing" class="footer-new_hero-2-link w-inline-block">
+<div class="footer-new_hero-2-text">Concept Testing</div>
+</a>
+<a href="/insight/packaging-testing" class="footer-new_hero-2-link w-inline-block">
+<div class="footer-new_hero-2-text">Packaging Testing</div>
+</a>
+<a href="/insight/ad-tracking" class="footer-new_hero-2-link w-inline-block">
+<div class="footer-new_hero-2-text">Ad Tracking</div>
+</a>
+</div>
+</div>
+<div class="divider-line-v is-light-pink">
+</div>
+<div id="w-node-e4305210-b4c2-c098-7e8f-b1828f9a9425-5157c8b7" class="w-layout-grid footer-new_col-3">
+<div id="w-node-e4305210-b4c2-c098-7e8f-b1828f9a9426-5157c8b7" class="footer_links-list">
+<div class="footer-new_links-group-heading">Business Areas</div>
+<a href="/business-questions/innovation" class="footer-new_link w-inline-block">
+<div>Innovation</div>
+</a>
+<a href="/business-questions/advertising" class="footer-new_link w-inline-block">
+<div>Advertising</div>
+</a>
+<a href="/business-questions/shopper" class="footer-new_link w-inline-block">
+<div>Shopper</div>
+</a>
+<a href="/business-questions/brand" class="footer-new_link w-inline-block">
+<div>Brand</div>
+</a>
+</div>
+<div class="footer_links-list">
+<div class="footer-new_links-group-heading">More</div>
+<a href="/about-us" class="footer-new_link w-inline-block">
+<div>About Us</div>
+</a>
+<a href="/why-choose-bounce" class="footer-new_link w-inline-block">
+<div>Why Bounce</div>
+</a>
+<a href="/clients" class="footer-new_link w-inline-block">
+<div>Clients</div>
+</a>
+<a href="https://bounce-insights.jobs.personio.com/?enable-new-page=true" target="_blank" class="footer-new_link w-inline-block">
+<div>Careers</div>
+</a>
+<a href="/blog" class="footer-new_link w-inline-block">
+<div>Blog</div>
+</a>
+<a href="/guides" class="footer-new_link w-inline-block">
+<div>Guides</div>
+</a>
+<a href="https://trust.bounceinsights.com/" target="_blank" class="footer-new_link w-inline-block">
+<div>Security</div>
+</a>
+<a href="/app-support" class="footer-new_link w-inline-block">
+<div>App Support</div>
+</a>
+</div>
+</div>
+</div>
+<div class="footer-new_newsletter-wrap">
+<div class="footer-new_newsletter-left-wrap">
+<h2 class="footer-new_newsletter-heading">Fresh insights from our experts, direct to your inbox</h2>
+<div class="w-embed w-script">
+<style is:inline>
+  .footer-new_newsletter-heading {
+    position: relative;
+
+    /* Main controls */
+    --newsletter-gap-width: 3.65em;
+    --newsletter-ball-size: 0.24em;
+    --newsletter-bounce-speed: 78;
+    --newsletter-bounce-green: #157a7a;
+  }
+
+  .footer-new_newsletter-heading .newsletter-bounce-phrase {
+    display: inline-block;
+    white-space: nowrap;
+  }
+
+  .footer-new_newsletter-heading .newsletter-bounce-gap {
+    position: relative;
+    display: inline-block;
+    width: var(--newsletter-gap-width);
+    height: 1em;
+    vertical-align: baseline;
+  }
+
+  .footer-new_newsletter-heading .newsletter-bounce-stage {
+    position: absolute;
+    left: 0;
+    bottom: 0.03em;
+    width: 100%;
+    height: 1.05em;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  .footer-new_newsletter-heading .newsletter-bounce-svg {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .footer-new_newsletter-heading .newsletter-bounce-guide {
+    fill: none;
+    stroke: transparent;
+  }
+
+  .footer-new_newsletter-heading .newsletter-bounce-trail {
+    fill: none;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    visibility: hidden;
+    will-change:
+      stroke-dasharray,
+      stroke-dashoffset,
+      opacity;
+  }
+
+  .footer-new_newsletter-heading .newsletter-bounce-ball {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: var(--newsletter-ball-size);
+    height: var(--newsletter-ball-size);
+    aspect-ratio: 1 / 1;
+    box-sizing: border-box;
+    border: 1.5px solid var(--newsletter-bounce-green);
+    border-radius: 50%;
+    background: #ffffff;
+    opacity: 0;
+    transform: translate3d(-50%, -50%, 0);
+    transform-origin: center;
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+    z-index: 2;
+  }
+
+  @media (max-width: 767px) {
+    .footer-new_newsletter-heading {
+      --newsletter-gap-width: 3.15em;
+      --newsletter-ball-size: 0.25em;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .footer-new_newsletter-heading .newsletter-bounce-stage {
+      display: none;
+    }
+  }
+</style>
+
+<script is:inline>
+(function () {
+  "use strict";
+
+  if (window.__newsletterBounceOptimised) {
+    return;
+  }
+
+  window.__newsletterBounceOptimised = true;
+
+  const settings = {
+    headingSelector:
+      ".footer-new_newsletter-heading",
+
+    green: "#157A7A",
+
+    /*
+     * Performance
+     */
+    targetFps: 45,
+
+    /*
+     * Start shortly before the footer enters view.
+     */
+    observerRootMargin:
+      "400px 0px 400px 0px",
+
+    /*
+     * Number of path positions calculated once
+     * during initialisation.
+     */
+    pathSampleCount: 240,
+
+    /*
+     * Approximate length of the visible trail.
+     */
+    trailRatio: 0.16,
+
+    fadeInEnd: 0.07,
+    fadeOutStart: 0.91
+  };
+
+  const reducedMotion =
+    window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+  const frameInterval =
+    1000 / settings.targetFps;
+
+  const controllers = [];
+
+  let animationFrameId = 0;
+  let lastFrameTime = 0;
+  let resizeTimer = 0;
+
+  function createBounceMarkup() {
+    const gradientId =
+      "newsletter-bounce-gradient-" +
+      Math.random()
+        .toString(36)
+        .slice(2, 9);
+
+    return `
+      <span class="newsletter-bounce-phrase">
+        <span class="newsletter-bounce-word">direct</span>
+
+        <span
+          class="newsletter-bounce-gap"
+          aria-hidden="true"
+        >
+          <span class="newsletter-bounce-stage">
+
+            <svg
+              class="newsletter-bounce-svg"
+              viewBox="0 0 100 50"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <defs>
+                <linearGradient
+                  id="${gradientId}"
+                  gradientUnits="userSpaceOnUse"
+                  x1="0"
+                  y1="0"
+                  x2="100"
+                  y2="0"
+                >
+                  <stop
+                    offset="0%"
+                    stop-color="${settings.green}"
+                    stop-opacity="0"
+                  >
+</stop>
+
+                  <stop
+                    offset="38%"
+                    stop-color="${settings.green}"
+                    stop-opacity="0.35"
+                  >
+</stop>
+
+                  <stop
+                    offset="72%"
+                    stop-color="${settings.green}"
+                    stop-opacity="0.8"
+                  >
+</stop>
+
+                  <stop
+                    offset="100%"
+                    stop-color="${settings.green}"
+                    stop-opacity="1"
+                  >
+</stop>
+                </linearGradient>
+              </defs>
+
+              <path
+                class="newsletter-bounce-guide"
+                d="M 3 42 Q 27 12 50 42 Q 73 12 97 42"
+              >
+</path>
+
+              <path
+                class="newsletter-bounce-trail"
+                d="M 3 42 Q 27 12 50 42 Q 73 12 97 42"
+                stroke="url(#${gradientId})"
+              >
+</path>
+            </svg>
+
+            <span
+              class="newsletter-bounce-ball"
+            >
+</span>
+          </span>
+        </span>
+
+        <span class="newsletter-bounce-word">to</span>
+      </span>
+    `;
+  }
+
+  function injectAnimation(heading) {
+    if (
+      !heading ||
+      heading.dataset.newsletterBounceReady ===
+        "true"
+    ) {
+      return;
+    }
+
+    const walker =
+      document.createTreeWalker(
+        heading,
+        NodeFilter.SHOW_TEXT
+      );
+
+    let textNode;
+
+    while (
+      (textNode = walker.nextNode())
+    ) {
+      const text =
+        textNode.nodeValue;
+
+      const match =
+        text.match(/direct\s*to/i);
+
+      if (!match) {
+        continue;
+      }
+
+      const before =
+        text.slice(0, match.index);
+
+      const after =
+        text.slice(
+          match.index +
+            match[0].length
+        );
+
+      const fragment =
+        document.createDocumentFragment();
+
+      if (before) {
+        fragment.appendChild(
+          document.createTextNode(
+            before
+          )
+        );
+      }
+
+      const temporaryWrapper =
+        document.createElement("span");
+
+      temporaryWrapper.innerHTML =
+        createBounceMarkup();
+
+      fragment.appendChild(
+        temporaryWrapper.firstElementChild
+      );
+
+      if (after) {
+        fragment.appendChild(
+          document.createTextNode(
+            after
+          )
+        );
+      }
+
+      textNode.parentNode.replaceChild(
+        fragment,
+        textNode
+      );
+
+      heading.dataset.newsletterBounceReady =
+        "true";
+
+      return;
+    }
+  }
+
+  function createPathCache(
+    guide,
+    pathLength
+  ) {
+    const points = [];
+
+    for (
+      let index = 0;
+      index <=
+        settings.pathSampleCount;
+      index++
+    ) {
+      const progress =
+        index /
+        settings.pathSampleCount;
+
+      const point =
+        guide.getPointAtLength(
+          pathLength * progress
+        );
+
+      points.push({
+        x: point.x,
+        y: point.y
+      });
+    }
+
+    return points;
+  }
+
+  function getCachedPoint(
+    controller,
+    distance
+  ) {
+    const clampedDistance =
+      Math.min(
+        Math.max(
+          distance,
+          0
+        ),
+        controller.pathLength
+      );
+
+    const exactIndex =
+      (
+        clampedDistance /
+        controller.pathLength
+      ) *
+      (
+        controller.pathPoints.length -
+        1
+      );
+
+    const lowerIndex =
+      Math.floor(exactIndex);
+
+    const upperIndex =
+      Math.min(
+        lowerIndex + 1,
+        controller.pathPoints.length - 1
+      );
+
+    const amount =
+      exactIndex -
+      lowerIndex;
+
+    const lowerPoint =
+      controller.pathPoints[
+        lowerIndex
+      ];
+
+    const upperPoint =
+      controller.pathPoints[
+        upperIndex
+      ];
+
+    return {
+      x:
+        lowerPoint.x +
+        (
+          upperPoint.x -
+          lowerPoint.x
+        ) *
+        amount,
+
+      y:
+        lowerPoint.y +
+        (
+          upperPoint.y -
+          lowerPoint.y
+        ) *
+        amount
+    };
+  }
+
+  function measureController(
+    controller
+  ) {
+    const computedStyles =
+      getComputedStyle(
+        controller.heading
+      );
+
+    const rawSpeed =
+      computedStyles
+        .getPropertyValue(
+          "--newsletter-bounce-speed"
+        )
+        .trim();
+
+    const pixelsPerSecond =
+      parseFloat(rawSpeed) || 78;
+
+    controller.stageWidth =
+      controller.stage.offsetWidth;
+
+    controller.stageHeight =
+      controller.stage.offsetHeight;
+
+    controller.duration =
+      Math.max(
+        1500,
+        (
+          controller.stageWidth /
+          pixelsPerSecond
+        ) *
+          1000
+      );
+
+    controller.trailLength =
+      controller.pathLength *
+      settings.trailRatio;
+  }
+
+  function createController(
+    heading
+  ) {
+    injectAnimation(heading);
+
+    const stage =
+      heading.querySelector(
+        ".newsletter-bounce-stage"
+      );
+
+    const guide =
+      heading.querySelector(
+        ".newsletter-bounce-guide"
+      );
+
+    const trail =
+      heading.querySelector(
+        ".newsletter-bounce-trail"
+      );
+
+    const ball =
+      heading.querySelector(
+        ".newsletter-bounce-ball"
+      );
+
+    const gradient =
+      heading.querySelector(
+        ".newsletter-bounce-svg linearGradient"
+      );
+
+    if (
+      !stage ||
+      !guide ||
+      !trail ||
+      !ball ||
+      !gradient
+    ) {
+      return null;
+    }
+
+    const pathLength =
+      guide.getTotalLength();
+
+    const controller = {
+      heading,
+      stage,
+      guide,
+      trail,
+      ball,
+      gradient,
+
+      pathLength,
+
+      pathPoints:
+        createPathCache(
+          guide,
+          pathLength
+        ),
+
+      stageWidth: 0,
+      stageHeight: 0,
+      duration: 1500,
+      trailLength:
+        pathLength *
+        settings.trailRatio,
+
+      active: false,
+      hasStarted: false,
+
+      startTime: 0,
+      pausedElapsed: 0
+    };
+
+    measureController(controller);
+
+    return controller;
+  }
+
+  function hideController(
+    controller
+  ) {
+    controller.ball.style.opacity =
+      "0";
+
+    controller.trail.style.opacity =
+      "0";
+
+    controller.trail.style.visibility =
+      "hidden";
+  }
+
+  function storeProgress(
+    controller,
+    currentTime
+  ) {
+    if (
+      !controller.hasStarted ||
+      !controller.startTime
+    ) {
+      return;
+    }
+
+    controller.pausedElapsed =
+      (
+        currentTime -
+        controller.startTime
+      ) %
+      controller.duration;
+  }
+
+  function resumeController(
+    controller,
+    currentTime
+  ) {
+    if (!controller.hasStarted) {
+      controller.hasStarted = true;
+      controller.pausedElapsed = 0;
+    }
+
+    controller.startTime =
+      currentTime -
+      controller.pausedElapsed;
+  }
+
+  function updateController(
+    controller,
+    currentTime
+  ) {
+    const elapsed =
+      currentTime -
+      controller.startTime;
+
+    const progress =
+      (
+        elapsed %
+        controller.duration
+      ) /
+      controller.duration;
+
+    const headDistance =
+      controller.pathLength *
+      progress;
+
+    const tailDistance =
+      Math.max(
+        0,
+        headDistance -
+          controller.trailLength
+      );
+
+    const visibleTrailLength =
+      headDistance -
+      tailDistance;
+
+    const headPoint =
+      getCachedPoint(
+        controller,
+        headDistance
+      );
+
+    const tailPoint =
+      getCachedPoint(
+        controller,
+        tailDistance
+      );
+
+    /*
+     * Use transform rather than left and top.
+     */
+    const translateX =
+      (
+        headPoint.x / 100
+      ) *
+      controller.stageWidth;
+
+    const translateY =
+      (
+        headPoint.y / 50
+      ) *
+      controller.stageHeight;
+
+    controller.ball.style.transform =
+      `translate3d(${translateX}px, ${translateY}px, 0) translate(-50%, -50%)`;
+
+    /*
+     * One dash represents the complete trail.
+     */
+    controller.trail.setAttribute(
+      "stroke-dasharray",
+      [
+        visibleTrailLength,
+        controller.pathLength +
+          controller.trailLength +
+          1
+      ].join(" ")
+    );
+
+    controller.trail.setAttribute(
+      "stroke-dashoffset",
+      -tailDistance
+    );
+
+    controller.gradient.setAttribute(
+      "x1",
+      tailPoint.x
+    );
+
+    controller.gradient.setAttribute(
+      "y1",
+      tailPoint.y
+    );
+
+    controller.gradient.setAttribute(
+      "x2",
+      headPoint.x
+    );
+
+    controller.gradient.setAttribute(
+      "y2",
+      headPoint.y
+    );
+
+    let visibility = 1;
+
+    if (
+      progress <
+      settings.fadeInEnd
+    ) {
+      visibility =
+        progress /
+        settings.fadeInEnd;
+    } else if (
+      progress >
+      settings.fadeOutStart
+    ) {
+      visibility =
+        (
+          1 - progress
+        ) /
+        (
+          1 -
+          settings.fadeOutStart
+        );
+    }
+
+    visibility =
+      Math.max(
+        0,
+        Math.min(
+          1,
+          visibility
+        )
+      );
+
+    const trailVisibility =
+      progress >
+      settings.fadeOutStart
+        ? Math.pow(
+            visibility,
+            3
+          )
+        : visibility;
+
+    controller.ball.style.opacity =
+      String(visibility);
+
+    controller.trail.style.opacity =
+      String(trailVisibility);
+
+    controller.trail.style.visibility =
+      visibleTrailLength > 0.05
+        ? "visible"
+        : "hidden";
+  }
+
+  function hasActiveControllers() {
+    return controllers.some(
+      function (controller) {
+        return controller.active;
+      }
+    );
+  }
+
+  function stopAnimationLoop() {
+    if (!animationFrameId) {
+      return;
+    }
+
+    cancelAnimationFrame(
+      animationFrameId
+    );
+
+    animationFrameId = 0;
+  }
+
+  function startAnimationLoop() {
+    if (
+      reducedMotion ||
+      document.hidden ||
+      animationFrameId ||
+      !hasActiveControllers()
+    ) {
+      return;
+    }
+
+    lastFrameTime = 0;
+
+    animationFrameId =
+      requestAnimationFrame(
+        animationFrame
+      );
+  }
+
+  function animationFrame(
+    currentTime
+  ) {
+    animationFrameId = 0;
+
+    if (
+      reducedMotion ||
+      document.hidden ||
+      !hasActiveControllers()
+    ) {
+      return;
+    }
+
+    animationFrameId =
+      requestAnimationFrame(
+        animationFrame
+      );
+
+    /*
+     * Limit visual updates to 45fps.
+     */
+    if (
+      currentTime -
+        lastFrameTime <
+      frameInterval
+    ) {
+      return;
+    }
+
+    lastFrameTime =
+      currentTime;
+
+    controllers.forEach(
+      function (controller) {
+        if (controller.active) {
+          updateController(
+            controller,
+            currentTime
+          );
+        }
+      }
+    );
+  }
+
+  function activateController(
+    controller
+  ) {
+    if (controller.active) {
+      return;
+    }
+
+    controller.active = true;
+
+    resumeController(
+      controller,
+      performance.now()
+    );
+
+    startAnimationLoop();
+  }
+
+  function deactivateController(
+    controller
+  ) {
+    if (!controller.active) {
+      return;
+    }
+
+    storeProgress(
+      controller,
+      performance.now()
+    );
+
+    controller.active = false;
+
+    hideController(controller);
+
+    if (!hasActiveControllers()) {
+      stopAnimationLoop();
+    }
+  }
+
+  function initialiseNewsletterBounce() {
+    document
+      .querySelectorAll(
+        settings.headingSelector
+      )
+      .forEach(function (heading) {
+        const controller =
+          createController(heading);
+
+        if (controller) {
+          controllers.push(
+            controller
+          );
+        }
+      });
+
+    if (!controllers.length) {
+      return;
+    }
+
+    if (
+      "IntersectionObserver" in window
+    ) {
+      const observer =
+        new IntersectionObserver(
+          function (entries) {
+            entries.forEach(
+              function (entry) {
+                const controller =
+                  controllers.find(
+                    function (
+                      candidate
+                    ) {
+                      return (
+                        candidate.heading ===
+                        entry.target
+                      );
+                    }
+                  );
+
+                if (!controller) {
+                  return;
+                }
+
+                if (
+                  entry.isIntersecting
+                ) {
+                  activateController(
+                    controller
+                  );
+                } else {
+                  deactivateController(
+                    controller
+                  );
+                }
+              }
+            );
+          },
+          {
+            root: null,
+            rootMargin:
+              settings.observerRootMargin,
+            threshold: 0
+          }
+        );
+
+      controllers.forEach(
+        function (controller) {
+          observer.observe(
+            controller.heading
+          );
+        }
+      );
+    } else {
+      controllers.forEach(
+        activateController
+      );
+    }
+  }
+
+  function handleResize() {
+    clearTimeout(resizeTimer);
+
+    resizeTimer =
+      setTimeout(function () {
+        controllers.forEach(
+          function (controller) {
+            measureController(
+              controller
+            );
+
+            if (
+              controller.active
+            ) {
+              resumeController(
+                controller,
+                performance.now()
+              );
+            }
+          }
+        );
+      }, 150);
+  }
+
+  window.addEventListener(
+    "resize",
+    handleResize,
+    { passive: true }
+  );
+
+  document.addEventListener(
+    "visibilitychange",
+    function () {
+      const currentTime =
+        performance.now();
+
+      if (document.hidden) {
+        controllers.forEach(
+          function (controller) {
+            if (
+              controller.active
+            ) {
+              storeProgress(
+                controller,
+                currentTime
+              );
+            }
+          }
+        );
+
+        stopAnimationLoop();
+        return;
+      }
+
+      controllers.forEach(
+        function (controller) {
+          if (controller.active) {
+            resumeController(
+              controller,
+              currentTime
+            );
+          }
+        }
+      );
+
+      startAnimationLoop();
+    }
+  );
+
+  if (
+    document.readyState === "loading"
+  ) {
+    document.addEventListener(
+      "DOMContentLoaded",
+      initialiseNewsletterBounce,
+      { once: true }
+    );
+  } else {
+    initialiseNewsletterBounce();
+  }
+})();
+</script>
+</div>
+</div>
+<div id="w-node-e4305210-b4c2-c098-7e8f-b1828f9a9452-5157c8b7" class="footer-new_newsletter-right-wrap">
+<div class="footer-new_newsletter-form-block w-form">
+<form id="wf-form-Footer-Newsletter-Form-Hubspot" name="wf-form-Footer-Newsletter-Form-Hubspot" data-name="Footer Newsletter Form (Hubspot)" method="get" class="footer-new_newsletter-form">
+<input class="footer-new_newsletter-form-input w-input" maxlength="256" name="email" data-name="Email" placeholder="Your work email address here" type="email" id="footer-newsletter-email" aria-label="Work email address" required="">
+<input type="submit" data-wait="Please wait..." class="footer-new_newsletter-form-submit-button w-button" value="Subscribe">
+</form>
+<div class="footer-new_newsletter-form-success-message-wrapper w-form-done">
+<div class="footer-new_newsletter-form-success-message">
+<div class="icon-embed-small w-embed">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" class="iconify iconify--ph" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="0 0 256 256">
+<g fill="currentColor">
+<path d="m224 56l-96 88l-96-88Z" opacity=".2">
+</path>
+<path d="M224 48H32a8 8 0 0 0-8 8v136a16 16 0 0 0 16 16h176a16 16 0 0 0 16-16V56a8 8 0 0 0-8-8m-96 85.15L52.57 64h150.86ZM98.71 128L40 181.81V74.19Zm11.84 10.85l12 11.05a8 8 0 0 0 10.82 0l12-11.05l58 53.15H52.57ZM157.29 128L216 74.18v107.64Z">
+</path>
+</g>
+</svg>
+</div>
+<div>You're in! Check your email for our next insights.</div>
+</div>
+</div>
+<div class="w-form-fail">
+<div>Oops! Something went wrong while submitting the form.</div>
+</div>
+<p class="text-color-secondary">By signing up, you agree to our <a href="/legal/client-privacy-policy" class="footer-new_newsletter-form-pp-link">Privacy Policy</a> and receive emails from Bounce Insights.</p>
+</div>
+<div class="w-embed w-script">
+</div>
+</div>
+</div>
+<div class="footer-new_bottom-wrapper">
+<div id="w-node-e4305210-b4c2-c098-7e8f-b1828f9a9466-5157c8b7" class="footer_credit-text">© <span fs-hacks-element="year" class="footer_credit-year">{year}</span> Bounce Insights. All rights reserved.</div>
+<div id="w-node-e4305210-b4c2-c098-7e8f-b1828f9a946b-5157c8b7" class="footer_credit-trust-wrapper">
+<img src="/assets/wf/6a2952717fedb3cd8e4aa370_trust-iso.svg" loading="lazy" alt="ISO 27001 Badge">
+<div class="footer-new_trust-text-wrap">
+<div>We are ISO27001 Certified</div>
+<a href="http://trust.bounceinsights.com/" class="footer-new_link w-inline-block">
+<div>Visit our trust centre</div>
+</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</footer>

@@ -1,0 +1,25 @@
+{
+  "slug": "shopper-journey",
+  "name": "Shopper Journey",
+  "h1": "Driving through the Shopper Journey’s Twists and Turns ",
+  "shortDescription": "Guide consumers toward your product.",
+  "additionalDescriptionHtml": "<p>Our experts can help you navigate the crossroads of the shopper journey towards success.</p>",
+  "headerImage": {
+    "url": "/assets/img/6632db9531dd39b2bb07358b_pexels-rdne-7755660-1600w.webp",
+    "alt": ""
+  },
+  "explainerHtml": "<p>It’s not only about the destination, it’s also about the journey. Or, at least, it’s about influencing the shoppers' journey to arrive at the right destination – buying your product.&nbsp;</p><p>Some purchase decisions are the result of research and consideration. So that, by the time a shopper reaches for your product, they're already convinced that that’s the perfect choice. Other purchases are born from impulse; the sudden craving to buy something that feels right, right now. It might be the packaging that caught the shopper's eye on the shelf or it’s just the result of a spontaneous want or need. With all these dynamics at play, it’s not easy for brands to understand the many factors shaping consumers' decisions, whether they are rational or irrational.</p><p>Our expert team knows how to help you navigate the crossroads of the shopper journey, recognizing that it's rarely a linear path. A consumer’s mind is changing constantly, swayed by the latest TikTok trend or a friend; your product isn’t safe in the basket until checkout.&nbsp;</p><p>So, mapping the shopper's journey goes beyond planning; you need to be dynamic enough to be able to zig-zag into the various stages and moments, understanding how to influence behavior at each turn. What were the drivers for their most recent purchase in your category? Did they actively seek out information or simply remain open to possibilities? Who were the key influencers guiding their decisions, and through which channels did they influence? When the time was right to make the purchase, what alternatives did they consider, and why did they choose your product at the end?</p><p>By finding the answers to these questions, brands can gain invaluable insights into the shopper journey, learning how to guide consumers through the twists and turns of choosing your products time and again.</p>",
+  "category": "usage-attitudes",
+  "businessAreas": [
+    "shopper"
+  ],
+  "stats": [],
+  "relatedCaseStudy": "bouncing-ahead-coca-cola-hbcs-strategic-leap",
+  "relatedTestimonial": "testimonial-coca-cola-sergio-salazzari",
+  "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" aria-hidden=\"true\" role=\"img\" class=\"iconify iconify--ph\" width=\"100%\" height=\"100%\" preserveAspectRatio=\"xMidYMid meet\" viewBox=\"0 0 256 256\"><circle cx=\"200\" cy=\"200\" r=\"24\" fill=\"currentColor\" opacity=\".2\"></circle><path fill=\"currentColor\" d=\"M200 168a32.1 32.1 0 0 0-31 24H72a32 32 0 0 1 0-64h96a40 40 0 0 0 0-80H72a8 8 0 0 0 0 16h96a24 24 0 0 1 0 48H72a48 48 0 0 0 0 96h97a32 32 0 1 0 31-40Zm0 48a16 16 0 1 1 16-16a16 16 0 0 1-16 16Z\"></path></svg>",
+  "cta": {
+    "heading": "Talk to our Shopper Journey experts.",
+    "support": "Book a demo and one of our Bouncers will arrange a call with you"
+  },
+  "draft": false
+}

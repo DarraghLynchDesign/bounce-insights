@@ -1,0 +1,31 @@
+{
+  "name": "bounce-insights-web",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "migrate:webflow": "node scripts/migrate/build-seed.mjs",
+    "migrate:sanity": "node scripts/migrate/to-sanity-ndjson.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.6",
+    "@astrojs/vercel": "^11.0.22",
+    "@portabletext/to-html": "^6.0.0",
+    "@sanity/client": "^8.17.0",
+    "@sanity/image-url": "^2.2.0",
+    "astro": "^7.4.13",
+    "vanilla-cookieconsent": "^3.1.0"
+  },
+  "devDependencies": {
+    "@portabletext/block-tools": "^6.0.9",
+    "cheerio": "^1.2.0",
+    "jsdom": "^31.0.1"
+  }
+}

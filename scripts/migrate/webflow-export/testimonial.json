@@ -1,0 +1,90 @@
+[
+ {
+  "id": "664492a9ef30abf71637a571",
+  "cmsLocaleId": "6605de19af9e43304a392b4e",
+  "lastPublished": "2024-05-16T12:11:42.236Z",
+  "lastUpdated": "2024-05-15T14:03:36.973Z",
+  "createdOn": "2024-05-15T10:47:05.895Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "testimonial-quote": "<p>“The team at Coca-Cola HBC is made of progressive brand leaders who have the desire to be insights-driven in their decision-making. Their ambitious vision, coupled with our fast turnaround and expert support, have enabled CCH to become truly consumer-centric, driving success with confidence. It was great to be part of such a powerful combination!\"</p>",
+   "persons-name": "Máire McCarron",
+   "persons-role-company": "Senior Research Lead at Bounce Insights ",
+   "persons-headshot": {
+    "fileId": "664492ef42d599b1162ecb78",
+    "url": "https://uploads-ssl.webflow.com/6605de19af9e43304a392b4f/664492ef42d599b1162ecb78_1710280245024.jpeg",
+    "alt": null
+   },
+   "company-logo": {
+    "fileId": "664492f5e52314f184d1cb25",
+    "url": "https://uploads-ssl.webflow.com/6605de19af9e43304a392b4f/664492f5e52314f184d1cb25_Screenshot%202024-05-15%20at%2011.46.09.png",
+    "alt": null
+   },
+   "name": "Máire Bounce AM CCH",
+   "slug": "maire-bounce-am-cch"
+  }
+ },
+ {
+  "id": "66448f4e637130f353b24519",
+  "cmsLocaleId": "6605de19af9e43304a392b4e",
+  "lastPublished": "2024-05-15T10:33:41.659Z",
+  "lastUpdated": "2024-05-15T10:32:46.864Z",
+  "createdOn": "2024-05-15T10:32:46.864Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "testimonial-quote": "<p>“Bounce is an exciting new addition to our insights partnerships here in Irish Distillers. The platform allows us to put the consumer at the heart of everything we do. The agility and speed of results coupled with the user-friendly interface make it easy for our teams to get the answers to strategic questions and continue to enhance our product offerings”</p>",
+   "persons-name": "Stuart Byrne",
+   "persons-role-company": "Global Senior Insights Manager Pernod Ricard IDL",
+   "persons-headshot": null,
+   "company-logo": null,
+   "name": "Stuart Byrne Pernod Ricard",
+   "slug": "stuart-byrne-pernod-ricard"
+  }
+ },
+ {
+  "id": "66448c57e406a9a5b30682bb",
+  "cmsLocaleId": "6605de19af9e43304a392b4e",
+  "lastPublished": "2024-05-15T10:33:41.659Z",
+  "lastUpdated": "2024-05-15T10:20:07.542Z",
+  "createdOn": "2024-05-15T10:20:07.542Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "testimonial-quote": "<p id=\"\"><em id=\"\">“In a fast-paced industry, the turnaround speed of survey concept to results</em></p><p id=\"\"><em id=\"\">delivery allows for our strategic questions to be answered quickly. Coupled</em></p><p id=\"\"><em id=\"\">with a very supportive and knowledgeable team who make a real effort to</em></p><p id=\"\"><em id=\"\">understand our business needs in detail, Bounce has firmly established itself</em></p><p id=\"\"><em id=\"\">as one of our most trusted and important research partners.”</em></p>",
+   "persons-name": "Richard Harten",
+   "persons-role-company": "Category Insights Manager Coca-Cola HBC ",
+   "persons-headshot": null,
+   "company-logo": null,
+   "name": "CCH Richard Harten",
+   "slug": "cch-richard-harten"
+  }
+ },
+ {
+  "id": "6609210406f6bdfff24724ac",
+  "cmsLocaleId": "6605de19af9e43304a392b4e",
+  "lastPublished": "2024-05-25T02:16:16.553Z",
+  "lastUpdated": "2024-05-25T02:17:49.162Z",
+  "createdOn": "2024-03-31T08:38:28.798Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "testimonial-quote": "<h5 id=\"\">\"Bounce is any Insights Manager’s dream come true – Agility, speed and great support from the team. They pair technological and consultancy expertise in an excellent end to end service. The platform is really user friendly and the turnover time is impressive, giving fast paced organisations a ready to use tool to answer strategic questions and capture market dynamics\"</h5>",
+   "persons-name": "Sergio Salazzari",
+   "persons-role-company": "Head of Product, Coca-Cola",
+   "persons-headshot": {
+    "fileId": "665149eb398f13e1f5311651",
+    "url": "https://uploads-ssl.webflow.com/6605de19af9e43304a392b4f/665149eb398f13e1f5311651_Sergio%20Headshot%20(1).jpeg",
+    "alt": null
+   },
+   "company-logo": {
+    "fileId": "6632bbf32af7cff159503981",
+    "url": "https://uploads-ssl.webflow.com/6605de19af9e43304a392b4f/6632bbf32af7cff159503981_Coca%20Cola%20HBC.svg",
+    "alt": null
+   },
+   "name": " Coca Cola Sergio Salazzari",
+   "slug": "coca-cola-sergio-salazzari"
+  }
+ }
+]

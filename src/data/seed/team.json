@@ -1,0 +1,332 @@
+[
+  {
+    "_id": "team-pierce-hahn",
+    "_type": "teamMember",
+    "name": "Pierce Hahn",
+    "slug": "pierce-hahn",
+    "role": "Software Engineer",
+    "headshot": {
+      "url": "/assets/img/688b8a01919fe788e72c5e7b_Pierce-1-1600w.webp",
+      "alt": "Pierce Hahn"
+    },
+    "linkedin": "https://www.linkedin.com/in/pierce-hahn/",
+    "x": null,
+    "group": "team",
+    "order": 0
+  },
+  {
+    "_id": "team-saljith-subhash",
+    "_type": "teamMember",
+    "name": "Saljith Subhash",
+    "slug": "saljith-subhash",
+    "role": "Software Engineer",
+    "headshot": {
+      "url": "/assets/img/688b8a5a693b2590c1b3c3d8_Saljith-web-1600w.webp",
+      "alt": "Saljith Subhash"
+    },
+    "linkedin": "https://www.linkedin.com/in/saljith-chettooru-a26829196/",
+    "x": null,
+    "group": "team",
+    "order": 1
+  },
+  {
+    "_id": "team-dharanipathi-rathna-kumar",
+    "_type": "teamMember",
+    "name": "Dharanipathi Rathna Kumar",
+    "slug": "dharanipathi-rathna-kumar",
+    "role": "AI / ML Engineer",
+    "headshot": {
+      "url": "/assets/img/688b8aa190b81337a8700e50_Dharani-web-1600w.webp",
+      "alt": "Dharanipathi Rathna Kumar"
+    },
+    "linkedin": "https://www.linkedin.com/in/dharanipathirk/",
+    "x": null,
+    "group": "team",
+    "order": 2
+  },
+  {
+    "_id": "team-ruzzell-widjaja",
+    "_type": "teamMember",
+    "name": "Ruzzell Widjaja",
+    "slug": "ruzzell-widjaja",
+    "role": "Software Engineer",
+    "headshot": {
+      "url": "/assets/img/67e28a6535aa625102a54fe5_ruzzel_cropped_new-783w.webp",
+      "alt": "Ruzzell Widjaja"
+    },
+    "linkedin": "https://linkedin.com/in/ruzzell",
+    "x": null,
+    "group": "team",
+    "order": 3
+  },
+  {
+    "_id": "team-minhal-aftab",
+    "_type": "teamMember",
+    "name": "Minhal Aftab",
+    "slug": "minhal-aftab",
+    "role": "Software Engineer",
+    "headshot": {
+      "url": "/assets/img/688b8be85785c8eea36fe93a_Minhal-web-1600w.webp",
+      "alt": "Minhal Aftab"
+    },
+    "linkedin": "https://www.linkedin.com/in/minhal-aftab/",
+    "x": null,
+    "group": "team",
+    "order": 4
+  },
+  {
+    "_id": "team-john-keating",
+    "_type": "teamMember",
+    "name": "John Keating",
+    "slug": "john-keating",
+    "role": "Global Commercial Director",
+    "headshot": {
+      "url": "/assets/img/688b8c0b7b71b67674f3fe7e_John-web-1600w.webp",
+      "alt": "John Keating"
+    },
+    "linkedin": "https://www.linkedin.com/in/john-keating-0a56271a/",
+    "x": null,
+    "group": "team",
+    "order": 5
+  },
+  {
+    "_id": "team-josie-obrien",
+    "_type": "teamMember",
+    "name": "Josie O'Brien",
+    "slug": "josie-obrien",
+    "role": "Research & Partnerships Manager",
+    "headshot": {
+      "url": "/assets/img/674d98d846f1f8865d549a96_IMG_3979-1600w.webp",
+      "alt": "Josie O'Brien"
+    },
+    "linkedin": "https://www.linkedin.com/in/josie-o-brien-48557a73/",
+    "x": null,
+    "group": "team",
+    "order": 6
+  },
+  {
+    "_id": "team-john-osullivan",
+    "_type": "teamMember",
+    "name": "John O'Sullivan",
+    "slug": "john-osullivan",
+    "role": "Director",
+    "headshot": {
+      "url": "/assets/img/674837c7b7e60aa5de34e2c7_John-O-Sullivan-ACT-1080w.webp",
+      "alt": "John O'Sullivan"
+    },
+    "linkedin": "https://www.linkedin.com/in/johno36/",
+    "x": null,
+    "group": "board",
+    "order": 7
+  },
+  {
+    "_id": "team-fiona-kelly",
+    "_type": "teamMember",
+    "name": "Fiona Kelly",
+    "slug": "fiona-kelly",
+    "role": "Chief Financial Officer",
+    "headshot": {
+      "url": "/assets/img/674895407f04fffece4a6dcd_FK-Bounce-1080w.webp",
+      "alt": "Fiona Kelly"
+    },
+    "linkedin": "https://www.linkedin.com/in/fiona-kelly-518a2a13/",
+    "x": null,
+    "group": "team",
+    "order": 8
+  },
+  {
+    "_id": "team-shane-minogue",
+    "_type": "teamMember",
+    "name": "Shane Minogue",
+    "slug": "shane-minogue",
+    "role": "Research Strategy Director",
+    "headshot": {
+      "url": "/assets/img/688b8c3fb5dda2125a1a05d2_ShaneM-1-1600w.webp",
+      "alt": "Shane Minogue"
+    },
+    "linkedin": "https://www.linkedin.com/in/shaneminogue/",
+    "x": null,
+    "group": "team",
+    "order": 9
+  },
+  {
+    "_id": "team-cathal-maher",
+    "_type": "teamMember",
+    "name": "Cathal Maher",
+    "slug": "cathal-maher",
+    "role": "Commercial Manager",
+    "headshot": {
+      "url": "/assets/wf/66323d3efbe1b8644729c24a_Cathal-Maher.svg",
+      "alt": "Cathal Maher"
+    },
+    "linkedin": "https://www.linkedin.com/in/cathal-maher-2578949a/",
+    "x": null,
+    "group": "team",
+    "order": 10
+  },
+  {
+    "_id": "team-rob-kiely",
+    "_type": "teamMember",
+    "name": "Rob Kiely",
+    "slug": "rob-kiely",
+    "role": "Chief Commercial Officer",
+    "headshot": {
+      "url": "/assets/img/688b8c7564f6da8bda82fc6f_Rob-1-1600w.webp",
+      "alt": "Rob Kiely"
+    },
+    "linkedin": "https://www.linkedin.com/in/rkiely/",
+    "x": null,
+    "group": "executive",
+    "order": 11
+  },
+  {
+    "_id": "team-ronan-dowling-cullen",
+    "_type": "teamMember",
+    "name": "Rónan Dowling-Cullen",
+    "slug": "ronan-dowling-cullen",
+    "role": "Co-Founder & Co-CEO",
+    "headshot": {
+      "url": "/assets/img/688b8ca2ad93e0cc4a1c1e59_Ro-1-1600w.webp",
+      "alt": "Rónan Dowling-Cullen"
+    },
+    "linkedin": "https://www.linkedin.com/in/r%C3%B3n%C3%A1n-dowling-cullen/",
+    "x": null,
+    "group": "executive",
+    "order": 12
+  },
+  {
+    "_id": "team-josh-stafford",
+    "_type": "teamMember",
+    "name": "Josh Stafford",
+    "slug": "josh-stafford",
+    "role": "Co-Founder & Head of Product",
+    "headshot": {
+      "url": "/assets/img/663239e4e2e55374ae66825b_Josh-Stafford-800w.webp",
+      "alt": "Josh Stafford"
+    },
+    "linkedin": "https://www.linkedin.com/in/josh-stafford-98b515152/",
+    "x": null,
+    "group": "team",
+    "order": 13
+  },
+  {
+    "_id": "team-liz-corcoran",
+    "_type": "teamMember",
+    "name": "Liz Corcoran",
+    "slug": "liz-corcoran",
+    "role": "Head of Research & Customer Success",
+    "headshot": {
+      "url": "/assets/img/688b8cc8a43dc795f473348e_Liz-1600w.webp",
+      "alt": "Liz Corcoran"
+    },
+    "linkedin": "https://www.linkedin.com/in/liz-corcoran-96179737/",
+    "x": null,
+    "group": "team",
+    "order": 14
+  },
+  {
+    "_id": "team-vivek-murarka",
+    "_type": "teamMember",
+    "name": "Vivek Murarka",
+    "slug": "vivek-murarka",
+    "role": "Senior Software Engineer",
+    "headshot": {
+      "url": "/assets/img/688b8ce21d5ff7429c3e6784_Vivek-1600w.webp",
+      "alt": "Vivek Murarka"
+    },
+    "linkedin": "https://www.linkedin.com/in/vivek-murarka/",
+    "x": null,
+    "group": "team",
+    "order": 15
+  },
+  {
+    "_id": "team-sean-candon",
+    "_type": "teamMember",
+    "name": "Seán Candon",
+    "slug": "sean-candon",
+    "role": "Engineering Team Lead",
+    "headshot": {
+      "url": "/assets/img/688b8d035785c8eea370620e_Sea-nC-1-1600w.webp",
+      "alt": "Seán Candon"
+    },
+    "linkedin": "https://www.linkedin.com/in/se%C3%A1n-candon-9bb452170/",
+    "x": null,
+    "group": "team",
+    "order": 16
+  },
+  {
+    "_id": "team-brandon-dooley",
+    "_type": "teamMember",
+    "name": "Brandon Dooley",
+    "slug": "brandon-dooley",
+    "role": "Co-Founder & Head of Engineering",
+    "headshot": {
+      "url": "/assets/img/688b8d6dd7a872750f1c7b8e_Brandon-2-1-1600w.webp",
+      "alt": "Brandon Dooley"
+    },
+    "linkedin": "https://www.linkedin.com/in/brandooley/",
+    "x": null,
+    "group": "team",
+    "order": 17
+  },
+  {
+    "_id": "team-maire-mccarron",
+    "_type": "teamMember",
+    "name": "Máire McCarron",
+    "slug": "maire-mccarron",
+    "role": "Senior Research Lead",
+    "headshot": {
+      "url": "/assets/img/688b8d9b11d7b682ca2650b1_Ma-ire-2-1600w.webp",
+      "alt": "Máire McCarron"
+    },
+    "linkedin": "https://www.linkedin.com/in/m%C3%A1ire-mccarron-b9581816b/",
+    "x": null,
+    "group": "team",
+    "order": 18
+  },
+  {
+    "_id": "team-charlie-butler",
+    "_type": "teamMember",
+    "name": "Charlie Butler",
+    "slug": "charlie-butler",
+    "role": "Co-Founder & Co-CEO",
+    "headshot": {
+      "url": "/assets/img/688b8dc8faf6349fb8be8462_Charlie-1-1-1600w.webp",
+      "alt": "Charlie Butler"
+    },
+    "linkedin": "https://www.linkedin.com/in/charlie-butler-66978212a/",
+    "x": "https://twitter.com/charlieb_128",
+    "group": "executive",
+    "order": 19
+  },
+  {
+    "_id": "team-stuart-herron",
+    "_type": "teamMember",
+    "name": "Stuart Herron",
+    "slug": "stuart-herron",
+    "role": "Chairman",
+    "headshot": {
+      "url": "/assets/img/663233ec896abef316ff1405_Stuart-Herron-790w.webp",
+      "alt": "Stuart Herron"
+    },
+    "linkedin": "https://www.linkedin.com/in/stuart-herron-35208614/",
+    "x": null,
+    "group": "board",
+    "order": 20
+  },
+  {
+    "_id": "team-madjda-zerrouk",
+    "_type": "teamMember",
+    "name": "Madjda Zerrouk",
+    "slug": "madjda-zerrouk",
+    "role": "Engineering Team Lead",
+    "headshot": {
+      "url": "/assets/img/688b8df0cee45ceb0e516a8f_Madjda-1-1600w.webp",
+      "alt": "Madjda Zerrouk"
+    },
+    "linkedin": "https://www.linkedin.com/in/madjda-zerrouk-499333119/",
+    "x": null,
+    "group": "team",
+    "order": 21
+  }
+]

@@ -1,0 +1,35 @@
+{
+  "slug": "what-is-the-optimal-price-point-for-my-new-product",
+  "name": "What is the optimal price point for my new product?",
+  "shortDescription": "Bounce Insights provides a comprehensive solution to help you understand how your brand is performing compared to your competitors.",
+  "additionalDescriptionHtml": "",
+  "headerImage": {
+    "url": "/assets/img/663257ab78d87883d6c33e97_pexels-freestockpro-7441481-1600w.webp",
+    "alt": ""
+  },
+  "explainerHtml": "<p>Bounce Insights provides a comprehensive solution to help you understand <strong>how your brand is performing in comparison to your competitors</strong>. Our hybrid approach integrates the expertise of a full-service insights agency with the capabilities of AI-driven DIY SaaS tools, delivering unique <strong>insights that go beyond surface-level metrics</strong>. </p><p>Our platform allows for a detailed analysis of your brand's performance through the examination of key indicators such as market share, customer sentiment, brand awareness, and more. Utilizing advanced data analytics and machine learning algorithms, we uncover hidden patterns and trends that can provide you with a competitive advantage. </p><p>By leveraging Bounce Insights, you can gain a <strong>holistic view of your brand's performance</strong>, enabling you to make data-driven decisions and optimize your strategies.Whether you're launching a new product, planning a marketing campaign, or evaluating your brand positioning, our platform provides the actionable insights you need to stay ahead of the competition. </p><p>Don't settle for guesswork or outdated methods to assess your brand's performance. </p><p>Sign up for Bounce Insights today and unlock the true potential of your brand.</p>",
+  "businessArea": "shopper",
+  "insightCategory": "testing",
+  "relatedCaseStudy": null,
+  "relatedTestimonial": null,
+  "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" aria-hidden=\"true\" role=\"img\" class=\"iconify iconify--ph\" width=\"100%\" height=\"100%\" preserveAspectRatio=\"xMidYMid meet\" viewBox=\"0 0 256 256\"><circle cx=\"128\" cy=\"128\" r=\"96\" fill=\"currentColor\" opacity=\".2\"></circle><path fill=\"currentColor\" d=\"M128 24a104 104 0 1 0 104 104A104.2 104.2 0 0 0 128 24Zm0 192a88 88 0 1 1 88-88a88.1 88.1 0 0 1-88 88Zm40-68a28.1 28.1 0 0 1-28 28h-4v8a8 8 0 0 1-16 0v-8h-16a8 8 0 0 1 0-16h36a12 12 0 0 0 0-24h-24a28 28 0 0 1 0-56h4v-8a8 8 0 0 1 16 0v8h16a8 8 0 0 1 0 16h-36a12 12 0 0 0 0 24h24a28.1 28.1 0 0 1 28 28Z\"></path></svg>",
+  "teamMessages": [
+    {
+      "person": "team-liz-corcoran",
+      "message": "I have the results of your business question ready!"
+    },
+    {
+      "person": "team-maire-mccarron",
+      "message": "You can test the following marketing strategy based on our insights..."
+    },
+    {
+      "person": null,
+      "message": "Based on this data, you should raise the price of..."
+    }
+  ],
+  "cta": {
+    "heading": "Optimise the price point for your new products.",
+    "support": "Get superfast answers backed up by real human insight. "
+  },
+  "draft": true
+}

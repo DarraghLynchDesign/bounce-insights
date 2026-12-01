@@ -1,0 +1,145 @@
+[
+ {
+  "id": "6745f2becc7b74dc277612ab",
+  "cmsLocaleId": "6605de19af9e43304a392b4e",
+  "lastPublished": "2024-11-27T16:31:33.471Z",
+  "lastUpdated": "2024-11-26T16:09:34.696Z",
+  "createdOn": "2024-11-26T16:09:34.696Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "name": "Announcements",
+   "slug": "announcements"
+  }
+ },
+ {
+  "id": "6678d2429f6f5436bf274232",
+  "cmsLocaleId": "6605de19af9e43304a392b4e",
+  "lastPublished": "2024-06-24T02:11:13.892Z",
+  "lastUpdated": "2024-06-24T01:56:18.189Z",
+  "createdOn": "2024-06-24T01:56:18.189Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "name": "Customer",
+   "slug": "customer"
+  }
+ },
+ {
+  "id": "667513a48d90e11236c21286",
+  "cmsLocaleId": "6605de19af9e43304a392b4e",
+  "lastPublished": "2024-06-24T07:26:17.121Z",
+  "lastUpdated": "2024-06-24T07:11:07.388Z",
+  "createdOn": "2024-06-21T05:46:12.915Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "name": "Consumer Research",
+   "slug": "consumer-research"
+  }
+ },
+ {
+  "id": "667508e5735f8274b780b449",
+  "cmsLocaleId": "6605de19af9e43304a392b4e",
+  "lastPublished": "2024-06-21T05:01:27.615Z",
+  "lastUpdated": "2024-06-21T05:00:21.903Z",
+  "createdOn": "2024-06-21T05:00:21.903Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "name": "Consumer Panels",
+   "slug": "consumer-panels"
+  }
+ },
+ {
+  "id": "667504c0661ba638d063dec5",
+  "cmsLocaleId": "6605de19af9e43304a392b4e",
+  "lastPublished": "2024-06-21T05:01:27.615Z",
+  "lastUpdated": "2024-06-21T04:42:40.834Z",
+  "createdOn": "2024-06-21T04:42:40.834Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "name": "Survey Objectives",
+   "slug": "survey-objectives"
+  }
+ },
+ {
+  "id": "66750262bd7f5d83401f7318",
+  "cmsLocaleId": "6605de19af9e43304a392b4e",
+  "lastPublished": "2024-06-21T05:01:27.615Z",
+  "lastUpdated": "2024-06-21T04:32:34.635Z",
+  "createdOn": "2024-06-21T04:32:34.635Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "name": "Response Bias",
+   "slug": "response-bias"
+  }
+ },
+ {
+  "id": "66750200f55bb4247fd1e066",
+  "cmsLocaleId": "6605de19af9e43304a392b4e",
+  "lastPublished": "2024-06-21T05:01:27.615Z",
+  "lastUpdated": "2024-06-21T04:30:56.125Z",
+  "createdOn": "2024-06-21T04:30:56.125Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "name": "Survey Design",
+   "slug": "survey-design"
+  }
+ },
+ {
+  "id": "667500f55c9c1350eb73d472",
+  "cmsLocaleId": "6605de19af9e43304a392b4e",
+  "lastPublished": "2024-06-21T05:01:27.615Z",
+  "lastUpdated": "2024-06-21T04:26:29.928Z",
+  "createdOn": "2024-06-21T04:26:29.928Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "name": "Survey Questions",
+   "slug": "survey-questions"
+  }
+ },
+ {
+  "id": "6673dcea90f30a791e9052bc",
+  "cmsLocaleId": "6605de19af9e43304a392b4e",
+  "lastPublished": "2024-06-20T08:06:19.023Z",
+  "lastUpdated": "2024-06-20T07:40:26.424Z",
+  "createdOn": "2024-06-20T07:40:26.424Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "name": "Market Research",
+   "slug": "market-research"
+  }
+ },
+ {
+  "id": "6673cb9d0d84c7c4cf868160",
+  "cmsLocaleId": "6605de19af9e43304a392b4e",
+  "lastPublished": "2024-06-20T07:01:39.317Z",
+  "lastUpdated": "2024-06-20T06:26:37.482Z",
+  "createdOn": "2024-06-20T06:26:37.482Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "name": "Events",
+   "slug": "events"
+  }
+ },
+ {
+  "id": "6667dd4ab419b3422194e494",
+  "cmsLocaleId": "6605de19af9e43304a392b4e",
+  "lastPublished": "2024-06-11T07:09:42.938Z",
+  "lastUpdated": "2024-06-11T05:14:50.442Z",
+  "createdOn": "2024-06-11T05:14:50.442Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "name": "Survey Engagement",
+   "slug": "survey-engagement"
+  }
+ }
+]

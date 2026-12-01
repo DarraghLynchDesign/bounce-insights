@@ -1,0 +1,35 @@
+{
+  "slug": "at-which-points-during-the-shopper-journey-can-i-build-consideration-for-my-brand",
+  "name": "At which points during the shopper journey can I build consideration for my brand?",
+  "shortDescription": "Bounce Insights provides a comprehensive solution to help you understand how your brand is performing compared to your competitors.",
+  "additionalDescriptionHtml": "",
+  "headerImage": {
+    "url": "/assets/img/6632db9531dd39b2bb07358b_pexels-rdne-7755660-1600w.webp",
+    "alt": ""
+  },
+  "explainerHtml": "<p>Bounce Insights provides a comprehensive solution to help you understand how your brand is performing in comparison to your competitors. Our hybrid approach integrates the expertise of a full-service insights agency with the capabilities of AI-driven DIY SaaS tools, delivering unique insights that go beyond surface-level metrics.Our platform allows for a detailed analysis of your brand's performance through the examination of key indicators such as market share, customer sentiment, brand awareness, and more. Utilizing advanced data analytics and machine learning algorithms, we uncover hidden patterns and trends that can provide you with a competitive advantage. By leveraging Bounce Insights, you can gain a holistic view of your brand's performance, enabling you to make data-driven decisions and optimize your strategies.Whether you're launching a new product, planning a marketing campaign, or evaluating your brand positioning, our platform provides the actionable insights you need to stay ahead of the competition. Don't settle for guesswork or outdated methods to assess your brand's performance. Sign up for Bounce Insights today and unlock the true potential of your brand.Bounce Insights provides a comprehensive solution to help you understand how your brand is performing in comparison to your competitors. Our hybrid approach integrates the expertise of a full-service insights agency with the capabilities of AI-driven DIY SaaS tools, delivering unique insights that go beyond surface-level metrics.Our platform allows for a detailed analysis of your brand's performance through the examination of key indicators such as market share, customer sentiment, brand awareness, and more. Utilizing advanced data analytics and machine learning algorithms, we uncover hidden patterns and trends that can provide you with a competitive advantage. By leveraging Bounce Insights, you can gain a holistic view of your brand's performance, enabling you to make data-driven decisions and optimize your strategies.Whether you're launching a new product, planning a marketing campaign, or evaluating your brand positioning, our platform provides the actionable insights you need to stay ahead of the competition. Don't settle for guesswork or outdated methods to assess your brand's performance. Sign up for Bounce Insights today and unlock the true potential of your brand.</p>",
+  "businessArea": "shopper",
+  "insightCategory": "usage-attitudes",
+  "relatedCaseStudy": null,
+  "relatedTestimonial": null,
+  "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" aria-hidden=\"true\" role=\"img\" class=\"iconify iconify--ph\" width=\"100%\" height=\"100%\" preserveAspectRatio=\"xMidYMid meet\" viewBox=\"0 0 256 256\"><circle cx=\"200\" cy=\"200\" r=\"24\" fill=\"currentColor\" opacity=\".2\"/><path fill=\"currentColor\" d=\"M200 168a32.1 32.1 0 0 0-31 24H72a32 32 0 0 1 0-64h96a40 40 0 0 0 0-80H72a8 8 0 0 0 0 16h96a24 24 0 0 1 0 48H72a48 48 0 0 0 0 96h97a32 32 0 1 0 31-40Zm0 48a16 16 0 1 1 16-16a16 16 0 0 1-16 16Z\"/></svg>",
+  "teamMessages": [
+    {
+      "person": "team-liz-corcoran",
+      "message": "I have the results of your business question ready!"
+    },
+    {
+      "person": "team-maire-mccarron",
+      "message": "You can test the following marketing strategy based on our insights..."
+    },
+    {
+      "person": null,
+      "message": "Based on this data, you should raise the price of..."
+    }
+  ],
+  "cta": {
+    "heading": "Discover which points during the shopper journey can you build consideration for your brand.",
+    "support": "Get a superfast answer backed up by real human insight. "
+  },
+  "draft": true
+}

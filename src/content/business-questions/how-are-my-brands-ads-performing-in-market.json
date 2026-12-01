@@ -1,0 +1,35 @@
+{
+  "slug": "how-are-my-brands-ads-performing-in-market",
+  "name": "How are my brand's ads performing in market?",
+  "shortDescription": "Steer your ad campaign towards maximum impact and bounce toward your objectives.",
+  "additionalDescriptionHtml": "<p>With our dynamic insights, you’ll have the power to adapt and make evidence-backed decisions confidently.</p>",
+  "headerImage": {
+    "url": "/assets/img/66325064518e7413dd4a0159_Brand-Ads-in-Times-Square-1600w.webp",
+    "alt": ""
+  },
+  "explainerHtml": "<p>Ads became a form of art, the way through which brands get to speak to consumers’ hearts. So, it's not enough to just launch a campaign and hope for the best. You need to be proactive, constantly measuring and tweaking your approach to ensure success. Just like a superhero constantly monitors their surroundings for threats, you must track your campaign's performance to ensure it’s saving the day.</p><p>Before you bounce into action with your ad campaign, you need to establish a baseline. It's like sizing up your opponent before a big game or understanding the scope of your superpowers before starting your mission. By knowing where you stand from the outset, and by understanding consumers' awareness and perceptions of your advertising and brand upfront, you'll have a clear starting point to measure against.</p><p>Once your campaign is underway, don't just sit back and wait for results. Keep a close eye on the horizon, monitoring performance metrics like awareness and engagement. By always being alert, you’ll be able to spot an opportunity as soon as it arises. For example, if you notice a positive change in metrics post-launch, it's a sign that your advertising is hitting the mark. But if things are looking flat, it's wise to make some adjustments. Maybe it's time to reallocate your media spend or refine your messaging to better resonate with your audience.</p><p>We can offer our expert team’s advertising superpowers to help you pivot, refine, and optimize your approach. There’s no one-size-fits-all all. You might need to fine-tune your messaging or reallocate resources or take decisive action to ensure your campaign stays on course. Remember, even the mightiest heroes face challenges along the way; it's how they adapt and overcome them that defines their success.</p><p>We can provide you with dynamic insights for you to make evidence-backed decisions confidently. By staying agile and responsive, you can steer your ad campaign towards maximum impact and bounce toward your objectives.</p>",
+  "businessArea": "advertising",
+  "insightCategory": "tracking",
+  "relatedCaseStudy": null,
+  "relatedTestimonial": null,
+  "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" aria-hidden=\"true\" role=\"img\" class=\"iconify iconify--ph\" width=\"100%\" height=\"100%\" preserveAspectRatio=\"xMidYMid meet\" viewBox=\"0 0 256 256\"><path fill=\"currentColor\" d=\"M152 160h40a40 40 0 0 0 0-80h-40Z\" opacity=\".2\"/><path fill=\"currentColor\" d=\"M240 120a48 48 0 0 0-48-48h-40c-.5 0-52.4-.7-101.7-42.1a15.9 15.9 0 0 0-17.1-2.2A15.7 15.7 0 0 0 24 42.2v155.6a15.7 15.7 0 0 0 9.2 14.5a16.4 16.4 0 0 0 6.8 1.5a15.9 15.9 0 0 0 10.3-3.7c37.9-31.8 77.2-39.6 93.7-41.5v35.1a15.9 15.9 0 0 0 7.1 13.3l11 7.4a16.8 16.8 0 0 0 14.7 1.6a15.9 15.9 0 0 0 9.7-11.1l11.9-47.3A48.2 48.2 0 0 0 240 120ZM40 197.8V42.2C82.7 78 126.4 85.8 144 87.5v65c-17.6 1.7-61.3 9.5-104 45.3ZM171 211l-11-7.3V168h21.8Zm21-59h-32V88h32a32 32 0 0 1 0 64Z\"/></svg>",
+  "teamMessages": [
+    {
+      "person": "team-liz-corcoran",
+      "message": "I have the results of your business question ready!"
+    },
+    {
+      "person": "team-maire-mccarron",
+      "message": "You can test the following marketing strategy based on our insights..."
+    },
+    {
+      "person": null,
+      "message": "Based on this data, you should raise the price of..."
+    }
+  ],
+  "cta": {
+    "heading": "Find out how your brand's ads are performing in market.",
+    "support": "Get a superfast answer backed up by real human insight. "
+  },
+  "draft": false
+}

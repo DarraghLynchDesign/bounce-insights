@@ -1,0 +1,35 @@
+{
+  "slug": "which-of-my-creative-ideas-resonates-best-with-my-target-audience",
+  "name": "Which of my creative ideas resonates best with my target audience?",
+  "shortDescription": "Compare your ideas head-to-head, ensuring that only the strongest concepts move forward.",
+  "additionalDescriptionHtml": "<p>We arm you with insights that empower you to make informed decisions and achieve your advertising goals.</p>",
+  "headerImage": {
+    "url": "/assets/img/663256cad1fd280306ca8e2f_pexels-photo-3194519-500w.webp",
+    "alt": ""
+  },
+  "explainerHtml": "<p>Ideas are an exciting first step, but they are just the beginning; you need to refine them and prioritize them to turn them into something successful. Our insight platform offers a dynamic solution to test and compare your ideas head-to-head, ensuring that only the strongest concepts move forward - because having the right creative idea can make all the difference. Our expertise will support you in understanding the complexities of the advertising landscape, armed with insights that empower you to make informed decisions and achieve your advertising goals.</p><p>Through diagnostic evaluation, we meticulously analyze each creative idea, scanning key metrics to identify the most promising contenders. By leveraging frameworks grounded in industry-leading metrics and advertising principles, our expert team, powered by AI, provides you with invaluable insights that propel your brand toward effective advertising strategies.</p><p>With these insights, you can confidently navigate the intricate landscape of consumer behavior and craft marketing and creative strategies relevant to your specific category and brand dynamics. Whether it's ideating compelling narratives or cementing brand salience, our targeted insights enable your brand to connect with your audience on a deeper level, wherever they may be.</p><p>But our team’s support doesn't end there. Even after launch, we stay with you every step of the way, continuously monitoring performance and refining strategies to ensure maximum impact. With our dynamic approach, you can stay ahead of the curve, adapting swiftly to changing market dynamics and consumer preferences.</p><p>Whether you're at the ideation stage, exploring a multitude of concepts, or fine-tuning your final execution, we're here to support you. With our expertise and industry knowledge, we help you prioritize and refine your ideas, ensuring that only the best make it to market.</p>",
+  "businessArea": "advertising",
+  "insightCategory": "testing",
+  "relatedCaseStudy": null,
+  "relatedTestimonial": null,
+  "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" aria-hidden=\"true\" role=\"img\" class=\"iconify iconify--ph\" width=\"100%\" height=\"100%\" preserveAspectRatio=\"xMidYMid meet\" viewBox=\"0 0 256 256\"><path fill=\"currentColor\" d=\"m57.6 153.6l44.8 44.8l-54.3 19.7a7.9 7.9 0 0 1-10.2-10.2Zm141.5-2.5l-94.2-94.2a8 8 0 0 0-13.2 2.9l-14.9 41l78.4 78.4l41-14.9a8 8 0 0 0 2.9-13.2Z\" opacity=\".2\"/><path fill=\"currentColor\" d=\"M110.5 51.2a15.7 15.7 0 0 0-14.7-4.3a16 16 0 0 0-11.6 10.2L30.3 205.2a16.1 16.1 0 0 0 15 21.4a17.1 17.1 0 0 0 5.5-.9l148.1-53.9a16 16 0 0 0 10.2-11.6a15.7 15.7 0 0 0-4.3-14.7Zm-6 137.9l-37.6-37.6L80 115.3l60.7 60.7Zm-59.1 21.5l15.4-42.5l27.1 27.1Zm111.9-40.7L86.1 98.7l13.1-36.2l94.3 94.3ZM160 72a38.2 38.2 0 0 1 3.8-15.6C169.1 45.8 179.1 40 192 40c6.7 0 11-2.3 13.7-7.2a22.3 22.3 0 0 0 2.3-8.9a7.9 7.9 0 0 1 8-7.9a8 8 0 0 1 8 8c0 12.9-8.5 32-32 32c-6.7 0-11 2.3-13.7 7.2a22.3 22.3 0 0 0-2.3 8.9a7.9 7.9 0 0 1-8 7.9a8 8 0 0 1-8-8Zm-24-32V16a8 8 0 0 1 16 0v24a8 8 0 0 1-16 0Zm101.7 82.3a8.1 8.1 0 0 1 0 11.4a8.2 8.2 0 0 1-11.4 0l-16-16a8.1 8.1 0 0 1 11.4-11.4Zm4.8-42.7l-24 8a7.3 7.3 0 0 1-2.5.4a8 8 0 0 1-2.5-15.6l24-8a8 8 0 0 1 5 15.2Z\"/></svg>",
+  "teamMessages": [
+    {
+      "person": "team-liz-corcoran",
+      "message": "I have the results of your business question ready!"
+    },
+    {
+      "person": "team-maire-mccarron",
+      "message": "You can test the following marketing strategy based on our insights..."
+    },
+    {
+      "person": null,
+      "message": "Based on this data, you should raise the price of..."
+    }
+  ],
+  "cta": {
+    "heading": "Test which of your creative ideas resonate best with your target audience.",
+    "support": "Get a superfast answer backed up by real human insight. "
+  },
+  "draft": false
+}

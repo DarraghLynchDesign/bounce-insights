@@ -1,0 +1,25 @@
+{
+  "slug": "price-testing",
+  "name": "Price Testing",
+  "h1": "Get The Price Right!",
+  "shortDescription": "Boost your product and brand with the right pricing strategy. ",
+  "additionalDescriptionHtml": "<p>Maximize sales and profitability with our data-driven approach and the guidance of our team.</p>",
+  "headerImage": {
+    "url": "/assets/img/663257ab78d87883d6c33e97_pexels-freestockpro-7441481-1600w.webp",
+    "alt": ""
+  },
+  "explainerHtml": "<p>Crafting the perfect pricing strategy is a crucial puzzle piece in today's fiercely competitive market. It's not just about affordability, or assigning numbers to your products; it's a strategic decision that can significantly impact your brand's perception, market positioning, and ultimately, your brand’s success. At Bounce, we understand the delicate balance between price and value, and we're here to help you navigate it with precision and confidence.</p><p>Pricing is a powerful signal about your product's quality, value proposition, and competitive positioning. Setting the right price requires a deep understanding of consumer psychology, market dynamics, and competitive landscape. It's about finding the right middle ground: where your product offers great value while maintaining an attractive and competitive price for your target audience’s pockets.</p><p>One of the key aspects of pricing research is understanding consumers' willingness to pay. By understanding what drives purchasing decisions and how much consumers are willing to invest in your product, you can gain valuable insights into pricing thresholds and elasticity. By building on proven methodologies like the Van Westendorp Price Sensitivity Meter, we identify the sweet spot where your pricing meets consumers, and is seen as neither too cheap nor too expensive, maximizing both sales and profitability.</p><p>With the Gabor-Granger method, we look into elasticity, understanding how price changes affect demand. This allows you to fine-tune your pricing strategy to optimize revenue and market share while maintaining competitive positioning.</p><p>Our approach to pricing research is comprehensive and data-driven. Our expert team of researchers analyses market trends, consumer behavior, and competitive benchmarks to inform your pricing decisions. With our expertise and cutting-edge technology, you can confidently set the right price tag that reflects your product's value and resonates with your target audience.</p><p>Don't leave pricing to guesswork. Leverage the power of pricing research to drive growth.</p>",
+  "category": "testing",
+  "businessAreas": [
+    "innovation"
+  ],
+  "stats": [],
+  "relatedCaseStudy": null,
+  "relatedTestimonial": null,
+  "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" aria-hidden=\"true\" role=\"img\" class=\"iconify iconify--ph\" width=\"100%\" height=\"100%\" preserveAspectRatio=\"xMidYMid meet\" viewBox=\"0 0 256 256\"><circle cx=\"128\" cy=\"128\" r=\"96\" fill=\"currentColor\" opacity=\".2\"></circle><path fill=\"currentColor\" d=\"M128 24a104 104 0 1 0 104 104A104.2 104.2 0 0 0 128 24Zm0 192a88 88 0 1 1 88-88a88.1 88.1 0 0 1-88 88Zm40-68a28.1 28.1 0 0 1-28 28h-4v8a8 8 0 0 1-16 0v-8h-16a8 8 0 0 1 0-16h36a12 12 0 0 0 0-24h-24a28 28 0 0 1 0-56h4v-8a8 8 0 0 1 16 0v8h16a8 8 0 0 1 0 16h-36a12 12 0 0 0 0 24h24a28.1 28.1 0 0 1 28 28Z\"></path></svg>",
+  "cta": {
+    "heading": "Talk to our Price Testing experts.",
+    "support": null
+  },
+  "draft": false
+}

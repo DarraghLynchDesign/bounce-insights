@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.astro/
+.vercel/
+.env
+.env.*
+!.env.example
+.DS_Store
+scripts/port/.assets-*.json
+studio/node_modules/
+studio/dist/

@@ -1,0 +1,14 @@
+[
+  {
+    "_id": "industry-food-and-beverage",
+    "_type": "industry",
+    "name": "Food and Beverage",
+    "slug": "food-and-beverage"
+  },
+  {
+    "_id": "industry-retail",
+    "_type": "industry",
+    "name": "Retail",
+    "slug": "retail"
+  }
+]

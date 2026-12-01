@@ -1,0 +1,68 @@
+[
+  {
+    "_id": "postCategory-announcements",
+    "_type": "postCategory",
+    "name": "Announcements",
+    "slug": "announcements"
+  },
+  {
+    "_id": "postCategory-customer",
+    "_type": "postCategory",
+    "name": "Customer",
+    "slug": "customer"
+  },
+  {
+    "_id": "postCategory-consumer-research",
+    "_type": "postCategory",
+    "name": "Consumer Research",
+    "slug": "consumer-research"
+  },
+  {
+    "_id": "postCategory-consumer-panels",
+    "_type": "postCategory",
+    "name": "Consumer Panels",
+    "slug": "consumer-panels"
+  },
+  {
+    "_id": "postCategory-survey-objectives",
+    "_type": "postCategory",
+    "name": "Survey Objectives",
+    "slug": "survey-objectives"
+  },
+  {
+    "_id": "postCategory-response-bias",
+    "_type": "postCategory",
+    "name": "Response Bias",
+    "slug": "response-bias"
+  },
+  {
+    "_id": "postCategory-survey-design",
+    "_type": "postCategory",
+    "name": "Survey Design",
+    "slug": "survey-design"
+  },
+  {
+    "_id": "postCategory-survey-questions",
+    "_type": "postCategory",
+    "name": "Survey Questions",
+    "slug": "survey-questions"
+  },
+  {
+    "_id": "postCategory-market-research",
+    "_type": "postCategory",
+    "name": "Market Research",
+    "slug": "market-research"
+  },
+  {
+    "_id": "postCategory-events",
+    "_type": "postCategory",
+    "name": "Events",
+    "slug": "events"
+  },
+  {
+    "_id": "postCategory-survey-engagement",
+    "_type": "postCategory",
+    "name": "Survey Engagement",
+    "slug": "survey-engagement"
+  }
+]

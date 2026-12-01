@@ -1,0 +1,1639 @@
+---
+// Ported from Webflow: index.html (section_alternatives)
+---
+<div class="section_alternatives"><div class="padding-global z-index-1"><div class="container-large"><div class="padding-section-medium"><h2 class="text-align-center">Alternatives to Bounce</h2><div class="spacer-xlarge"></div><div class="alternative-lines_embed w-embed w-script"><style is:inline>
+  [data-alternative-group="true"] {
+    position: relative;
+    overflow: visible;
+    isolation: isolate;
+  }
+
+  [data-alternative-group="true"] > .alternative_group-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    overflow: visible;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .alternative_wrapper {
+    position: relative;
+    overflow: visible;
+    z-index: 1;
+  }
+
+  .alternative_wrapper > *:not(.alternative_internal-svg) {
+    position: relative;
+    z-index: 2;
+  }
+
+  .alternative_internal-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .alternative_flow-base,
+  .alternative_flow-trail {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+    pointer-events: none;
+  }
+
+  .alternative_flow-base {
+    stroke: rgba(255, 49, 230, 0.12);
+    stroke-width: 1.2;
+  }
+
+  .alternative_flow-trail {
+    stroke-width: 1.5;
+    visibility: hidden;
+    will-change: stroke-dashoffset;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .alternative_flow-base {
+      stroke: rgba(255, 49, 230, 0.55);
+    }
+
+    .alternative_flow-trail {
+      display: none;
+    }
+  }
+</style>
+
+<script is:inline>
+window.Webflow = window.Webflow || [];
+
+window.Webflow.push(function () {
+  "use strict";
+
+  /*
+   * Prevent accidental duplicate initialisation.
+   */
+  if (window.__alternativeLinesOptimised) {
+    return;
+  }
+
+  window.__alternativeLinesOptimised = true;
+
+  const settings = {
+    /*
+     * INTERNAL LINE POSITIONING
+     */
+    titleLineStartGap: 0,
+    titleLineEndGap: 38,
+
+    benefitLineStartGap: 38,
+    benefitLineEndGap: 22,
+
+    /*
+     * LOWER OUTGOING LINES
+     */
+    outgoingStartGap: 34,
+
+    desktopOutgoingLength: 320,
+    mobileOutgoingLength: 170,
+
+    desktopEndpointSpread: 95,
+    outgoingBottomInset: 12,
+
+    /*
+     * Keep these unchanged to preserve the current curves.
+     */
+    curveHorizontalEase: 0.12,
+    curveVerticalEase: 0.32,
+
+    mobileBreakpoint: 767,
+
+    /*
+     * FLOW APPEARANCE
+     */
+    headColor: "#ff31e6",
+    tailColor: "#ffffff",
+
+    baseStrokeWidth: 1.2,
+    flowStrokeWidth: 1.5,
+
+    trailRatio: 0.55,
+    minimumTrailLength: 32,
+    maximumTrailLength: 105,
+
+    /*
+     * COORDINATED SEQUENCE
+     */
+    topStageDuration: 1.35,
+    secondaryStageDuration: 1.35,
+    outgoingStageDuration: 2.2,
+
+    stageGap: 0.08,
+    restartPause: 0.65,
+
+    /*
+     * PERFORMANCE
+     */
+    targetFps: 45,
+
+    /*
+     * Points are calculated once when measuring,
+     * rather than every animation frame.
+     */
+    pointSampleSpacing: 4,
+    maximumPointSamples: 300,
+
+    /*
+     * Initialise shortly before the section reaches the screen.
+     */
+    observerRootMargin: "350px 0px 350px 0px"
+  };
+
+  const SVG_NS =
+    "http://www.w3.org/2000/svg";
+
+  const reducedMotion =
+    window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+  const mobileQuery =
+    window.matchMedia(
+      `(max-width: ${settings.mobileBreakpoint}px)`
+    );
+
+  const topStageStart = 0;
+
+  const secondaryStageStart =
+    topStageStart +
+    settings.topStageDuration +
+    settings.stageGap;
+
+  const outgoingStageStart =
+    secondaryStageStart +
+    settings.secondaryStageDuration +
+    settings.stageGap;
+
+  const masterCycleDuration =
+    outgoingStageStart +
+    settings.outgoingStageDuration +
+    settings.restartPause;
+
+  const frameInterval =
+    1000 / settings.targetFps;
+
+  const groupElements =
+    Array.from(
+      document.querySelectorAll(
+        '[data-alternative-group="true"]'
+      )
+    );
+
+  if (!groupElements.length) {
+    return;
+  }
+
+  let flowId = 0;
+  let animationFrameId = 0;
+  let lastFrameTime = 0;
+  let measurementFrameId = 0;
+
+  const pendingMeasurements =
+    new Set();
+
+  const observedElementGroups =
+    new WeakMap();
+
+  function createSvgElement(tagName) {
+    return document.createElementNS(
+      SVG_NS,
+      tagName
+    );
+  }
+
+  function clamp(
+    value,
+    minimum,
+    maximum
+  ) {
+    return Math.min(
+      Math.max(value, minimum),
+      maximum
+    );
+  }
+
+  function getOrCreateDefs(svg) {
+    let defs =
+      svg.querySelector(
+        ":scope > defs"
+      );
+
+    if (!defs) {
+      defs =
+        createSvgElement("defs");
+
+      svg.prepend(defs);
+    }
+
+    return defs;
+  }
+
+  function createTrailGradient(svg) {
+    const defs =
+      getOrCreateDefs(svg);
+
+    const gradient =
+      createSvgElement(
+        "linearGradient"
+      );
+
+    const gradientId =
+      `alternative-flow-gradient-${++flowId}`;
+
+    gradient.setAttribute(
+      "id",
+      gradientId
+    );
+
+    gradient.setAttribute(
+      "gradientUnits",
+      "userSpaceOnUse"
+    );
+
+    const tailStop =
+      createSvgElement("stop");
+
+    tailStop.setAttribute(
+      "offset",
+      "0%"
+    );
+
+    tailStop.setAttribute(
+      "stop-color",
+      settings.tailColor
+    );
+
+    tailStop.setAttribute(
+      "stop-opacity",
+      "0.04"
+    );
+
+    const middleStop =
+      createSvgElement("stop");
+
+    middleStop.setAttribute(
+      "offset",
+      "42%"
+    );
+
+    middleStop.setAttribute(
+      "stop-color",
+      settings.tailColor
+    );
+
+    middleStop.setAttribute(
+      "stop-opacity",
+      "0.38"
+    );
+
+    const headStop =
+      createSvgElement("stop");
+
+    headStop.setAttribute(
+      "offset",
+      "100%"
+    );
+
+    headStop.setAttribute(
+      "stop-color",
+      settings.headColor
+    );
+
+    headStop.setAttribute(
+      "stop-opacity",
+      "1"
+    );
+
+    gradient.append(
+      tailStop,
+      middleStop,
+      headStop
+    );
+
+    defs.appendChild(gradient);
+
+    return {
+      gradient,
+      gradientId
+    };
+  }
+
+  function getElementPoint(
+    element,
+    edge,
+    containerRect,
+    offset
+  ) {
+    const rect =
+      element.getBoundingClientRect();
+
+    return {
+      x:
+        rect.left -
+        containerRect.left +
+        rect.width / 2,
+
+      y:
+        (
+          edge === "top"
+            ? rect.top
+            : rect.bottom
+        ) -
+        containerRect.top +
+        offset
+    };
+  }
+
+  function createInternalPath(
+    start,
+    end
+  ) {
+    const midpointY =
+      start.y +
+      (end.y - start.y) / 2;
+
+    return [
+      "M",
+      start.x.toFixed(2),
+      start.y.toFixed(2),
+
+      "C",
+      start.x.toFixed(2),
+      midpointY.toFixed(2),
+
+      end.x.toFixed(2),
+      midpointY.toFixed(2),
+
+      end.x.toFixed(2),
+      end.y.toFixed(2)
+    ].join(" ");
+  }
+
+  function createConvergingPath(
+    start,
+    end
+  ) {
+    const deltaX =
+      end.x - start.x;
+
+    const deltaY =
+      end.y - start.y;
+
+    const firstControl = {
+      x:
+        start.x +
+        deltaX *
+          settings.curveHorizontalEase,
+
+      y:
+        start.y +
+        deltaY *
+          settings.curveVerticalEase
+    };
+
+    const secondControl = {
+      x:
+        end.x -
+        deltaX *
+          settings.curveHorizontalEase,
+
+      y:
+        end.y -
+        deltaY *
+          settings.curveVerticalEase
+    };
+
+    return [
+      "M",
+      start.x.toFixed(2),
+      start.y.toFixed(2),
+
+      "C",
+      firstControl.x.toFixed(2),
+      firstControl.y.toFixed(2),
+
+      secondControl.x.toFixed(2),
+      secondControl.y.toFixed(2),
+
+      end.x.toFixed(2),
+      end.y.toFixed(2)
+    ].join(" ");
+  }
+
+  function createFlow(
+    svg,
+    group,
+    stageStart,
+    stageDuration
+  ) {
+    const gradientDetails =
+      createTrailGradient(svg);
+
+    const basePath =
+      createSvgElement("path");
+
+    basePath.classList.add(
+      "alternative_flow-base"
+    );
+
+    basePath.style.strokeWidth =
+      settings.baseStrokeWidth;
+
+    const trailPath =
+      createSvgElement("path");
+
+    trailPath.classList.add(
+      "alternative_flow-trail"
+    );
+
+    trailPath.style.strokeWidth =
+      settings.flowStrokeWidth;
+
+    trailPath.setAttribute(
+      "stroke",
+      `url(#${gradientDetails.gradientId})`
+    );
+
+    svg.append(
+      basePath,
+      trailPath
+    );
+
+    const flow = {
+      basePath,
+      trailPath,
+
+      gradient:
+        gradientDetails.gradient,
+
+      stageStart,
+      stageDuration,
+
+      visible: true,
+
+      length: 0,
+      trailLength: 0,
+      totalTravelLength: 0,
+
+      pointCache: [],
+      pointSampleStep: 1
+    };
+
+    group.flows.push(flow);
+
+    return flow;
+  }
+
+  function hideTrail(flow) {
+    flow.trailPath.style.visibility =
+      "hidden";
+  }
+
+  function hideEntireFlow(flow) {
+    flow.visible = false;
+
+    flow.basePath.style.display =
+      "none";
+
+    flow.trailPath.style.display =
+      "none";
+
+    hideTrail(flow);
+  }
+
+  function buildPointCache(flow) {
+    const sampleCount =
+      clamp(
+        Math.ceil(
+          flow.length /
+          settings.pointSampleSpacing
+        ),
+        16,
+        settings.maximumPointSamples
+      );
+
+    flow.pointCache = [];
+
+    flow.pointSampleStep =
+      flow.length / sampleCount;
+
+    for (
+      let index = 0;
+      index <= sampleCount;
+      index++
+    ) {
+      const distance =
+        Math.min(
+          index *
+            flow.pointSampleStep,
+          flow.length
+        );
+
+      const point =
+        flow.basePath.getPointAtLength(
+          distance
+        );
+
+      flow.pointCache.push({
+        x: point.x,
+        y: point.y
+      });
+    }
+  }
+
+  function getCachedPoint(
+    flow,
+    distance
+  ) {
+    if (!flow.pointCache.length) {
+      return {
+        x: 0,
+        y: 0
+      };
+    }
+
+    const clampedDistance =
+      clamp(
+        distance,
+        0,
+        flow.length
+      );
+
+    const exactIndex =
+      clampedDistance /
+      flow.pointSampleStep;
+
+    const lowerIndex =
+      Math.floor(exactIndex);
+
+    const upperIndex =
+      Math.min(
+        lowerIndex + 1,
+        flow.pointCache.length - 1
+      );
+
+    const amount =
+      exactIndex - lowerIndex;
+
+    const lowerPoint =
+      flow.pointCache[lowerIndex];
+
+    const upperPoint =
+      flow.pointCache[upperIndex];
+
+    return {
+      x:
+        lowerPoint.x +
+        (
+          upperPoint.x -
+          lowerPoint.x
+        ) *
+        amount,
+
+      y:
+        lowerPoint.y +
+        (
+          upperPoint.y -
+          lowerPoint.y
+        ) *
+        amount
+    };
+  }
+
+  function setFlowPath(
+    flow,
+    pathData
+  ) {
+    if (!pathData) {
+      hideEntireFlow(flow);
+      return;
+    }
+
+    flow.visible = true;
+
+    flow.basePath.style.display = "";
+    flow.trailPath.style.display = "";
+
+    flow.basePath.setAttribute(
+      "d",
+      pathData
+    );
+
+    flow.trailPath.setAttribute(
+      "d",
+      pathData
+    );
+
+    flow.length =
+      flow.basePath.getTotalLength();
+
+    flow.trailLength =
+      clamp(
+        flow.length *
+          settings.trailRatio,
+
+        settings.minimumTrailLength,
+        settings.maximumTrailLength
+      );
+
+    flow.totalTravelLength =
+      flow.length +
+      flow.trailLength;
+
+    /*
+     * One visible dash represents the complete moving trail.
+     */
+    flow.trailPath.setAttribute(
+      "stroke-dasharray",
+      [
+        flow.trailLength,
+        flow.length +
+          flow.trailLength +
+          1
+      ].join(" ")
+    );
+
+    flow.trailPath.setAttribute(
+      "stroke-dashoffset",
+      flow.trailLength
+    );
+
+    buildPointCache(flow);
+    hideTrail(flow);
+  }
+
+  function createColumnItem(
+    group,
+    wrapper
+  ) {
+    const title =
+      wrapper.querySelector(
+        '[data-line-anchor="title"]'
+      );
+
+    const benefit =
+      wrapper.querySelector(
+        '[data-line-anchor="benefit"]'
+      );
+
+    const warning =
+      wrapper.querySelector(
+        '[data-line-anchor="warning"]'
+      );
+
+    if (
+      !title ||
+      !benefit ||
+      !warning
+    ) {
+      console.warn(
+        "Alternative line skipped because an anchor is missing:",
+        wrapper
+      );
+
+      return null;
+    }
+
+    const existingSvg =
+      wrapper.querySelector(
+        ":scope > .alternative_internal-svg"
+      );
+
+    if (existingSvg) {
+      existingSvg.remove();
+    }
+
+    const svg =
+      createSvgElement("svg");
+
+    svg.classList.add(
+      "alternative_internal-svg"
+    );
+
+    svg.setAttribute(
+      "aria-hidden",
+      "true"
+    );
+
+    svg.setAttribute(
+      "preserveAspectRatio",
+      "none"
+    );
+
+    wrapper.prepend(svg);
+
+    return {
+      wrapper,
+      svg,
+      title,
+      benefit,
+      warning,
+
+      titleFlow:
+        createFlow(
+          svg,
+          group,
+          topStageStart,
+          settings.topStageDuration
+        ),
+
+      benefitFlow:
+        createFlow(
+          svg,
+          group,
+          secondaryStageStart,
+          settings.secondaryStageDuration
+        ),
+
+      outgoingFlow: null
+    };
+  }
+
+  function initialiseGroup(group) {
+    if (group.initialised) {
+      return;
+    }
+
+    const wrappers =
+      Array.from(
+        group.element.querySelectorAll(
+          ".alternative_wrapper"
+        )
+      );
+
+    if (!wrappers.length) {
+      return;
+    }
+
+    const existingGroupSvg =
+      group.element.querySelector(
+        ":scope > .alternative_group-svg"
+      );
+
+    if (existingGroupSvg) {
+      existingGroupSvg.remove();
+    }
+
+    const groupSvg =
+      createSvgElement("svg");
+
+    groupSvg.classList.add(
+      "alternative_group-svg"
+    );
+
+    groupSvg.setAttribute(
+      "aria-hidden",
+      "true"
+    );
+
+    groupSvg.setAttribute(
+      "preserveAspectRatio",
+      "none"
+    );
+
+    group.element.prepend(
+      groupSvg
+    );
+
+    group.svg = groupSvg;
+
+    group.items =
+      wrappers
+        .map(function (wrapper) {
+          return createColumnItem(
+            group,
+            wrapper
+          );
+        })
+        .filter(Boolean);
+
+    group.items.forEach(function (item) {
+      item.outgoingFlow =
+        createFlow(
+          groupSvg,
+          group,
+          outgoingStageStart,
+          settings.outgoingStageDuration
+        );
+    });
+
+    group.initialised = true;
+
+    observeGroupSize(group);
+    measureGroup(group);
+  }
+
+  function measureInternalLines(item) {
+    const wrapperRect =
+      item.wrapper.getBoundingClientRect();
+
+    if (
+      wrapperRect.width <= 0 ||
+      wrapperRect.height <= 0
+    ) {
+      return;
+    }
+
+    item.svg.setAttribute(
+      "viewBox",
+      `0 0 ${wrapperRect.width} ${wrapperRect.height}`
+    );
+
+    item.svg.setAttribute(
+      "width",
+      wrapperRect.width
+    );
+
+    item.svg.setAttribute(
+      "height",
+      wrapperRect.height
+    );
+
+    const titleStart =
+      getElementPoint(
+        item.title,
+        "bottom",
+        wrapperRect,
+        settings.titleLineStartGap
+      );
+
+    const titleEnd =
+      getElementPoint(
+        item.benefit,
+        "top",
+        wrapperRect,
+        -settings.titleLineEndGap
+      );
+
+    if (
+      titleEnd.y >
+      titleStart.y + 2
+    ) {
+      setFlowPath(
+        item.titleFlow,
+        createInternalPath(
+          titleStart,
+          titleEnd
+        )
+      );
+    } else {
+      hideEntireFlow(
+        item.titleFlow
+      );
+    }
+
+    const benefitStart =
+      getElementPoint(
+        item.benefit,
+        "bottom",
+        wrapperRect,
+        settings.benefitLineStartGap
+      );
+
+    const benefitEnd =
+      getElementPoint(
+        item.warning,
+        "top",
+        wrapperRect,
+        -settings.benefitLineEndGap
+      );
+
+    if (
+      benefitEnd.y >
+      benefitStart.y + 2
+    ) {
+      setFlowPath(
+        item.benefitFlow,
+        createInternalPath(
+          benefitStart,
+          benefitEnd
+        )
+      );
+    } else {
+      hideEntireFlow(
+        item.benefitFlow
+      );
+    }
+  }
+
+  function measureOutgoingLines(group) {
+    const groupRect =
+      group.element.getBoundingClientRect();
+
+    if (
+      groupRect.width <= 0 ||
+      groupRect.height <= 0
+    ) {
+      return;
+    }
+
+    const isMobile =
+      mobileQuery.matches;
+
+    const starts =
+      group.items.map(function (item) {
+        return getElementPoint(
+          item.warning,
+          "bottom",
+          groupRect,
+          settings.outgoingStartGap
+        );
+      });
+
+    if (!starts.length) {
+      return;
+    }
+
+    const maximumStartY =
+      Math.max.apply(
+        null,
+        starts.map(function (point) {
+          return point.y;
+        })
+      );
+
+    let endY;
+
+    if (isMobile) {
+      const finalStart =
+        starts[starts.length - 1];
+
+      endY = Math.max(
+        groupRect.height -
+          settings.outgoingBottomInset,
+
+        finalStart.y +
+          settings.mobileOutgoingLength
+      );
+    } else {
+      endY = Math.max(
+        groupRect.height -
+          settings.outgoingBottomInset,
+
+        maximumStartY +
+          settings.desktopOutgoingLength
+      );
+    }
+
+    const svgHeight =
+      endY +
+      settings.outgoingBottomInset;
+
+    group.svg.setAttribute(
+      "viewBox",
+      `0 0 ${groupRect.width} ${svgHeight}`
+    );
+
+    group.svg.setAttribute(
+      "width",
+      groupRect.width
+    );
+
+    group.svg.setAttribute(
+      "height",
+      svgHeight
+    );
+
+    group.svg.style.height =
+      `${svgHeight}px`;
+
+    if (isMobile) {
+      group.items.forEach(function (
+        item,
+        index
+      ) {
+        const isFinalItem =
+          index ===
+          group.items.length - 1;
+
+        if (!isFinalItem) {
+          hideEntireFlow(
+            item.outgoingFlow
+          );
+
+          return;
+        }
+
+        const start =
+          starts[index];
+
+        const end = {
+          x: start.x,
+          y: endY
+        };
+
+        setFlowPath(
+          item.outgoingFlow,
+          createInternalPath(
+            start,
+            end
+          )
+        );
+      });
+
+      return;
+    }
+
+    const centreX =
+      groupRect.width / 2;
+
+    const itemCount =
+      group.items.length;
+
+    group.items.forEach(function (
+      item,
+      index
+    ) {
+      const centredIndex =
+        index -
+        (itemCount - 1) / 2;
+
+      const end = {
+        x:
+          centreX +
+          centredIndex *
+            settings.desktopEndpointSpread,
+
+        y: endY
+      };
+
+      const isCentre =
+        Math.abs(
+          starts[index].x -
+          end.x
+        ) < 1;
+
+      const pathData =
+        isCentre
+          ? createInternalPath(
+              starts[index],
+              end
+            )
+          : createConvergingPath(
+              starts[index],
+              end
+            );
+
+      setFlowPath(
+        item.outgoingFlow,
+        pathData
+      );
+    });
+  }
+
+  function measureGroup(group) {
+    if (!group.initialised) {
+      return;
+    }
+
+    group.items.forEach(
+      measureInternalLines
+    );
+
+    measureOutgoingLines(group);
+  }
+
+  function requestGroupMeasurement(
+    group
+  ) {
+    if (!group.initialised) {
+      return;
+    }
+
+    pendingMeasurements.add(group);
+
+    if (measurementFrameId) {
+      return;
+    }
+
+    measurementFrameId =
+      requestAnimationFrame(
+        function () {
+          pendingMeasurements.forEach(
+            measureGroup
+          );
+
+          pendingMeasurements.clear();
+          measurementFrameId = 0;
+        }
+      );
+  }
+
+  function updateFlow(
+    flow,
+    sequenceTime
+  ) {
+    if (
+      !flow.visible ||
+      flow.length <= 0 ||
+      flow.stageDuration <= 0
+    ) {
+      hideTrail(flow);
+      return;
+    }
+
+    const localTime =
+      sequenceTime -
+      flow.stageStart;
+
+    if (
+      localTime < 0 ||
+      localTime >
+        flow.stageDuration
+    ) {
+      hideTrail(flow);
+      return;
+    }
+
+    const progress =
+      clamp(
+        localTime /
+          flow.stageDuration,
+        0,
+        1
+      );
+
+    const headDistance =
+      progress *
+      flow.totalTravelLength;
+
+    const trailStart =
+      headDistance -
+      flow.trailLength;
+
+    if (
+      headDistance <= 0 ||
+      trailStart >= flow.length
+    ) {
+      hideTrail(flow);
+      return;
+    }
+
+    const visibleStart =
+      clamp(
+        trailStart,
+        0,
+        flow.length
+      );
+
+    const visibleEnd =
+      clamp(
+        headDistance,
+        0,
+        flow.length
+      );
+
+    if (
+      visibleEnd -
+        visibleStart <
+      0.05
+    ) {
+      hideTrail(flow);
+      return;
+    }
+
+    const tailPoint =
+      getCachedPoint(
+        flow,
+        visibleStart
+      );
+
+    const headPoint =
+      getCachedPoint(
+        flow,
+        visibleEnd
+      );
+
+    flow.gradient.setAttribute(
+      "x1",
+      tailPoint.x
+    );
+
+    flow.gradient.setAttribute(
+      "y1",
+      tailPoint.y
+    );
+
+    flow.gradient.setAttribute(
+      "x2",
+      headPoint.x
+    );
+
+    flow.gradient.setAttribute(
+      "y2",
+      headPoint.y
+    );
+
+    flow.trailPath.setAttribute(
+      "stroke-dashoffset",
+      flow.trailLength -
+        headDistance
+    );
+
+    flow.trailPath.style.visibility =
+      "visible";
+  }
+
+  const groups =
+    groupElements.map(
+      function (element) {
+        return {
+          element,
+          svg: null,
+          items: [],
+          flows: [],
+
+          initialised: false,
+          active: false,
+
+          hasStarted: false,
+          sequenceStart: 0,
+          pausedSequenceTime: 0
+        };
+      }
+    );
+
+  function storeGroupProgress(
+    group,
+    currentTime
+  ) {
+    if (
+      !group.hasStarted ||
+      !group.sequenceStart
+    ) {
+      return;
+    }
+
+    group.pausedSequenceTime =
+      (
+        (
+          currentTime -
+          group.sequenceStart
+        ) /
+        1000
+      ) %
+      masterCycleDuration;
+  }
+
+  function resumeGroup(
+    group,
+    currentTime
+  ) {
+    if (!group.hasStarted) {
+      group.hasStarted = true;
+      group.pausedSequenceTime = 0;
+    }
+
+    group.sequenceStart =
+      currentTime -
+      group.pausedSequenceTime *
+        1000;
+  }
+
+  function hasActiveGroups() {
+    return groups.some(
+      function (group) {
+        return (
+          group.active &&
+          group.initialised
+        );
+      }
+    );
+  }
+
+  function stopAnimationLoop() {
+    if (animationFrameId) {
+      cancelAnimationFrame(
+        animationFrameId
+      );
+
+      animationFrameId = 0;
+    }
+  }
+
+  function startAnimationLoop() {
+    if (
+      reducedMotion ||
+      document.hidden ||
+      !hasActiveGroups() ||
+      animationFrameId
+    ) {
+      return;
+    }
+
+    lastFrameTime = 0;
+
+    animationFrameId =
+      requestAnimationFrame(
+        animationFrame
+      );
+  }
+
+  function animationFrame(
+    currentTime
+  ) {
+    animationFrameId = 0;
+
+    if (
+      reducedMotion ||
+      document.hidden ||
+      !hasActiveGroups()
+    ) {
+      return;
+    }
+
+    animationFrameId =
+      requestAnimationFrame(
+        animationFrame
+      );
+
+    if (
+      currentTime -
+        lastFrameTime <
+      frameInterval
+    ) {
+      return;
+    }
+
+    lastFrameTime =
+      currentTime;
+
+    groups.forEach(function (group) {
+      if (
+        !group.active ||
+        !group.initialised
+      ) {
+        return;
+      }
+
+      const sequenceTime =
+        (
+          (
+            currentTime -
+            group.sequenceStart
+          ) /
+          1000
+        ) %
+        masterCycleDuration;
+
+      group.flows.forEach(
+        function (flow) {
+          updateFlow(
+            flow,
+            sequenceTime
+          );
+        }
+      );
+    });
+  }
+
+  function activateGroup(group) {
+    if (!group.initialised) {
+      initialiseGroup(group);
+    }
+
+    if (!group.initialised) {
+      return;
+    }
+
+    if (!group.active) {
+      group.active = true;
+
+      resumeGroup(
+        group,
+        performance.now()
+      );
+    }
+
+    startAnimationLoop();
+  }
+
+  function deactivateGroup(group) {
+    if (!group.active) {
+      return;
+    }
+
+    storeGroupProgress(
+      group,
+      performance.now()
+    );
+
+    group.active = false;
+
+    if (!hasActiveGroups()) {
+      stopAnimationLoop();
+    }
+  }
+
+  let resizeObserver = null;
+
+  function observeGroupSize(group) {
+    if (
+      !resizeObserver ||
+      !group.initialised
+    ) {
+      return;
+    }
+
+    observedElementGroups.set(
+      group.element,
+      group
+    );
+
+    resizeObserver.observe(
+      group.element
+    );
+
+    group.items.forEach(function (item) {
+      observedElementGroups.set(
+        item.wrapper,
+        group
+      );
+
+      resizeObserver.observe(
+        item.wrapper
+      );
+    });
+  }
+
+  if ("ResizeObserver" in window) {
+    resizeObserver =
+      new ResizeObserver(
+        function (entries) {
+          entries.forEach(
+            function (entry) {
+              const group =
+                observedElementGroups.get(
+                  entry.target
+                );
+
+              if (group) {
+                requestGroupMeasurement(
+                  group
+                );
+              }
+            }
+          );
+        }
+      );
+  }
+
+  if (
+    "IntersectionObserver" in window
+  ) {
+    const intersectionObserver =
+      new IntersectionObserver(
+        function (entries) {
+          entries.forEach(
+            function (entry) {
+              const group =
+                groups.find(
+                  function (candidate) {
+                    return (
+                      candidate.element ===
+                      entry.target
+                    );
+                  }
+                );
+
+              if (!group) {
+                return;
+              }
+
+              if (entry.isIntersecting) {
+                activateGroup(group);
+              } else {
+                deactivateGroup(group);
+              }
+            }
+          );
+        },
+        {
+          root: null,
+          rootMargin:
+            settings.observerRootMargin,
+          threshold: 0
+        }
+      );
+
+    groups.forEach(function (group) {
+      intersectionObserver.observe(
+        group.element
+      );
+    });
+  } else {
+    groups.forEach(function (group) {
+      activateGroup(group);
+    });
+  }
+
+  function requestAllMeasurements() {
+    groups.forEach(function (group) {
+      requestGroupMeasurement(group);
+    });
+  }
+
+  window.addEventListener(
+    "resize",
+    requestAllMeasurements,
+    { passive: true }
+  );
+
+  if (
+    typeof mobileQuery.addEventListener ===
+    "function"
+  ) {
+    mobileQuery.addEventListener(
+      "change",
+      requestAllMeasurements
+    );
+  } else if (
+    typeof mobileQuery.addListener ===
+    "function"
+  ) {
+    mobileQuery.addListener(
+      requestAllMeasurements
+    );
+  }
+
+  document.addEventListener(
+    "visibilitychange",
+    function () {
+      const currentTime =
+        performance.now();
+
+      if (document.hidden) {
+        groups.forEach(
+          function (group) {
+            if (group.active) {
+              storeGroupProgress(
+                group,
+                currentTime
+              );
+            }
+          }
+        );
+
+        stopAnimationLoop();
+        return;
+      }
+
+      groups.forEach(
+        function (group) {
+          if (group.active) {
+            resumeGroup(
+              group,
+              currentTime
+            );
+          }
+        }
+      );
+
+      startAnimationLoop();
+    }
+  );
+
+  if (
+    document.fonts &&
+    document.fonts.ready
+  ) {
+    document.fonts.ready.then(
+      requestAllMeasurements
+    );
+  }
+
+  window.addEventListener(
+    "load",
+    requestAllMeasurements,
+    { once: true }
+  );
+});
+</script></div><div data-alternative-group="true" class="alternatives_grid"><div class="alternative_wrapper"><div class="alternative_option-wrap"><h3 data-line-anchor="title" class="heading-style-h5 text-color-white">DIY Tools</h3></div><div class="alternative_benefit-text-wrapper"><p data-line-anchor="benefit" class="alternative_benefit-text">Great for simple, standardized studies, as they have helpful templates and <strong>easy-to-use tooling.</strong></p></div><div data-line-anchor="warning" class="alternative_warning-wrap"><div class="icon-embed-large text-color-light-pink w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 55 55" fill="none" preserveAspectRatio="xMidYMid meet" aria-hidden="true" role="img">
+<path d="M27.5 17.1875V29.2188" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M35.3418 6.87501H19.6582C19.435 6.87423 19.2139 6.91747 19.0074 7.00226C18.801 7.08705 18.6133 7.21173 18.4551 7.36915L7.36915 18.4551C7.21173 18.6133 7.08705 18.801 7.00226 19.0074C6.91747 19.2139 6.87423 19.435 6.87501 19.6582V35.3418C6.87423 35.565 6.91747 35.7861 7.00226 35.9926C7.08705 36.199 7.21173 36.3867 7.36915 36.5449L18.4551 47.6309C18.6133 47.7883 18.801 47.913 19.0074 47.9978C19.2139 48.0825 19.435 48.1258 19.6582 48.125H35.3418C35.565 48.1258 35.7861 48.0825 35.9926 47.9978C36.199 47.913 36.3867 47.7883 36.5449 47.6309L47.6309 36.5449C47.7883 36.3867 47.913 36.199 47.9978 35.9926C48.0825 35.7861 48.1258 35.565 48.125 35.3418V19.6582C48.1258 19.435 48.0825 19.2139 47.9978 19.0074C47.913 18.801 47.7883 18.6133 47.6309 18.4551L36.5449 7.36915C36.3867 7.21173 36.199 7.08705 35.9926 7.00226C35.7861 6.91747 35.565 6.87423 35.3418 6.87501V6.87501Z" stroke="currentColor" stroke-width="2" stroke-miterlimit="10"></path>
+<path d="M27.5 39.5312C28.9239 39.5312 30.0781 38.377 30.0781 36.9531C30.0781 35.5293 28.9239 34.375 27.5 34.375C26.0761 34.375 24.9219 35.5293 24.9219 36.9531C24.9219 38.377 26.0761 39.5312 27.5 39.5312Z" fill="currentColor"></path>
+</svg></div><p class="alternative_warning-text">Struggle to handle custom research and take a lot of time and resource to run.</p></div></div><div class="alternative_wrapper"><div class="alternative_option-wrap"><h3 data-line-anchor="title" class="heading-style-h5 text-color-white">Full Service Agencies</h3></div><div class="alternative_benefit-text-wrapper"><p data-line-anchor="benefit" class="alternative_benefit-text">Best-in-class for large, in-depth trackers or annual studies, as they bring a wealth of expertise via <strong>experienced researchers.</strong></p></div><div data-line-anchor="warning" class="alternative_warning-wrap"><div class="icon-embed-large text-color-light-pink w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 55 55" fill="none" preserveAspectRatio="xMidYMid meet" aria-hidden="true" role="img">
+<path d="M27.5 17.1875V29.2188" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M35.3418 6.87501H19.6582C19.435 6.87423 19.2139 6.91747 19.0074 7.00226C18.801 7.08705 18.6133 7.21173 18.4551 7.36915L7.36915 18.4551C7.21173 18.6133 7.08705 18.801 7.00226 19.0074C6.91747 19.2139 6.87423 19.435 6.87501 19.6582V35.3418C6.87423 35.565 6.91747 35.7861 7.00226 35.9926C7.08705 36.199 7.21173 36.3867 7.36915 36.5449L18.4551 47.6309C18.6133 47.7883 18.801 47.913 19.0074 47.9978C19.2139 48.0825 19.435 48.1258 19.6582 48.125H35.3418C35.565 48.1258 35.7861 48.0825 35.9926 47.9978C36.199 47.913 36.3867 47.7883 36.5449 47.6309L47.6309 36.5449C47.7883 36.3867 47.913 36.199 47.9978 35.9926C48.0825 35.7861 48.1258 35.565 48.125 35.3418V19.6582C48.1258 19.435 48.0825 19.2139 47.9978 19.0074C47.913 18.801 47.7883 18.6133 47.6309 18.4551L36.5449 7.36915C36.3867 7.21173 36.199 7.08705 35.9926 7.00226C35.7861 6.91747 35.565 6.87423 35.3418 6.87501V6.87501Z" stroke="currentColor" stroke-width="2" stroke-miterlimit="10"></path>
+<path d="M27.5 39.5312C28.9239 39.5312 30.0781 38.377 30.0781 36.9531C30.0781 35.5293 28.9239 34.375 27.5 34.375C26.0761 34.375 24.9219 35.5293 24.9219 36.9531C24.9219 38.377 26.0761 39.5312 27.5 39.5312Z" fill="currentColor"></path>
+</svg></div><p class="alternative_warning-text">Slow and expensive, as they have no core competency in technology.</p></div></div><div class="alternative_wrapper"><div class="alternative_option-wrap"><h3 data-line-anchor="title" class="heading-style-h5 text-color-white">AI Assistants</h3></div><div class="alternative_benefit-text-wrapper"><p data-line-anchor="benefit" class="alternative_benefit-text">Useful for accessing existing data  and <strong>instantly synthesizing results.</strong></p></div><div data-line-anchor="warning" class="alternative_warning-wrap"><div class="icon-embed-large text-color-light-pink w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 55 55" fill="none" preserveAspectRatio="xMidYMid meet" aria-hidden="true" role="img">
+<path d="M27.5 17.1875V29.2188" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M35.3418 6.87501H19.6582C19.435 6.87423 19.2139 6.91747 19.0074 7.00226C18.801 7.08705 18.6133 7.21173 18.4551 7.36915L7.36915 18.4551C7.21173 18.6133 7.08705 18.801 7.00226 19.0074C6.91747 19.2139 6.87423 19.435 6.87501 19.6582V35.3418C6.87423 35.565 6.91747 35.7861 7.00226 35.9926C7.08705 36.199 7.21173 36.3867 7.36915 36.5449L18.4551 47.6309C18.6133 47.7883 18.801 47.913 19.0074 47.9978C19.2139 48.0825 19.435 48.1258 19.6582 48.125H35.3418C35.565 48.1258 35.7861 48.0825 35.9926 47.9978C36.199 47.913 36.3867 47.7883 36.5449 47.6309L47.6309 36.5449C47.7883 36.3867 47.913 36.199 47.9978 35.9926C48.0825 35.7861 48.1258 35.565 48.125 35.3418V19.6582C48.1258 19.435 48.0825 19.2139 47.9978 19.0074C47.913 18.801 47.7883 18.6133 47.6309 18.4551L36.5449 7.36915C36.3867 7.21173 36.199 7.08705 35.9926 7.00226C35.7861 6.91747 35.565 6.87423 35.3418 6.87501V6.87501Z" stroke="currentColor" stroke-width="2" stroke-miterlimit="10"></path>
+<path d="M27.5 39.5312C28.9239 39.5312 30.0781 38.377 30.0781 36.9531C30.0781 35.5293 28.9239 34.375 27.5 34.375C26.0761 34.375 24.9219 35.5293 24.9219 36.9531C24.9219 38.377 26.0761 39.5312 27.5 39.5312Z" fill="currentColor"></path>
+</svg></div><p class="alternative_warning-text">No research context, often resulting in inaccurate or irrelevant outputs.</p></div></div></div></div></div></div></div>

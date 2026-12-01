@@ -1,0 +1,28 @@
+[
+ {
+  "id": "66448a76b3c544a5e5117ed1",
+  "cmsLocaleId": "6605de19af9e43304a392b4e",
+  "lastPublished": "2024-05-15T10:33:41.659Z",
+  "lastUpdated": "2024-05-15T10:12:06.893Z",
+  "createdOn": "2024-05-15T10:12:06.893Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "name": "Food and Beverage",
+   "slug": "food-and-beverage"
+  }
+ },
+ {
+  "id": "6608b6b1b7bf7090953a9a4c",
+  "cmsLocaleId": "6605de19af9e43304a392b4e",
+  "lastPublished": "2024-04-18T23:39:03.504Z",
+  "lastUpdated": "2024-03-31T01:04:49.714Z",
+  "createdOn": "2024-03-31T01:04:49.714Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "name": "Retail",
+   "slug": "retail"
+  }
+ }
+]

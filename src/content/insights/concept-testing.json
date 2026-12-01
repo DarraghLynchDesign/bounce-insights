@@ -1,0 +1,25 @@
+{
+  "slug": "concept-testing",
+  "name": "Concept Testing",
+  "h1": "From Idea to Innovation",
+  "shortDescription": "Empower innovation: test, refine, and succeed with our expert-driven approach",
+  "additionalDescriptionHtml": "<p>Our process is designed to give you a frictionless experience and helps you screen early-stage ideas quickly and cost-effectively.</p>",
+  "headerImage": {
+    "url": "/assets/img/663256cad1fd280306ca8e2f_pexels-photo-3194519-500w.webp",
+    "alt": ""
+  },
+  "explainerHtml": "<p>Innovation begins with an idea, a spark of creativity that has the potential to transform your brand and the market. But ideas alone aren't enough; they need to be validated. At Bounce, we believe in testing them the moment they come to life, bringing consumers into the innovation process from the very beginning. By doing this early on, you can focus on pursuing the most promising ideas, saving time and resources while maximizing the chance of success.</p><p>Our team of expert consultants, powered by AI, is ready to support you with a smooth and fast process, which helps you screen early-stage ideas quickly and cost-effectively. We evaluate each idea against your key performance indicators, identifying those with the greatest potential to break through, solve consumer problems, and drive category growth. Through diagnostic consumer feedback, we continuously refine and improve concepts, guaranteeing that they resonate with your audience and address their needs.</p><p>We focus on maximizing desirability, ensuring that your products offer compelling benefits and reasons to believe. Our approach is tailored to speak directly to the consumption occasions and jobs-to-be-done within your category, increasing your chances for in-market success. With our comprehensive testing and iterative process, you can be confident that your innovations are not only meeting consumer needs but exceeding their expectations, setting you apart from the competition and driving growth in your category.</p><p>Don't let your great ideas go to waste. Test them early, refine them often, and watch as your innovations succeed in the market. </p>",
+  "category": "testing",
+  "businessAreas": [
+    "innovation"
+  ],
+  "stats": [],
+  "relatedCaseStudy": null,
+  "relatedTestimonial": null,
+  "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" aria-hidden=\"true\" role=\"img\" class=\"iconify iconify--ph\" width=\"100%\" height=\"100%\" preserveAspectRatio=\"xMidYMid meet\" viewBox=\"0 0 256 256\"><path fill=\"currentColor\" d=\"m172 136l-78 78a36.7 36.7 0 0 1-52 0a36.7 36.7 0 0 1 0-52l26-26s20-16 52 0s52 0 52 0Z\" opacity=\".2\"></path><path fill=\"currentColor\" d=\"m237.7 86.3l-60-60a8.1 8.1 0 0 0-11.4 0l-103.9 104l-26.1 26a44.8 44.8 0 0 0 63.4 63.4l77.9-78l34.7-34.7l22.2-7.4a8.2 8.2 0 0 0 5.3-5.8a8.3 8.3 0 0 0-2.1-7.5Zm-149.4 122a28.7 28.7 0 0 1-40.6-40.6l25.6-25.6c2.1-1.6 17.8-11.6 43.1 1.1c11 5.5 20.8 7.6 29.2 7.9ZM205.5 92.4a9.4 9.4 0 0 0-3.2 1.9l-35.6 35.6c-2.1 1.6-17.9 11.6-43.1-1.1c-11-5.5-20.8-7.6-29.2-7.9L172 43.3l45.2 45.2Z\"></path></svg>",
+  "cta": {
+    "heading": "Talk to our Concept Testing experts.",
+    "support": null
+  },
+  "draft": false
+}

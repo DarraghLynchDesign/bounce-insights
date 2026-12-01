@@ -1,0 +1,77 @@
+[
+  {
+    "_id": "testimonial-maire-bounce-am-cch",
+    "_type": "testimonial",
+    "quote": "The team at Coca-Cola HBC is made of progressive brand leaders who have the desire to be insights-driven in their decision-making. Their ambitious vision, coupled with our fast turnaround and expert support, have enabled CCH to become truly consumer-centric, driving success with confidence. It was great to be part of such a powerful combination!",
+    "name": "Máire McCarron",
+    "role": "Senior Research Lead at Bounce Insights",
+    "headshot": {
+      "url": "/assets/img/664492ef42d599b1162ecb78_1710280245024-462w.webp",
+      "alt": "Máire McCarron"
+    },
+    "client": {
+      "_id": "client-coca-cola-hbc",
+      "name": "Coca-Cola HBC",
+      "slug": "coca-cola-hbc",
+      "logo": {
+        "url": "/assets/img/664492f5e52314f184d1cb25_Screenshot-2024-05-15-at-11.46.09-1600w.webp",
+        "alt": ""
+      }
+    },
+    "isBounceStaff": true
+  },
+  {
+    "_id": "testimonial-stuart-byrne-pernod-ricard",
+    "_type": "testimonial",
+    "quote": "Bounce is an exciting new addition to our insights partnerships here in Irish Distillers. The platform allows us to put the consumer at the heart of everything we do. The agility and speed of results coupled with the user-friendly interface make it easy for our teams to get the answers to strategic questions and continue to enhance our product offerings",
+    "name": "Stuart Byrne",
+    "role": "Global Senior Insights Manager Pernod Ricard IDL",
+    "headshot": null,
+    "client": {
+      "_id": "client-pernod-ricard",
+      "name": "Pernod Ricard Irish Distillers",
+      "slug": "pernod-ricard",
+      "logo": null
+    },
+    "isBounceStaff": false
+  },
+  {
+    "_id": "testimonial-cch-richard-harten",
+    "_type": "testimonial",
+    "quote": "In a fast-paced industry, the turnaround speed of survey concept to results delivery allows for our strategic questions to be answered quickly. Coupled with a very supportive and knowledgeable team who make a real effort to understand our business needs in detail, Bounce has firmly established itself as one of our most trusted and important research partners.",
+    "name": "Richard Harten",
+    "role": "Category Insights Manager Coca-Cola HBC",
+    "headshot": null,
+    "client": {
+      "_id": "client-coca-cola-hbc",
+      "name": "Coca-Cola HBC",
+      "slug": "coca-cola-hbc",
+      "logo": {
+        "url": "/assets/img/664492f5e52314f184d1cb25_Screenshot-2024-05-15-at-11.46.09-1600w.webp",
+        "alt": ""
+      }
+    },
+    "isBounceStaff": false
+  },
+  {
+    "_id": "testimonial-coca-cola-sergio-salazzari",
+    "_type": "testimonial",
+    "quote": "Bounce is any Insights Manager’s dream come true – Agility, speed and great support from the team. They pair technological and consultancy expertise in an excellent end to end service. The platform is really user friendly and the turnover time is impressive, giving fast paced organisations a ready to use tool to answer strategic questions and capture market dynamics",
+    "name": "Sergio Salazzari",
+    "role": "Head of Product, Coca-Cola",
+    "headshot": {
+      "url": "/assets/img/665149eb398f13e1f5311651_Sergio-Headshot-1-600w.webp",
+      "alt": "Sergio Salazzari"
+    },
+    "client": {
+      "_id": "client-coca-cola-hbc",
+      "name": "Coca-Cola HBC",
+      "slug": "coca-cola-hbc",
+      "logo": {
+        "url": "/assets/img/664492f5e52314f184d1cb25_Screenshot-2024-05-15-at-11.46.09-1600w.webp",
+        "alt": ""
+      }
+    },
+    "isBounceStaff": false
+  }
+]

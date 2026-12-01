@@ -1,0 +1,172 @@
+---
+// Ported from Webflow: index.html (floating-demo_component)
+---
+<div class="floating-demo_component"><div class="floating-demo_form-block"><div class="floating-demo_form w-form"><form id="wf-form-Floating-Demo-Form" name="wf-form-Floating-Demo-Form" data-name="Floating Demo Form" method="get"><input class="floating-demo_form-field w-input" maxlength="256" name="name" data-name="Name" placeholder="Name" type="text" id="name"><input class="floating-demo_form-field w-input" maxlength="256" name="Email" data-name="Email" placeholder="Email" type="email" id="Email" required=""><input class="floating-demo_form-field w-input" maxlength="256" name="Phone" data-name="Phone" placeholder="Phone Number" type="tel" id="Phone" required=""><input type="submit" data-wait="Please wait..." class="floating-demo_form-button w-button" value="Book a demo"></form><div class="floating-demo_form-success-message w-form-done"><div>Thank you! One of the Bounce team will be in touch very soon to schedule a demo at a time that suits you.</div></div><div class="w-form-fail"><div>Oops! Something went wrong while submitting the form.</div></div></div></div><div class="floating-demo_animate-code w-embed w-script"><style is:inline>
+  .floating-demo_component {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(1rem);
+    transition:
+      opacity 0.35s ease,
+      transform 0.35s ease,
+      visibility 0.35s ease;
+  }
+
+  .floating-demo_component.is-visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  .floating-demo_component.is-dismissed {
+    display: none;
+  }
+
+  .floating-demo_close {
+    cursor: pointer;
+  }
+
+  @media screen and (prefers-reduced-motion: reduce) {
+    .floating-demo_component {
+      transition: none;
+    }
+  }
+</style>
+
+<script is:inline>
+document.addEventListener(
+  "DOMContentLoaded",
+  function () {
+    /*
+     * Do not initialise the floating form below desktop.
+     */
+    if (
+      !window.matchMedia(
+        "(min-width: 992px)"
+      ).matches
+    ) {
+      return;
+    }
+
+    const floatingForm =
+      document.querySelector(
+        ".floating-demo_component"
+      );
+
+    if (!floatingForm) return;
+
+    const closeButton =
+      floatingForm.querySelector(
+        ".floating-demo_close"
+      );
+
+    const storageKey =
+      "floatingDemoDismissedAt";
+
+    /*
+     * How long the form should stay hidden after dismissal.
+     * Current setting: 5 days.
+     */
+    const dismissDuration =
+      5 * 24 * 60 * 60 * 1000;
+
+    const dismissedAt =
+      Number(
+        localStorage.getItem(storageKey)
+      );
+
+    const hasBeenDismissed =
+      dismissedAt &&
+      Date.now() - dismissedAt <
+        dismissDuration;
+
+    if (hasBeenDismissed) {
+      floatingForm.classList.add(
+        "is-dismissed"
+      );
+
+      return;
+    }
+
+    /*
+     * If the previous dismissal has expired, clean it up.
+     */
+    if (dismissedAt) {
+      localStorage.removeItem(storageKey);
+    }
+
+    let hasAppeared = false;
+
+    function showFloatingForm() {
+      if (
+        hasAppeared ||
+        window.scrollY <
+          window.innerHeight
+      ) {
+        return;
+      }
+
+      hasAppeared = true;
+
+      floatingForm.classList.remove(
+        "is-dismissed"
+      );
+
+      floatingForm.classList.add(
+        "is-visible"
+      );
+
+      window.removeEventListener(
+        "scroll",
+        showFloatingForm
+      );
+    }
+
+    function dismissFloatingForm() {
+      localStorage.setItem(
+        storageKey,
+        String(Date.now())
+      );
+
+      floatingForm.classList.remove(
+        "is-visible"
+      );
+
+      floatingForm.classList.add(
+        "is-dismissed"
+      );
+
+      window.removeEventListener(
+        "scroll",
+        showFloatingForm
+      );
+    }
+
+    if (closeButton) {
+      closeButton.addEventListener(
+        "click",
+        dismissFloatingForm
+      );
+    }
+
+    showFloatingForm();
+
+    if (!hasAppeared) {
+      window.addEventListener(
+        "scroll",
+        showFloatingForm,
+        { passive: true }
+      );
+    }
+  },
+  { once: true }
+);
+</script></div><div class="floating-demo_close w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 24 24" fill="none" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Close demo form" aria-hidden="true">
+  <title>Close demo form</title>
+
+  <circle cx="12" cy="12" r="12" fill="#7A1570"></circle>
+
+  <path d="M16.7785 7.22908C16.7083 7.15877 16.625 7.10298 16.5332 7.06492C16.4415 7.02686 16.3431 7.00726 16.2438 7.00726C16.1444 7.00726 16.0461 7.02686 15.9543 7.06492C15.8626 7.10298 15.7792 7.15877 15.709 7.22908L12 10.9305L8.29097 7.2215C8.22075 7.15127 8.13738 7.09557 8.04563 7.05756C7.95388 7.01956 7.85554 7 7.75623 7C7.65692 7 7.55859 7.01956 7.46683 7.05756C7.37508 7.09557 7.29172 7.15127 7.2215 7.2215C7.15127 7.29172 7.09557 7.37508 7.05756 7.46683C7.01956 7.55859 7 7.65692 7 7.75623C7 7.85554 7.01956 7.95388 7.05756 8.04563C7.09557 8.13738 7.15127 8.22075 7.2215 8.29097L10.9305 12L7.2215 15.709C7.15127 15.7793 7.09557 15.8626 7.05756 15.9544C7.01956 16.0461 7 16.1445 7 16.2438C7 16.3431 7.01956 16.4414 7.05756 16.5332C7.09557 16.6249 7.15127 16.7083 7.2215 16.7785C7.29172 16.8487 7.37508 16.9044 7.46683 16.9424C7.55859 16.9804 7.65692 17 7.75623 17C7.85554 17 7.95388 16.9804 8.04563 16.9424C8.13738 16.9044 8.22075 16.8487 8.29097 16.7785L12 13.0695L15.709 16.7785C15.7793 16.8487 15.8626 16.9044 15.9544 16.9424C16.0461 16.9804 16.1445 17 16.2438 17C16.3431 17 16.4414 16.9804 16.5332 16.9424C16.6249 16.9044 16.7083 16.8487 16.7785 16.7785C16.8487 16.7083 16.9044 16.6249 16.9424 16.5332C16.9804 16.4414 17 16.3431 17 16.2438C17 16.1445 16.9804 16.0461 16.9424 15.9544C16.9044 15.8626 16.8487 15.7793 16.7785 15.709L13.0695 12L16.7785 8.29097C17.0667 8.00274 17.0667 7.51731 16.7785 7.22908Z" fill="white"></path>
+</svg></div></div>
