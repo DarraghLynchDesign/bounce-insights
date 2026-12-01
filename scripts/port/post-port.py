@@ -176,7 +176,34 @@ def promote_h1():
                 write(path, s)
 
 
+def drop_jquery():
+    """About page: the only jQuery on the site was a card hover effect. Same behaviour in plain JS."""
+    path = f'{P}/about-us/08-CtaFuture.astro'
+    if not os.path.exists(path):
+        return
+    s = read(path)
+    start = s.find('<script src="https://code.jquery.com/jquery-3.6.0.min.js" is:inline></script>')
+    if start == -1:
+        return
+    end = s.find('</script>', s.find('<script is:inline>', start)) + len('</script>')
+    vanilla = '''<script is:inline>
+  // Dim the other cards while one is hovered (desktop only); was jQuery on Webflow
+  if (window.innerWidth >= 992) {
+    const contents = () => document.querySelectorAll('.layout422_card-content');
+    document.querySelectorAll('.layout422_card').forEach((card) => {
+      card.addEventListener('mouseenter', () => {
+        const own = card.querySelector('.layout422_card-content');
+        contents().forEach((c) => c !== own && c.classList.add('inactive'));
+      });
+      card.addEventListener('mouseleave', () => contents().forEach((c) => c.classList.remove('inactive')));
+    });
+  }
+</script>'''
+    write(path, s[:start] + vanilla + s[end:])
+
+
 if __name__ == '__main__':
+    drop_jquery()
     promote_h1()
     use_shared()
     logo_banner()

@@ -15,18 +15,16 @@
 
 </style>
 
-<script src="https://code.jquery.com/jquery-3.6.0.min.js" is:inline></script>
 <script is:inline>
-$(document).ready(function() {
-    // Check if the screen width is above a certain threshold (e.g., 768px)
-    if (window.innerWidth >= 992) {
-        $(".layout422_card").hover(function() {
-            // When a card is hovered over
-             $(".layout422_card-content").not($(this).find(".layout422_card-content")).addClass("inactive");
-        }, function() {
-            // When the mouse leaves a card
-            $(".layout422_card-content").removeClass("inactive");
-        });
-    }
-});
+  // Dim the other cards while one is hovered (desktop only); was jQuery on Webflow
+  if (window.innerWidth >= 992) {
+    const contents = () => document.querySelectorAll('.layout422_card-content');
+    document.querySelectorAll('.layout422_card').forEach((card) => {
+      card.addEventListener('mouseenter', () => {
+        const own = card.querySelector('.layout422_card-content');
+        contents().forEach((c) => c !== own && c.classList.add('inactive'));
+      });
+      card.addEventListener('mouseleave', () => contents().forEach((c) => c.classList.remove('inactive')));
+    });
+  }
 </script></div></div></div><div class="spacer-xxlarge"></div><div class="max-width-large align-center"><p class="text-size-medium text-color-secondary text-align-center">For Investor Relations, please contact <a href="mailto:ronan@bounceinsights.com?subject=Investment%20in%20Bounce%20Insights">ronan@bounceinsights.com</a></p></div></div></div></div></section>
