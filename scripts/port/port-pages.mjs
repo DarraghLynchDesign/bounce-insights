@@ -123,7 +123,9 @@ for (const page of PAGES) {
     tailCode.push($(el));
   });
 
-  const dir = path.join(ROOT, 'src/components/pages', page.name);
+  // Pages with a route become src components; template samples (route: null) are reference material for
+  // bind_seo.py / extract-heineken.mjs and live outside src.
+  const dir = page.route ? path.join(ROOT, 'src/components/pages', page.name) : path.join(ROOT, 'scripts/port/samples', page.name);
   fs.rmSync(dir, { recursive: true, force: true });
   fs.mkdirSync(dir, { recursive: true });
 

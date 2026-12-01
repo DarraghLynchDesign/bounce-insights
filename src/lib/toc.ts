@@ -31,7 +31,7 @@ export function withToc(html: string, levels = [2, 3, 4, 5, 6]) {
     while (used.has(id)) id += '-1';
     used.add(id);
     $el.attr('id', id);
-    const level = Number(el.tagName.slice(1));
+    const level = Number((el as { tagName: string }).tagName.slice(1));
     const node: TocNode = { id, text, level, children: [] };
     while (stack.length > 1 && stack.at(-1)!.level >= level) stack.pop();
     stack.at(-1)!.children.push(node);

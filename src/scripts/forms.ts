@@ -17,7 +17,7 @@ function cookie(name: string) {
 }
 
 /** Work-email nudge + hard block on demo forms (ported from the Webflow site footer code). */
-function attachWorkEmailCheck(form: HTMLFormElement, email: HTMLInputElement) {
+function attachWorkEmailCheck(email: HTMLInputElement) {
   const msg = document.createElement('div');
   msg.className = 'wemail-msg';
   msg.setAttribute('role', 'status');
@@ -55,7 +55,20 @@ function attachWorkEmailCheck(form: HTMLFormElement, email: HTMLInputElement) {
 
 function formKey(form: HTMLFormElement): FormKey | null {
   const name = form.dataset.name || form.getAttribute('name') || '';
-  return (Object.entries(FORM_KEYS).find(([, names]) => names.includes(name))?.[0] as FormKey) ?? null;
+  return (Object.entries(FORM_KEYS).find(([, names]) => (names as readonly string[]).includes(name))?.[0] as FormKey) ?? null;
+}
+
+const TURNSTILE_SITE_KEY = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | undefined;
+let turnstileLoading: Promise<void> | null = null;
+function loadTurnstile() {
+  turnstileLoading ??= new Promise((resolve) => {
+    const s = document.createElement('script');
+    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
+    s.async = true;
+    s.onload = () => resolve();
+    document.head.appendChild(s);
+  });
+  return turnstileLoading;
 }
 
 export function initForms() {
@@ -85,8 +98,18 @@ export function initForms() {
       currentPage.value = window.location.href;
     }
 
+    // Cloudflare Turnstile (as used by Webflow forms) when a site key is configured
+    if (TURNSTILE_SITE_KEY) {
+      const widget = document.createElement('div');
+      widget.className = 'cf-turnstile';
+      widget.dataset.sitekey = TURNSTILE_SITE_KEY;
+      widget.dataset.size = 'flexible';
+      submit?.insertAdjacentElement('afterend', widget);
+      loadTurnstile();
+    }
+
     const email = form.querySelector<HTMLInputElement>('input[type="email"]');
-    const workEmailOk = email && key.startsWith('demo') ? attachWorkEmailCheck(form, email) : () => true;
+    const workEmailOk = email && key.startsWith('demo') ? attachWorkEmailCheck(email) : () => true;
 
     const setBusy = (busy: boolean) => {
       if (!submit) return;

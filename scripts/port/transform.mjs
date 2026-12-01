@@ -39,6 +39,9 @@ export function cleanFragment($, $root) {
       if (/^data-wf-|^data-w-id$|^data-turnstile/.test(name)) $el.removeAttr(name);
     }
     if (attribs['aria-current'] === 'page') $el.removeAttr('aria-current');
+    // Invalid HTML emitted by Webflow: `for` on non-labels, `type` on <select>
+    if (attribs.for !== undefined && el.tagName !== 'label') $el.removeAttr('for');
+    if (el.tagName === 'select' && attribs.type !== undefined) $el.removeAttr('type');
     if ($el.hasClass('w--current')) $el.removeClass('w--current');
 
     for (const name of ['src', 'srcset', 'href', 'style', 'poster', 'data-src', 'content', 'action']) {

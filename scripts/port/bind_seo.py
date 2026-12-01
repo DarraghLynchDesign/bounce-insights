@@ -11,12 +11,35 @@ import sys
 sys.path.insert(0, os.path.dirname(__file__))
 from dyn import find_open, first_item, join_front, match_end, replace_items, split_front  # noqa: E402
 
-P = 'src/components/pages'
+P = 'scripts/port/samples'
 OUT = 'src/components/seo'
 read = lambda p: open(p, encoding='utf-8').read()
 
 
+COLLECTION = {'insight': 'insights', 'insight-category': 'insight-categories',
+              'business-area': 'business-areas', 'business-question': 'business-questions'}
+
+
+def typed(p, s):
+    """Replace loose `any` props with content-collection types."""
+    tpl = p.split('/seo/')[1].split('/')[0] if '/seo/' in p else None
+    if not tpl or 'any' not in s:
+        return s
+    s = s.replace('d: any', f"d: CollectionEntry<'{COLLECTION[tpl]}'>['data']")
+    s = s.replace('insights: any[]', "insights: CollectionEntry<'insights'>['data'][]")
+    s = s.replace('person: any', 'person: TeamMember | null')
+    imports = "import type { CollectionEntry } from 'astro:content';\n"
+    if 'TeamMember' in s and "import type { TeamMember }" not in s:
+        imports += "import type { TeamMember } from '../../../lib/types';\n"
+    if 'import type { CollectionEntry }' not in s:
+        s = s.replace('---\n', '---\n' + imports, 1)
+    elif 'TeamMember | null' in s and "import type { TeamMember }" not in s:
+        s = s.replace('---\n', "---\nimport type { TeamMember } from '../../../lib/types';\n", 1)
+    return s
+
+
 def write(p, s):
+    s = typed(p, s)
     os.makedirs(os.path.dirname(p), exist_ok=True)
     open(p, 'w', encoding='utf-8').write(s)
 
@@ -100,6 +123,7 @@ def case_study_preview(s):
 
 
 FM_COMMON = """import { srcset, intrinsicWidth } from '../../../lib/images';
+import type { CollectionEntry } from 'astro:content';
 """
 
 
@@ -154,6 +178,12 @@ def biz_question_list(s, heading_expr):
     return s
 
 
+Q_PROPS = "interface Props { heading: string; questions: { slug: string; name: string; iconSvg: string | null }[] }\nconst { heading, questions } = Astro.props;\n"
+REL_PROPS = ("interface Props { heading: string; related: { href: string; name: string; description: string; iconSvg: string | null }[] }\n"
+             "const { heading, related } = Astro.props;\n")
+
+
+# ------------------------------------------------------------------ insight category (/insights/[slug])
 def explainer_related(exp, h2, h3=None):
     exp = sub1(r'(<div class="w-embed"><h2>)[^<]*(</h2>)', r'\1' + h2 + r'\2', exp)
     exp, _ = set_inner(exp, 'text-rich-text', 'd.explainerHtml')
@@ -166,66 +196,6 @@ def explainer_related(exp, h2, h3=None):
     item = re.sub(r'(<div class="spacer-xxsmall"></div><p>)[^<]*(</p>)', r'\1{i.shortDescription}\2', item, count=1)
     exp, _ = replace_items(exp, 'related-item-collection-list', '{insights.map((i) => (' + item + '))}')
     return exp
-
-
-Q_PROPS = "interface Props { heading: string; questions: { slug: string; name: string; iconSvg: string | null }[] }\nconst { heading, questions } = Astro.props;\n"
-REL_PROPS = ("interface Props { heading: string; related: { href: string; name: string; description: string; iconSvg: string | null }[] }\n"
-             "const { heading, related } = Astro.props;\n")
-
-
-# ------------------------------------------------------------------ insight category (/insights/[slug])
-def insight_category():
-    t = '_template-insight-category'
-    out = f'{OUT}/insight-category'
-    write(f'{out}/Hero.astro', join_front("interface Props { d: any }\nconst { d } = Astro.props;\n", home_hero(body_of(t, 'HomeHero'), False)))
-    exp = explainer_related(body_of(t, 'RelatedCards'), 'How Bounce empowers your teams with {d.name} insights', 'Discover {d.name} Insights')
-    write(f'{out}/Explainer.astro', join_front("interface Props { d: any; insights: any[] }\nconst { d, insights } = Astro.props;\n", exp))
-    write(f'{out}/BizQuestionList.astro', join_front(Q_PROPS, biz_question_list(body_of(t, 'BizQuestionList'), 'heading')))
-
-
-# ------------------------------------------------------------------ business area (/business-questions/[slug])
-def business_area():
-    t = '_template-business-area'
-    out = f'{OUT}/business-area'
-    write(f'{out}/Hero.astro', join_front("interface Props { d: any }\nconst { d } = Astro.props;\n", home_hero(body_of(t, 'HomeHero'), True)))
-    exp = explainer_related(body_of(t, 'PageExplainer'), 'How Bounce can help your {d.name} team make better business decisions', 'Discover {d.name} Insights')
-    write(f'{out}/Explainer.astro', join_front(FM_COMMON + "import type { TeamMember } from '../../../lib/types';\n"
-                                              "interface Props { d: any; experts: TeamMember[] }\nconst { d, experts } = Astro.props;\n", exp))
-
-    cs = case_study_preview(body_of(t, 'CaseStudyPreviewLarge'))
-    write(f'{out}/CaseStudyPreview.astro', join_front(
-        "interface Props { caseStudy: string | null; testimonial: { quote: string } | null }\n"
-        "const { caseStudy, testimonial } = Astro.props;\n"
-        "const quoteHtml = testimonial ? `<p>“${testimonial.quote}”</p>` : '';\n", cs))
-
-    rel = related_cards(body_of(t, 'RelatedCards'), 'heading')
-    write(f'{out}/RelatedCards.astro', join_front(
-        "interface Props { heading: string; related: { href: string; name: string; description: string; iconSvg: string | null }[] }\n"
-        "const { heading, related } = Astro.props;\n", rel))
-
-
-def home_hero(s, with_additional):
-    s = sub1(r'(<div class="eyebrow-pill">)[^<]*(</div>)', r'\1{d.name}\2', s)
-    s = sub1(r'(<h1 class="home-hero-heading text-align-center">)[^<]*(</h1>)', r'\1{d.h1}\2', s)
-    s = sub1(r'(<p class="text-size-medium">)[^<]*(</p>)', r'\1{d.shortDescription}\2', s)
-    if with_additional:
-        s, _ = set_inner(s, 'text-size-medium w-richtext', 'd.additionalDescriptionHtml')
-    return s
-
-
-def biz_question_list(s, heading_expr):
-    item = first_item(s, 'biz-question_list')
-    item = re.sub(r'href="[^"]*"', 'href={`/business-question/${q.slug}`}', item, count=1)
-    item = re.sub(r'(<h5[^>]*>)[^<]*(</h5>)', r'\1{q.name}\2', item, count=1)
-    item = re.sub(r'<p class="svg-code">[\s\S]*?</p>', '{q.iconSvg && <Fragment set:html={q.iconSvg} />}', item, count=1)
-    s, _ = replace_items(s, 'biz-question_list', '{questions.map((q) => (' + item + '))}')
-    s = re.sub(r'(<div class="w-embed"><h2>)[^<]*(</h2>)', r'\1{' + heading_expr + r'}\2', s, count=1)
-    return s
-
-
-Q_PROPS = "interface Props { heading: string; questions: { slug: string; name: string; iconSvg: string | null }[] }\nconst { heading, questions } = Astro.props;\n"
-REL_PROPS = ("interface Props { heading: string; related: { href: string; name: string; description: string; iconSvg: string | null }[] }\n"
-             "const { heading, related } = Astro.props;\n")
 
 
 # ------------------------------------------------------------------ insight category (/insights/[slug])

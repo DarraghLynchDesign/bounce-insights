@@ -103,6 +103,8 @@ async function rewriteBareUrls(text) {
 
 const files = [
   ...walk(path.join(ROOT, 'src'), ['.astro', '.css', '.json', '.md', '.mdx', '.ts']),
+  // Template samples feed bind_seo.py / extract-heineken.mjs, so they need optimised URLs too
+  ...walk(path.join(ROOT, 'scripts/port/samples'), ['.astro']),
 ];
 let changed = 0;
 for (const f of files) {

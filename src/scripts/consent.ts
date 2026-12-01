@@ -1,6 +1,6 @@
 // Cookie consent (orestbida/cookieconsent v3) wired to Google Consent Mode v2.
 // Ported from the Webflow site footer code; HubSpot tracking is gated on the "analytics" category.
-import * as CookieConsent from 'vanilla-cookieconsent';
+import * as CookieConsent from 'vanilla-cookieconsent'; // eslint-disable-line
 
 type Gtag = (...args: unknown[]) => void;
 

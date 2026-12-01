@@ -39,9 +39,22 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   // Honeypot filled -> pretend success so bots learn nothing
   if (fields.company_website) return json(200, { ok: true });
 
+  // Cloudflare Turnstile verification (only when TURNSTILE_SECRET_KEY is configured)
+  const turnstileSecret = import.meta.env.TURNSTILE_SECRET_KEY;
+  if (turnstileSecret) {
+    const token = fields['cf-turnstile-response'];
+    if (!token) return json(400, { ok: false, error: 'captcha_required' });
+    const verify = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+      method: 'POST',
+      body: new URLSearchParams({ secret: turnstileSecret, response: token, ...(clientAddress ? { remoteip: clientAddress } : {}) }),
+    }).then((r) => r.json() as Promise<{ success: boolean }>);
+    if (!verify.success) return json(400, { ok: false, error: 'captcha_failed' });
+  }
+
   const mapped: { name: string; value: string }[] = [];
   for (const [ours, hubspot] of Object.entries(target.fieldMap)) {
-    const value = (fields[ours] ?? '').toString().trim().slice(0, 5000);
+    let value = (fields[ours] ?? '').toString().trim().slice(0, 5000);
+    if (/^choose one$/i.test(value)) value = ''; // unselected <select> placeholder
     if (value) mapped.push({ name: hubspot, value });
   }
   const get = (n: string) => mapped.find((f) => f.name === n)?.value ?? '';

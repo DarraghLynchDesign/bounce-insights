@@ -7,7 +7,7 @@ import path from 'node:path';
 import * as cheerio from 'cheerio';
 import { ROOT } from '../port/lib.mjs';
 
-const dir = path.join(ROOT, 'src/components/pages/case-study-heineken');
+const dir = path.join(ROOT, 'scripts/port/samples/case-study-heineken');
 const files = fs.readdirSync(dir).filter((f) => /^\d\d-/.test(f)).sort();
 const html = files.map((f) => fs.readFileSync(path.join(dir, f), 'utf8').split('---\n').slice(2).join('---\n')).join('\n');
 const $ = cheerio.load(html, null, false);

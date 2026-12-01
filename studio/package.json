@@ -1,0 +1,22 @@
+{
+  "name": "bounce-insights-studio",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "sanity dev",
+    "build": "sanity build",
+    "deploy": "sanity deploy",
+    "import": "sanity dataset import ../scripts/migrate/out/content.ndjson production --replace"
+  },
+  "devDependencies": {
+    "@sanity/vision": "^6.25.0",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sanity": "^6.25.0",
+    "styled-components": "^6.7.0"
+  }
+}

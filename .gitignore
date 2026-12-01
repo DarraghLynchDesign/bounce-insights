@@ -9,3 +9,4 @@ dist/
 scripts/port/.assets-*.json
 studio/node_modules/
 studio/dist/
+scripts/migrate/out/
