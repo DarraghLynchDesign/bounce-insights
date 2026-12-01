@@ -41,3 +41,11 @@ export function srcset(url: string | null | undefined): string | undefined {
   if (!widths || widths.length < 2) return undefined;
   return widths.map((w) => `/assets/img/${m[1]}-${w}w.webp ${w}w`).join(', ');
 }
+
+/** Natural width of a local optimised image (its largest variant), used as the <img width> so layout
+ *  matches Webflow (which sized these images by intrinsic width) while srcset/sizes stay economical. */
+export function intrinsicWidth(url: string | null | undefined): number | undefined {
+  const m = url?.match(/^\/assets\/img\/(.*)-\d+w\.webp$/);
+  if (!m) return undefined;
+  return index().get(m[1])?.at(-1);
+}

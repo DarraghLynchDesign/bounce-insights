@@ -39,7 +39,7 @@ export const PAGES = [
   { route: 'legal/terms-and-conditions', file: 'legal/terms-and-conditions.html', pageId: '6645f72d84bfda7dca3e018b', name: 'legal-terms-and-conditions' },
   { route: 'legal/client-privacy-policy', file: 'legal/client-privacy-policy.html', pageId: '6645f753713bc3bee80605c0', name: 'legal-client-privacy-policy' },
   { route: 'legal/services-agreement-dpa', file: 'legal/services-agreement-dpa.html', pageId: '66476f125afa9d658cbd8c7d', name: 'legal-services-agreement-dpa' },
-  { route: '404', file: '404.html', pageId: '6605d052b6285185135a5769', name: 'not-found' },
+  // 404 is hand-maintained (src/pages/404.astro): Webflow's utility page had no site chrome
   // CMS template samples: converted for reference, then hand-bound to data in src/pages/**/[slug].astro
   { route: null, file: 'blog/the-future-of-panels.html', pageId: '6663cf666d0b6221d9e0db44', name: '_template-blog-post' },
   { route: null, file: 'guides/survey-design.html', pageId: '6673de68cbae51c127413494', name: '_template-guide' },

@@ -51,7 +51,7 @@ def condition(s, cls, expr):
     return s[:o0] + '{' + expr + ' && (' + s[o0:end] + ')}' + s[end:]
 
 
-IMG_EXPR = ('{IMG ? <img src={IMG.url} srcset={srcset(IMG.url)} sizes="(max-width: 991px) 100vw, 50vw" '
+IMG_EXPR = ('{IMG ? <img src={IMG.url} srcset={srcset(IMG.url)} width={intrinsicWidth(IMG.url)} sizes="(max-width: 991px) 100vw, 50vw" '
             'alt={IMG.alt ?? ""} class="CLS" /> : null}')
 
 
@@ -72,7 +72,7 @@ def explainer(s, d='d', cta_expr=None):
     s, _ = set_inner(s, 'text-rich-text', f'{d}.explainerHtml')
     s, _ = replace_items(s, 'avatar-wrapper-list',
                          '{experts.map((m) => <div role="listitem" class="w-dyn-item"><img src={m.headshot?.url} '
-                         'srcset={srcset(m.headshot?.url)} sizes="64px" loading="lazy" alt={m.name} class="avatar" /></div>)}')
+                         'srcset={srcset(m.headshot?.url)} width={intrinsicWidth(m.headshot?.url)} sizes="128px" loading="lazy" alt={m.name} class="avatar" /></div>)}')
     s = sub1(r'(<div class="heading-style-h6 text-align-center">)[^<]*(</div>)', r'\1{%s}\2' % (cta_expr or f'{d}.cta.heading'), s)
     return s
 
@@ -99,7 +99,7 @@ def case_study_preview(s):
     return s[:o0] + '{caseStudy && testimonial && (' + s[o0:end] + ')}' + s[end:]
 
 
-FM_COMMON = """import { srcset } from '../../../lib/images';
+FM_COMMON = """import { srcset, intrinsicWidth } from '../../../lib/images';
 """
 
 
@@ -269,7 +269,7 @@ def business_question():
     # Chat cards: expert message 1, the client's reply (static), expert messages 2 and 3
     cards = re.findall(r'<div class="expert-comment-card position-relative"[^>]*>[\s\S]*?</div></div>', h)
     expert_card = ('<div class="expert-comment-card position-relative" data-reveal="left">'
-                   '{m.person && <img src={m.person.headshot?.url} srcset={srcset(m.person.headshot?.url)} sizes="48px" loading="lazy" alt={m.person.name} class="expert-comment-card-image" />}'
+                   '{m.person && <img src={m.person.headshot?.url} srcset={srcset(m.person.headshot?.url)} width={intrinsicWidth(m.person.headshot?.url)} sizes="96px" loading="lazy" alt={m.person.name} class="expert-comment-card-image" />}'
                    '<div class="expert-comment-card-content">{m.person && <div class="expert-name">{m.person.name}</div>}'
                    '{m.person && <div class="expert-title">{m.person.role}</div>}'
                    '<div class="expert-card-message-text">{m.message}</div></div></div>')

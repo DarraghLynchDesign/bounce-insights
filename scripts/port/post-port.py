@@ -76,8 +76,8 @@ def about_team():
     item = first_item(body, 'our-team_list')
     inner = item[item.index('>') + 1:item.rindex('</div>')]
     inner = re.sub(r'<img [^>]*class="our-team_image"[^>]*>',
-                   '{member.headshot ? <img src={member.headshot.url} srcset={srcset(member.headshot.url)} '
-                   'sizes="(max-width: 767px) 50vw, 20vw" loading="lazy" alt={member.name} class="our-team_image" /> : null}', inner)
+                   '{member.headshot ? <img src={member.headshot.url} srcset={srcset(member.headshot.url)} width={intrinsicWidth(member.headshot.url)} '
+                   'sizes="(max-width: 767px) 100vw, 25vw" loading="lazy" alt={member.name} class="our-team_image" /> : null}', inner)
     inner = re.sub(r'(<div class="text-size-large text-weight-semibold">)[^<]*(</div>)', r'\1{member.name}\2', inner, count=1)
     inner = re.sub(r'(<div class="text-size-medium text-color-secondary">)[^<]*(</div>)', r'\1{member.role}\2', inner, count=1)
     links = re.findall(r'<a href="[^"]*" class="social-link w-inline-block[^"]*">[\s\S]*?</a>', inner)
@@ -87,7 +87,7 @@ def about_team():
     write('src/components/cards/TeamCard.astro', '''---
 // Team member card, ported from the Webflow About page CMS list.
 import type { TeamMember } from '../../lib/types';
-import { srcset } from '../../lib/images';
+import { srcset, intrinsicWidth } from '../../lib/images';
 interface Props { member: TeamMember }
 const { member } = Astro.props;
 ---

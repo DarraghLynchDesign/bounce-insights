@@ -22,10 +22,8 @@ const { d } = Astro.props;
 const [areas, insights, team, experts] = await Promise.all([getBusinessAreas(), getInsights(), getTeam(), getExperts(d.slug)]);
 const area = areas.find((a) => a.slug === d.businessArea);
 const testimonial = await getTestimonialById(d.relatedTestimonial);
-// Webflow hides a chat card whose team member is unset, so only messages with a person are shown
-const messages = d.teamMessages
-  .map((m) => ({ message: m.message, person: team.find((t) => t._id === m.person) ?? null }))
-  .filter((m) => m.person);
+// A message without a team member renders as a plain chat bubble (as on Webflow's mobile layout)
+const messages = d.teamMessages.map((m) => ({ message: m.message, person: team.find((t) => t._id === m.person) ?? null }));
 const related = insights
   .filter((i) => d.businessArea && i.businessAreas.includes(d.businessArea))
   .map((o) => ({ href: `/insight/${o.slug}`, name: o.name, description: o.shortDescription, iconSvg: o.iconSvg }));
