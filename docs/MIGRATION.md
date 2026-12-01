@@ -33,8 +33,9 @@
 
 1. Add `www.bounceinsights.com` and `bounceinsights.com` to the Vercel project (apex → www redirect).
 2. Lower DNS TTL a day before; switch DNS records to Vercel.
-3. Verify HTTPS, redirects (`/client/*`, `/case-studies`), forms, and analytics on the live domain.
-4. Keep the Webflow site published (unconnected) for ~2 weeks as a fallback, then downgrade the Webflow plan.
+3. Set **`SITE_INDEXABLE=true`** on the Vercel production environment and redeploy. Until then every page is `noindex` and robots.txt disallows crawling.
+4. Verify HTTPS, redirects (`/client/*`, `/case-studies`), forms, and analytics on the live domain.
+5. Keep the Webflow site published (unconnected) for ~2 weeks as a fallback, then downgrade the Webflow plan.
 
 ## Re-running the port
 

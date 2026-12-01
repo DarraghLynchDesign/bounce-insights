@@ -34,6 +34,8 @@ const ogImage = seo.ogImage ? new URL(seo.ogImage, SITE.url).href : new URL(SITE
 const ogTitle = seo.ogTitle || seo.title;
 const ogDescription = seo.ogDescription || seo.description;
 const jsonLd = seo.jsonLd ?? null;
+// Only the real production site may be indexed (set SITE_INDEXABLE=true on Vercel at DNS cutover)
+const indexable = import.meta.env.SITE_INDEXABLE === 'true';
 ---
 <!doctype html>
 <html lang="en" class="w-mod-js">
@@ -43,7 +45,7 @@ const jsonLd = seo.jsonLd ?? null;
     <title>{seo.title}</title>
     {seo.description && <meta name="description" content={seo.description} />}
     <link rel="canonical" href={canonical} />
-    {seo.noindex && <meta name="robots" content="noindex, nofollow" />}
+    {(seo.noindex || !indexable) && <meta name="robots" content="noindex, nofollow" />}
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Bounce Insights" />
