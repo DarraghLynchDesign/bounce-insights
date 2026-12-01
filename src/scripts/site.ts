@@ -21,16 +21,23 @@ function initNav() {
     const setOpen = (open: boolean) => {
       button.classList.toggle('w--open', open);
       button.setAttribute('aria-expanded', String(open));
+      nav.classList.toggle('is-menu-open', open);
+      // Classes webflow.js added to items inside the open mobile menu (Webflow's CSS depends on them)
+      menu.querySelectorAll('.w-nav-link').forEach((el) => el.classList.toggle('w--nav-link-open', open));
+      menu.querySelectorAll('.w-dropdown').forEach((el) => el.classList.toggle('w--nav-dropdown-open', open));
+      menu.querySelectorAll('.w-dropdown-toggle').forEach((el) => el.classList.toggle('w--nav-dropdown-toggle-open', open));
+      menu.querySelectorAll('.w-dropdown-list').forEach((el) => el.classList.toggle('w--nav-dropdown-list-open', open));
       if (open) {
         overlay.appendChild(menu);
         menu.setAttribute('data-nav-menu-open', '');
         overlay.style.display = 'block';
-        document.documentElement.style.overflow = 'hidden';
+        // The overlay clips its content (overflow: hidden), so it must be given a height, as webflow.js did
+        overlay.style.height = `${Math.max(document.documentElement.scrollHeight, menu.offsetHeight)}px`;
       } else {
         menu.removeAttribute('data-nav-menu-open');
         home.insertBefore(menu, placeholder.nextSibling);
         overlay.style.display = '';
-        document.documentElement.style.overflow = '';
+        overlay.style.height = '';
       }
     };
 
@@ -46,6 +53,10 @@ function initNav() {
       }
     });
     document.addEventListener('keydown', (e) => e.key === 'Escape' && setOpen(false));
+    // Close after following a link (incl. same-page anchors)
+    menu.addEventListener('click', (e) => {
+      if ((e.target as HTMLElement).closest('a[href]')) setOpen(false);
+    });
     MOBILE_NAV.addEventListener('change', () => setOpen(false));
   });
 

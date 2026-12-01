@@ -20,6 +20,15 @@
   box-shadow: 0 1px 0 rgba(33, 17, 36, 0.08);
 }
 
+/* Mobile menu open state (was a Webflow/Relume interaction): white bar, hamburger -> X */
+.navbar_component.is-menu-open { background-color: #fff !important; }
+.menu-icon1_line-top,
+.menu-icon1_line-bottom,
+.menu-icon1_line-middle { transition: transform 0.3s ease, opacity 0.2s ease; }
+.w-nav-button.w--open .menu-icon1_line-top { transform: translateY(8px) rotate(45deg); }
+.w-nav-button.w--open .menu-icon1_line-middle { opacity: 0; }
+.w-nav-button.w--open .menu-icon1_line-bottom { transform: translateY(-8px) rotate(-45deg); }
+
 /* Scroll reveal: replaces Webflow IX2 "slide in on scroll" interactions */
 html.w-mod-js [data-reveal] {
   opacity: 0;
