@@ -7,30 +7,387 @@
     "audience": "Heads of insight and category insight managers at large food and drink brands (Heineken, Coca-Cola HBC, Pernod Ricard) who must answer a stakeholder's question this week, not in three",
     "category": "consumer insights platform",
     "competitors": [
-      { "name": "Zappi", "colour": "#ff3d70", "look": "pink-red flood, white bold sans, floating product cards", "source": "https://www.zappi.io" },
-      { "name": "Attest", "colour": "#f75f2a", "look": "white page, black type, orange-red rule and dotted connector lines", "source": "https://www.askattest.com" },
-      { "name": "quantilope", "colour": "#008c7e", "look": "white page, teal headline and button, black and white photo with dot pattern", "source": "https://www.quantilope.com" },
-      { "name": "Suzy", "colour": "#271d3b", "look": "dark aubergine ground, light serif headline, lavender accents", "source": "https://www.suzy.com" },
-      { "name": "Stravito", "colour": "#d23d89", "look": "pale grey page, pink pill buttons, black sans", "source": "https://www.stravito.com" },
-      { "name": "Toluna", "colour": "#fc0c96", "look": "navy #042444 with hot magenta", "source": "https://www.toluna.com" },
-      { "name": "Remesh", "colour": "#f05041", "look": "coral and charcoal, chat interface", "source": "https://www.remesh.ai" }
+      {
+        "name": "Zappi",
+        "colour": "#ff3d70",
+        "look": "pink-red flood, white bold sans, floating product cards",
+        "source": "https://www.zappi.io"
+      },
+      {
+        "name": "Attest",
+        "colour": "#f75f2a",
+        "look": "white page, black type, orange-red rule and dotted connector lines",
+        "source": "https://www.askattest.com"
+      },
+      {
+        "name": "quantilope",
+        "colour": "#008c7e",
+        "look": "white page, teal headline and button, black and white photo with dot pattern",
+        "source": "https://www.quantilope.com"
+      },
+      {
+        "name": "Suzy",
+        "colour": "#271d3b",
+        "look": "dark aubergine ground, light serif headline, lavender accents",
+        "source": "https://www.suzy.com"
+      },
+      {
+        "name": "Stravito",
+        "colour": "#d23d89",
+        "look": "pale grey page, pink pill buttons, black sans",
+        "source": "https://www.stravito.com"
+      },
+      {
+        "name": "Toluna",
+        "colour": "#fc0c96",
+        "look": "navy #042444 with hot magenta",
+        "source": "https://www.toluna.com"
+      },
+      {
+        "name": "Remesh",
+        "colour": "#f05041",
+        "look": "coral and charcoal, chat interface",
+        "source": "https://www.remesh.ai"
+      }
     ],
     "uniform": "Pinks and coral-reds (Zappi, Stravito, Toluna, Remesh, Attest), a teal, an aubergine. White pages, floating product cards, a book-a-demo pill.",
     "onliness": "The only consumer insights platform that first answers from the research you already own, with citations, then has its own researchers run the missing study in days.",
     "idea": "Every question bounces back as an answer.",
-    "personality": ["quick, not careless", "expert, not stuffy", "springy, not childish"],
+    "personality": [
+      "quick, not careless",
+      "expert, not stuffy",
+      "springy, not childish"
+    ],
     "proof": [
       "Answers from past research with traceable citations, gap analysis, custom study in days, results fed back to the repository (bounceinsights.com, How it works)",
       "Heineken Ireland: request on a Thursday, full report on the dashboard by Monday (Mary McMahon, Head of Insights, quoted on bounceinsights.com)",
       "ISO 27001-certified information security (bounceinsights.com)",
       "Founded 2019; London office opened 2024; IIEX North America Insights Innovation finalist 2024 (bounceinsights.com, Our story)",
-      "Clients named on the site: Heineken, Coca-Cola HBC, Pernod Ricard, Diageo, Mondelez, Marks & Spencer, FanDuel, Sargento, Kepak"
+      "Clients named on the site: Heineken, Coca-Cola HBC, Pernod Ricard, Diageo, Mondelez, Marks & Spencer, FanDuel, Sargento, Kepak",
+      "Heineken GREENLIGHT: pre-launch testing with over 1,000 respondents; festival launched May 2026 (Heineken case study, bounceinsights.com)",
+      "Pernod Ricard / Irish Distillers: 9,950 consumers reached; real consumer feedback within 24 hours (Pernod Ricard case study, bounceinsights.com)"
     ],
     "promise": "Ask on Thursday. Defend it on Monday.",
-    "existingAssets": "The pink (#dd4bd8) 'un' drawn as one wave inside the black lowercase 'bounce', and the same 'un' as the favicon. The verb 'Bounce it'."
+    "existingAssets": "The pink (#dd4bd8) 'un' drawn as one wave inside the black lowercase 'bounce', and the same 'un' as the favicon. The verb 'Bounce it'.",
+    "brief": "Tighten, do not rebrand (Darragh Lynch, 9 Dec 2026): keep lowercase bounce, the pink un wave, pink + mint and General Sans; fix the data and UI visuals, which look dated next to Intercom and Ramp case studies."
   },
   "assumed": [
-    "Nobody briefed this run: audience, competitors and proof were read from the site in this repo (src/components/pages) and the competitors' own home pages on 9 Dec 2026.",
-    "The name, lowercase 'bounce', and the pink 'un' wave are the assets customers recognise and must stay; the exact pink is negotiable because it sits 11.6 from Toluna and 11.8 from Stravito."
-  ]
+    "Audience, competitors and proof read from the site in this repo and the competitors' home pages on 9 Dec 2026; the current brand read from the Figma master file (Brand Guidelines, Presentation Design, Social Media, Magazine AD).",
+    "The pink is unified to #E14ED2 (the value in the brand guidelines); the logo file's #DD4BD8 is retired. It sits 10.6 from Toluna and 11.1 from Stravito; it is kept because customers know it, and Mint is what separates Bounce from both.",
+    "Yellow #FFC000, green #24BB68 and red #E1554E leave the brand; they stay only as status colours inside the product.",
+    "Charlie Butler's LinkedIn posts were not read; the brief comes from the site, the Figma file and Darragh's notes.",
+    "General Sans is kept as the only family for words; IBM Plex Mono is added for data labels only."
+  ],
+  "logo": {
+    "type": "symbol+wordmark",
+    "idea": "The word bounces: the 'un' dips below the line and springs up, and 'ce' lands a step higher. The same move the current logo makes, redrawn as clean geometry.",
+    "symbolIdea": "The pink 'un' wave alone: one stroke at the wordmark's stem weight that drops into a U, rises over an arch and lands. Built from three stems and two arcs (wave.py), the same path used inside the wordmark.",
+    "custom": "Set in General Sans Semibold. 'u' and 'n' replaced by one drawn wave, 29 units thick against a 28-unit stem (curves drawn 1 unit heavier so they read equal); wave as wide as the 'o'; 'ce' lifted 48 units (0.45 x-height) and pulled in to the wave; 'Insights' in General Sans Medium, left-aligned under 'c', baseline 4 units below the main baseline, as in the current logo.",
+    "files": {
+      "primary": "logo/primary.svg",
+      "mono": "logo/mono.svg",
+      "reversed": "logo/reversed.svg",
+      "favicon": "logo/favicon.svg",
+      "symbol": "logo/symbol.svg"
+    },
+    "clearspace": "the height of the 'o' on every side",
+    "minSize": 96,
+    "never": [
+      "redraw the wave as a 3D tube inside the logo",
+      "fill the wave with a gradient",
+      "put the logo on a gradient without the clear space",
+      "use #DD4BD8; the one pink is #E14ED2",
+      "set 'insights' in lower case or beside the word"
+    ]
+  },
+  "colour": {
+    "palette": [
+      {
+        "name": "Bounce Pink",
+        "hex": "#E14ED2",
+        "role": "brand",
+        "share": 12,
+        "use": "the wave, one highlight per chart, buttons, the bounce line"
+      },
+      {
+        "name": "Ink",
+        "hex": "#180916",
+        "role": "ink",
+        "share": 22,
+        "use": "type, the main data series, dark grounds"
+      },
+      {
+        "name": "Paper",
+        "hex": "#F7F4F6",
+        "role": "ground",
+        "share": 44,
+        "use": "pages, cards, slides"
+      },
+      {
+        "name": "Mint",
+        "hex": "#3EDADA",
+        "role": "accent",
+        "share": 6,
+        "use": "the second highlight; lives on Ink, or as a plate under Ink text; never thin lines on light grounds"
+      },
+      {
+        "name": "Blush",
+        "hex": "#FFE0F9",
+        "role": "support",
+        "share": 6,
+        "use": "the highlight mark behind key phrases, selected rows"
+      },
+      {
+        "name": "Slate",
+        "hex": "#5A5560",
+        "role": "support",
+        "share": 6,
+        "use": "secondary text, axis labels, sources"
+      },
+      {
+        "name": "Plum",
+        "hex": "#8B0081",
+        "role": "accent",
+        "share": 2,
+        "use": "pink text on light grounds (links, the unit after a number)"
+      },
+      {
+        "name": "Rule",
+        "hex": "#E4DDE2",
+        "role": "support",
+        "share": 2,
+        "use": "hairlines, gridlines, the other bars in a chart"
+      }
+    ],
+    "pairs": [
+      {
+        "fg": "#180916",
+        "bg": "#F7F4F6",
+        "use": "text"
+      },
+      {
+        "fg": "#180916",
+        "bg": "#FFFFFF",
+        "use": "text"
+      },
+      {
+        "fg": "#5A5560",
+        "bg": "#F7F4F6",
+        "use": "text"
+      },
+      {
+        "fg": "#8B0081",
+        "bg": "#F7F4F6",
+        "use": "text"
+      },
+      {
+        "fg": "#180916",
+        "bg": "#FFE0F9",
+        "use": "text"
+      },
+      {
+        "fg": "#180916",
+        "bg": "#E14ED2",
+        "use": "text"
+      },
+      {
+        "fg": "#180916",
+        "bg": "#3EDADA",
+        "use": "text"
+      },
+      {
+        "fg": "#F7F4F6",
+        "bg": "#180916",
+        "use": "text"
+      },
+      {
+        "fg": "#3EDADA",
+        "bg": "#180916",
+        "use": "text"
+      },
+      {
+        "fg": "#E14ED2",
+        "bg": "#180916",
+        "use": "text"
+      },
+      {
+        "fg": "#E14ED2",
+        "bg": "#F7F4F6",
+        "use": "ui"
+      }
+    ]
+  },
+  "type": {
+    "display": {
+      "family": "General Sans",
+      "weight": 600,
+      "licence": "ITF Free Font License (FFL) 2.0, Fontshare",
+      "files": [
+        "fonts/general-sans-600.ttf",
+        "fonts/general-sans-600.woff2"
+      ],
+      "why": "Already on bounceinsights.com and in the current logo's spirit: round 'o', 'c', 'e' that match the wave's curves. Kept, not replaced; it is set tighter (-3%) and bigger, and numbers use Semibold with tabular figures."
+    },
+    "text": {
+      "family": "General Sans",
+      "weight": 400,
+      "licence": "ITF Free Font License (FFL) 2.0, Fontshare",
+      "files": [
+        "fonts/general-sans-400.ttf",
+        "fonts/general-sans-500.ttf"
+      ]
+    },
+    "mono": {
+      "family": "IBM Plex Mono",
+      "weight": 500,
+      "licence": "OFL-1.1",
+      "files": [
+        "fonts/ibm-plex-mono-500.ttf",
+        "fonts/ibm-plex-mono-400.ttf"
+      ],
+      "why": "Only for data labels: n=, sources, dates, axis ticks. It makes a number look measured, the way Ramp and Intercom label results."
+    }
+  },
+  "element": {
+    "name": "The bounce line",
+    "what": "The logo's wave as a line: it runs along, dips, springs over and lands on the answer (a number, a finding, a button).",
+    "rule": "One per surface. Always lands on the thing that answers the question (on the key visual it runs off the edge). Stroke = the stem of the type it lands on. Pink on Paper, pink or mint on Ink, Paper on a gradient. Never decorative, never itself a gradient, never a 3D tube.",
+    "file": "element/bounce-line.svg"
+  },
+  "data": {
+    "rules": [
+      "A result is a number, a unit and a source: the number in General Sans Semibold with tabular figures, the unit in Plum or Pink, the source in IBM Plex Mono (n=, date, method).",
+      "One highlight per chart: the answer in Bounce Pink, everything else Rule grey or Ink. Mint is the second highlight, used on Ink grounds only.",
+      "Flat: no glass, no blur, no drop shadows, no gradient text, no 3D. Hairline 1 px Rule borders, 12 px corners.",
+      "Charts sit on Paper or Ink, never on a gradient.",
+      "Every dashboard or stat shown in marketing uses real figures with their source, or says 'Illustrative data' in the corner."
+    ],
+    "series": [
+      "#E14ED2",
+      "#180916",
+      "#3EDADA",
+      "#C8BFC6",
+      "#E4DDE2"
+    ]
+  },
+  "voice": {
+    "tagline": "Ask on Thursday. Defend it on Monday.",
+    "principles": [
+      {
+        "we": "Quick, not careless",
+        "not": "Rushed or vague about method",
+        "example": "Request on Thursday, full report on the dashboard by Monday. n=1,000+, nationally representative."
+      },
+      {
+        "we": "Expert, not stuffy",
+        "not": "Jargon or agency theatre",
+        "example": "Your past research answered 3 of 5 questions. We ran a study for the other 2."
+      },
+      {
+        "we": "Springy, not childish",
+        "not": "Puns in every line, exclamation marks",
+        "example": "Bounce it. (One bounce per page, never inside a number.)"
+      }
+    ],
+    "lines": {
+      "headline": "Every question bounces back as an answer.",
+      "about": "Bounce Insights answers your question from the research you already own, with citations. Where there is a gap, our researchers run the study, and the result is on your dashboard in days.",
+      "button": "Bounce a question",
+      "closed": "That question didn't send. Nothing is lost: try again, or email the team and we'll pick it up.",
+      "phone": "What do you need to know by Monday?"
+    },
+    "words": {
+      "use": [
+        "answer",
+        "study",
+        "respondents",
+        "in days",
+        "citation",
+        "n="
+      ],
+      "never": [
+        "solutions",
+        "leverage",
+        "game-changer",
+        "revolutionary",
+        "synergy",
+        "unlock"
+      ]
+    }
+  },
+  "imagery": {
+    "idea": "Pink and mint grain waves: the two brand colours as hills that meet and never mix, the flat version of the current gradient tubes.",
+    "rule": "Pink and mint meet in waves but never blend into each other. A gradient is a ground for a headline, the logo or the bounce line only; no card, chart, stat or small text sits on it.",
+    "ramps": [
+      "Ink, deep plum, Bounce Pink, Mint",
+      "Blush, Bounce Pink, pale mint, Mint"
+    ],
+    "sources": [
+      {
+        "title": "Grain wave gradients",
+        "credit": "Generated from the palette with visual.mjs (no outside source).",
+        "url": "",
+        "licence": "own work"
+      }
+    ]
+  },
+  "visuals": [
+    {
+      "name": "Key visual: the bounce line over the wave",
+      "file": "imagery/key-visual.png"
+    },
+    {
+      "name": "Light wave with the promise",
+      "file": "tiles/wave-light.html"
+    }
+  ],
+  "applications": [
+    {
+      "name": "Case study hero and results",
+      "file": "tiles/case-study.html"
+    },
+    {
+      "name": "Stat cards",
+      "file": "tiles/stats.html"
+    },
+    {
+      "name": "Platform dashboard",
+      "file": "tiles/dashboard.html"
+    },
+    {
+      "name": "Deck slide",
+      "file": "tiles/deck.html"
+    },
+    {
+      "name": "LinkedIn post",
+      "file": "tiles/linkedin.html"
+    }
+  ],
+  "board": {
+    "columns": 3,
+    "mat": "#2a2228",
+    "tiles": [
+      "lockup",
+      "visual0",
+      "symbol",
+      "app0",
+      "app1",
+      "app2",
+      "app3",
+      "app4",
+      "palette"
+    ]
+  },
+  "review": {
+    "blind": {
+      "asked": "What kind of business is this? Who is it for? Three words for its character. What would you expect to pay, compared with its competitors? What is the one thing you remember? Does anything look generic or machine-made?",
+      "answers": "Round 1: a consumer research / market insights platform, real consumers to a finished report in days; for insights and brand teams at FMCG and drinks brands; 'fast, confident, playful'; cheaper than Kantar/Ipsos, dearer than DIY survey tools, priced like Zappi or Attest; remembers the pink 'n' bent into a bounce, then 'Thu → Mon', then magenta + mint. Flagged: the plain pink/teal blur tile as stock SaaS, three stat tiles in one template with 1,000+ repeated, the self-referential headline 'A number, a unit, and where it came from', small uppercase mono labels, 'Insights' small under 'ce'. Fixed after round 1: key visual now carries the bounce line, the repeated 1,000+ replaced with Coca-Cola HBC since 2021, the stats headline rewritten for clients. Round 2 (fresh agent): consumer research / insights platform for heads of insight at large consumer goods, mainly drinks brands; 'quick, confident, playful'; less than Kantar/Ipsos, more than DIY tools, premium mid-market; remembers the 'n' drawn as a bouncing line and 'Thu to Mon'. Still flags the magenta-teal gradient as a common SaaS look (kept: it is Bounce's existing world, now carrying the bounce line), the bounce line repeating on three tiles (intended: it is the fifth element), and '2021' as filler (removed).",
+      "matched": true
+    },
+    "accepted": [
+      "WARN colour: #E14ED2 sits 10.6 from Toluna and 11.1 from Stravito. It stays because it is the pink customers already know (brief: tighten, do not rebrand). Mint as the second colour, the wave and the bounce line separate Bounce from both; neither competitor uses a mint.",
+      "Blind-test note: 'Insights' is small under 'ce'. Kept on purpose: it mirrors the current logo's placement, which customers know.",
+      "Blind-test note: uppercase IBM Plex Mono labels. Kept for data labels and sources only, where they mark a figure as measured; never for headlines."
+    ]
+  }
 }

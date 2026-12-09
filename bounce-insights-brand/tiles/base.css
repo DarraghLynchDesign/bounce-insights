@@ -1,0 +1,13 @@
+@font-face{font-family:"General Sans";src:url(../fonts/general-sans-400.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"General Sans";src:url(../fonts/general-sans-500.woff2) format("woff2");font-weight:500}
+@font-face{font-family:"General Sans";src:url(../fonts/general-sans-600.woff2) format("woff2");font-weight:600}
+@font-face{font-family:"IBM Plex Mono";src:url(../fonts/ibm-plex-mono-400.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"IBM Plex Mono";src:url(../fonts/ibm-plex-mono-500.woff2) format("woff2");font-weight:500}
+:root{--pink:#E14ED2;--ink:#180916;--paper:#F7F4F6;--mint:#3EDADA;--blush:#FFE0F9;--slate:#5A5560;--plum:#8B0081;--rule:#E4DDE2;--white:#fff}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{width:1600px;height:900px;overflow:hidden;position:relative;font-family:"General Sans",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;font-feature-settings:"tnum" 1}
+.mono{font-family:"IBM Plex Mono",monospace;font-weight:500;letter-spacing:0}
+.num{font-weight:600;letter-spacing:-.035em;font-variant-numeric:tabular-nums;line-height:.9}
+h1,h2,h3,p{margin:0}
+.hl{background:var(--blush);box-shadow:0 0 0 .08em var(--blush);border-radius:.08em}
