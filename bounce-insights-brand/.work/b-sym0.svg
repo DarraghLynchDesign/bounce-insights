@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="currentColor">
+  <path id="add0" d="M7,11.5v-11h11v11z"/>
+  <path id="add1" d="M7,24.5v-11h11v11z"/>
+  <path id="add2" d="M7,37.5v-11h11v11z"/>
+  <path id="add3" d="M20,37.5v-11h11v11z"/>
+  <path id="add4" d="M33,37.5v-11h11v11z"/>
+  <path id="add5" d="M46,37.5v-11h11v11z"/>
+  <path id="add6" d="M7,50.5v-11h11v11z"/>
+  <path id="add7" d="M46,50.5v-11h11v11z"/>
+  <path id="add8" d="M7,63.5v-11h11v11z"/>
+  <path id="add9" d="M20,63.5v-11h11v11z"/>
+  <path id="add10" d="M33,63.5v-11h11v11z"/>
+  <path id="add11" d="M46,63.5v-11h11v11z"/>
+</svg>

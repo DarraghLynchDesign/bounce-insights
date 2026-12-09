@@ -1,0 +1,102 @@
+[
+  {
+    "family": "Bricolage Grotesque",
+    "id": "bricolage-grotesque",
+    "weight": 800,
+    "style": "normal",
+    "licence": "OFL-1.1",
+    "source": "https://github.com/google/fonts",
+    "ttf": "bricolage-grotesque-800.ttf",
+    "woff2": "bricolage-grotesque-800.woff2"
+  },
+  {
+    "family": "Bricolage Grotesque",
+    "id": "bricolage-grotesque",
+    "weight": 700,
+    "style": "normal",
+    "licence": "OFL-1.1",
+    "source": "https://github.com/google/fonts",
+    "ttf": "bricolage-grotesque-700.ttf",
+    "woff2": "bricolage-grotesque-700.woff2"
+  },
+  {
+    "family": "Bricolage Grotesque",
+    "id": "bricolage-grotesque",
+    "weight": 400,
+    "style": "normal",
+    "licence": "OFL-1.1",
+    "source": "https://github.com/google/fonts",
+    "ttf": "bricolage-grotesque-400.ttf",
+    "woff2": "bricolage-grotesque-400.woff2"
+  },
+  {
+    "family": "Martian Mono",
+    "id": "martian-mono",
+    "weight": 700,
+    "style": "normal",
+    "licence": "OFL-1.1",
+    "source": "https://github.com/google/fonts",
+    "ttf": "martian-mono-700.ttf",
+    "woff2": "martian-mono-700.woff2"
+  },
+  {
+    "family": "Martian Mono",
+    "id": "martian-mono",
+    "weight": 400,
+    "style": "normal",
+    "licence": "OFL-1.1",
+    "source": "https://github.com/google/fonts",
+    "ttf": "martian-mono-400.ttf",
+    "woff2": "martian-mono-400.woff2"
+  },
+  {
+    "family": "Familjen Grotesk",
+    "id": "familjen-grotesk",
+    "weight": 700,
+    "style": "normal",
+    "licence": "OFL-1.1",
+    "source": "https://github.com/google/fonts",
+    "ttf": "familjen-grotesk-700.ttf",
+    "woff2": "familjen-grotesk-700.woff2"
+  },
+  {
+    "family": "Familjen Grotesk",
+    "id": "familjen-grotesk",
+    "weight": 400,
+    "style": "normal",
+    "licence": "OFL-1.1",
+    "source": "https://github.com/google/fonts",
+    "ttf": "familjen-grotesk-400.ttf",
+    "woff2": "familjen-grotesk-400.woff2"
+  },
+  {
+    "family": "Young Serif",
+    "id": "young-serif",
+    "weight": 400,
+    "style": "normal",
+    "licence": "OFL-1.1",
+    "source": "https://github.com/google/fonts",
+    "ttf": "young-serif-400.ttf",
+    "woff2": "young-serif-400.woff2"
+  },
+  {
+    "family": "Schibsted Grotesk",
+    "id": "schibsted-grotesk",
+    "weight": 800,
+    "style": "normal",
+    "licence": "OFL-1.1",
+    "source": "https://github.com/google/fonts",
+    "ttf": "schibsted-grotesk-800.ttf",
+    "woff2": "schibsted-grotesk-800.woff2"
+  },
+  {
+    "family": "Schibsted Grotesk",
+    "id": "schibsted-grotesk",
+    "weight": 400,
+    "style": "normal",
+    "licence": "OFL-1.1",
+    "source": "https://github.com/google/fonts",
+    "ttf": "schibsted-grotesk-400.ttf",
+    "woff2": "schibsted-grotesk-400.woff2"
+  }
+]

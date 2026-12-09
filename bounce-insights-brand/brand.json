@@ -1,0 +1,36 @@
+{
+  "name": "Bounce Insights",
+  "descriptor": "Consumer insights, in days",
+  "place": "Ireland, with an office in London",
+  "lang": "en",
+  "strategy": {
+    "audience": "Heads of insight and category insight managers at large food and drink brands (Heineken, Coca-Cola HBC, Pernod Ricard) who must answer a stakeholder's question this week, not in three",
+    "category": "consumer insights platform",
+    "competitors": [
+      { "name": "Zappi", "colour": "#ff3d70", "look": "pink-red flood, white bold sans, floating product cards", "source": "https://www.zappi.io" },
+      { "name": "Attest", "colour": "#f75f2a", "look": "white page, black type, orange-red rule and dotted connector lines", "source": "https://www.askattest.com" },
+      { "name": "quantilope", "colour": "#008c7e", "look": "white page, teal headline and button, black and white photo with dot pattern", "source": "https://www.quantilope.com" },
+      { "name": "Suzy", "colour": "#271d3b", "look": "dark aubergine ground, light serif headline, lavender accents", "source": "https://www.suzy.com" },
+      { "name": "Stravito", "colour": "#d23d89", "look": "pale grey page, pink pill buttons, black sans", "source": "https://www.stravito.com" },
+      { "name": "Toluna", "colour": "#fc0c96", "look": "navy #042444 with hot magenta", "source": "https://www.toluna.com" },
+      { "name": "Remesh", "colour": "#f05041", "look": "coral and charcoal, chat interface", "source": "https://www.remesh.ai" }
+    ],
+    "uniform": "Pinks and coral-reds (Zappi, Stravito, Toluna, Remesh, Attest), a teal, an aubergine. White pages, floating product cards, a book-a-demo pill.",
+    "onliness": "The only consumer insights platform that first answers from the research you already own, with citations, then has its own researchers run the missing study in days.",
+    "idea": "Every question bounces back as an answer.",
+    "personality": ["quick, not careless", "expert, not stuffy", "springy, not childish"],
+    "proof": [
+      "Answers from past research with traceable citations, gap analysis, custom study in days, results fed back to the repository (bounceinsights.com, How it works)",
+      "Heineken Ireland: request on a Thursday, full report on the dashboard by Monday (Mary McMahon, Head of Insights, quoted on bounceinsights.com)",
+      "ISO 27001-certified information security (bounceinsights.com)",
+      "Founded 2019; London office opened 2024; IIEX North America Insights Innovation finalist 2024 (bounceinsights.com, Our story)",
+      "Clients named on the site: Heineken, Coca-Cola HBC, Pernod Ricard, Diageo, Mondelez, Marks & Spencer, FanDuel, Sargento, Kepak"
+    ],
+    "promise": "Ask on Thursday. Defend it on Monday.",
+    "existingAssets": "The pink (#dd4bd8) 'un' drawn as one wave inside the black lowercase 'bounce', and the same 'un' as the favicon. The verb 'Bounce it'."
+  },
+  "assumed": [
+    "Nobody briefed this run: audience, competitors and proof were read from the site in this repo (src/components/pages) and the competitors' own home pages on 9 Dec 2026.",
+    "The name, lowercase 'bounce', and the pink 'un' wave are the assets customers recognise and must stay; the exact pink is negotiable because it sits 11.6 from Toluna and 11.8 from Stravito."
+  ]
+}
