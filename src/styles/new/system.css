@@ -1,8 +1,9 @@
 /* =====================================================================================
    Bounce Insights: new design system (preview under /new, see src/lib/design.ts)
 
-   Palette is deliberately small: ink, a light warm-grey ramp, white, and Bounce pink used
-   as an accent (dots, active states, highlights), never as a large fill or gradient.
+   Palette is deliberately small: ink, a light warm-grey ramp, white, and Bounce pink. Pink marks
+   what Bounce does (accents, active states, the Bounce column and answers) and its pale tints
+   warm up surfaces. Flat colour only: no gradients.
    ===================================================================================== */
 
 @font-face { font-family: 'General Sans'; src: url('/assets/wf/6a321c9e73ad246622141a3d_GeneralSans-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
@@ -22,13 +23,14 @@
   --ink-4: #a3a29b;
   --pink: #e14ed2;        /* Bounce pink: accents, UI states, large text only */
   --pink-text: #b5279f;   /* pink for small text on white (5.6:1) */
-  --pink-soft: #fdf0fb;
+  --pink-soft: #fdf0fb;   /* faint tint: highlights, Bounce answers */
+  --pink-wash: #fbe3f8;   /* stronger tint: tiles, pills, the Bounce column header */
   --pink-line: #f4c9ee;
 
   /* Type */
   --font: 'General Sans', Generalsans, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
-  --fs-display: clamp(2.75rem, 1.55rem + 4.7vw, 5.25rem);
-  --fs-h2: clamp(2.125rem, 1.45rem + 2.5vw, 3.5rem);
+  --fs-display: clamp(2.375rem, 1.6rem + 2.3vw, 3.5rem);
+  --fs-h2: clamp(1.875rem, 1.4rem + 1.5vw, 2.75rem);
   --fs-h3: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem);
   --fs-h4: 1.1875rem;
   --fs-lead: clamp(1.0625rem, 0.99rem + 0.3vw, 1.25rem);
@@ -167,7 +169,7 @@ ul[role='list'], ol[role='list'] { list-style: none; padding: 0; }
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  color: var(--ink-2);
+  color: var(--pink-text);
   font-size: var(--fs-xs);
   font-weight: 500;
   letter-spacing: 0.005em;

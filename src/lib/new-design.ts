@@ -1,5 +1,7 @@
 // Helpers for the new-design preview (/new). Real people only: avatars are generated from the team
 // headshots by scripts/new-design/make-team-thumbs.py.
+import fs from 'node:fs';
+import path from 'node:path';
 import { getTeam } from './cms';
 import type { TeamMember } from './types';
 
@@ -14,8 +16,10 @@ export interface Person {
 
 const thumb = (m: TeamMember, size: 128 | 480) => {
   const url = m.headshot?.url ?? '';
-  // Generated thumbnails exist for the seeded team; fall back to the original headshot otherwise.
-  return url && !url.endsWith('.svg') ? `/assets/new/team/${m.slug}-${size}.webp` : url;
+  // Use the generated thumbnail when it exists (seeded team); otherwise fall back to the original headshot,
+  // so people added in the CMS still show before scripts/new-design/make-team-thumbs.py is re-run.
+  const generated = `/assets/new/team/${m.slug}-${size}.webp`;
+  return fs.existsSync(path.join(process.cwd(), 'public', generated)) ? generated : url;
 };
 
 let cache: Promise<Map<string, Person>> | null = null;
@@ -44,6 +48,11 @@ function people() {
 export async function getPeople(slugs: string[]): Promise<Person[]> {
   const map = await people();
   return slugs.map((s) => map.get(s)).filter((p): p is Person => Boolean(p));
+}
+
+/** Everyone with a usable headshot, in CMS order. */
+export async function getAllPeople(): Promise<Person[]> {
+  return [...(await people()).values()];
 }
 
 export async function getPerson(slug: string): Promise<Person | undefined> {

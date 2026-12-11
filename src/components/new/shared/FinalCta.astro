@@ -1,10 +1,11 @@
 ---
 // Closing CTA used across the new design: a sleek grid with marks at the intersections, the real people
 // behind the insights and the new brand marks in its cells, and the headline in the clear space between.
+// The people change on every page load (see the script below); the server render is the fallback.
 import Button from '../ui/Button.astro';
 import BrandMark, { type BrandMarkName } from '../ui/BrandMark.astro';
 import AvatarPill from '../ui/AvatarPill.astro';
-import { getPeople } from '../../../lib/new-design';
+import { getAllPeople } from '../../../lib/new-design';
 import { newHref } from '../../../lib/design';
 
 interface Props {
@@ -19,54 +20,60 @@ const {
 } = Astro.props;
 const [before, after] = title.split('{accent}');
 
-// Desktop board: 10 x 6 cells, the middle (cols 3-8, rows 2-5) left clear for the copy.
-// Phones: 10 x 7 cells, only the middle columns show, the copy sits in rows 2-6.
-// c/r = desktop column/row (1-based), mc/mr = phone position (omit to hide on phones).
-type Tile = { c: number; r: number; mc?: number; mr?: number } & ({ person: string } | { mark: BrandMarkName; tone: 'none' | 'soft' | 'ink' | 'pink' });
+// Desktop (1024px+): 12 x 4 cells, the middle six columns left clear for the copy.
+// Tablets and phones: 10 x 7 cells, copy in columns 3-8, rows 2-6. Phones only see columns 3-8.
+// c/r = desktop column/row, mc/mr = tablet/phone column/row (all 1-based).
+type Place = { c: number; r: number; mc: number; mr: number };
+type Tile = Place & ({ person: true } | { mark: BrandMarkName; tone: 'none' | 'blush' | 'ink' | 'pink' });
 const tiles: Tile[] = [
-  { c: 2, r: 1, person: 'maire-mccarron', mc: 3, mr: 1 },
-  { c: 4, r: 1, mark: 'bounce', tone: 'soft', mc: 5, mr: 1 },
-  { c: 7, r: 1, person: 'charlie-butler', mc: 7, mr: 1 },
-  { c: 9, r: 1, mark: 'dots', tone: 'none' },
-  { c: 1, r: 2, mark: 'chat', tone: 'soft' },
-  { c: 10, r: 2, person: 'liz-corcoran' },
-  { c: 2, r: 3, person: 'shane-minogue' },
-  { c: 9, r: 3, mark: 'bars', tone: 'ink' },
-  { c: 1, r: 4, mark: 'loop', tone: 'none' },
-  { c: 10, r: 4, person: 'rob-kiely' },
-  { c: 2, r: 5, mark: 'ripple', tone: 'pink' },
-  { c: 9, r: 5, person: 'josie-obrien' },
-  { c: 3, r: 6, person: 'ronan-dowling-cullen', mc: 4, mr: 7 },
-  { c: 5, r: 6, mark: 'chat', tone: 'none', mc: 6, mr: 7 },
-  { c: 6, r: 6, person: 'brandon-dooley' },
-  { c: 8, r: 6, mark: 'bounce', tone: 'ink', mc: 8, mr: 7 },
+  { c: 2, r: 1, mc: 3, mr: 1, person: true },
+  { c: 1, r: 2, mc: 5, mr: 1, mark: 'bounce', tone: 'blush' },
+  { c: 3, r: 2, mc: 7, mr: 1, person: true },
+  { c: 10, r: 1, mc: 9, mr: 1, mark: 'dots', tone: 'none' },
+  { c: 12, r: 1, mc: 10, mr: 3, person: true },
+  { c: 11, r: 2, mc: 4, mr: 7, person: true },
+  { c: 2, r: 3, mc: 6, mr: 7, mark: 'ripple', tone: 'pink' },
+  { c: 10, r: 3, mc: 1, mr: 2, mark: 'bars', tone: 'ink' },
+  { c: 12, r: 3, mc: 1, mr: 5, mark: 'chat', tone: 'blush' },
+  { c: 1, r: 4, mc: 8, mr: 7, person: true },
+  { c: 3, r: 4, mc: 9, mr: 6, mark: 'bounce', tone: 'ink' },
+  { c: 11, r: 4, mc: 10, mr: 7, mark: 'loop', tone: 'blush' },
+  { c: 12, r: 4, mc: 2, mr: 3, person: true },
 ];
-const peopleSlugs = tiles.flatMap((t) => ('person' in t ? [t.person] : []));
-const people = new Map((await getPeople(peopleSlugs)).map((p) => [p.slug, p]));
+
+// Faces in the pill stay fixed; everyone else can appear in the grid.
+const pillPeople = ['liz-corcoran', 'maire-mccarron', 'shane-minogue'];
+const pool = (await getAllPeople())
+  .filter((p) => !pillPeople.includes(p.slug))
+  .map(({ photo, firstName, role }) => ({ photo, firstName, role }));
+// Server render: the first few people; the script reshuffles on load.
+let next = 0;
+const poolJson = JSON.stringify(pool).replace(/</g, '\\u003c');
 ---
-<section class="fc" aria-labelledby="fc-title">
+<section class="fc" aria-labelledby="fc-title" data-fc>
   <div class="fc__board">
     {tiles.map((t) => {
-      const style = `--c:${t.c};--r:${t.r};${t.mc ? `--mc:${t.mc};--mr:${t.mr};` : ''}`;
+      const style = `--c:${t.c};--r:${t.r};--mc:${t.mc};--mr:${t.mr};`;
+      const edge = t.mc <= 2 || t.mc >= 9; // outside the columns phones can see
       if ('person' in t) {
-        const p = people.get(t.person);
+        const p = pool[next++];
         if (!p) return null;
         return (
-          <figure class:list={['fc__tile fc__tile--person', !t.mc && 'fc__tile--wide']} style={style}>
+          <figure class:list={['fc__tile fc__tile--person', edge && 'fc__tile--edge']} style={style} data-fc-person>
             <img src={p.photo} alt="" width="240" height="240" loading="lazy" decoding="async" />
-            <figcaption><strong>{p.firstName}</strong> {p.role}</figcaption>
+            <figcaption><strong>{p.firstName}</strong> <span data-fc-role>{p.role}</span></figcaption>
           </figure>
         );
       }
       return (
-        <div class:list={['fc__tile fc__tile--mark', `fc__tile--${t.tone}`, !t.mc && 'fc__tile--wide']} style={style} aria-hidden="true">
+        <div class:list={['fc__tile fc__tile--mark', `fc__tile--${t.tone}`, edge && 'fc__tile--edge']} style={style} aria-hidden="true">
           <BrandMark name={t.mark} tone={t.tone} />
         </div>
       );
     })}
 
     <div class="fc__copy">
-      <AvatarPill label="Real researchers" people={['liz-corcoran', 'maire-mccarron', 'shane-minogue']} note="Ready when you are" />
+      <AvatarPill label="Real researchers" people={pillPeople} note="Ready when you are" />
       <h2 class="fc__title" id="fc-title">
         {before}{after !== undefined && <span class="n-accent">{accent}</span>}{after}
       </h2>
@@ -77,16 +84,37 @@ const people = new Map((await getPeople(peopleSlugs)).map((p) => [p.slug, p]));
       </div>
     </div>
   </div>
+  <script is:inline type="application/json" data-fc-pool set:html={poolJson} />
 </section>
+
+<script>
+  // A different set of the team on every load.
+  document.querySelectorAll<HTMLElement>('[data-fc]').forEach((fc) => {
+    const raw = fc.querySelector('[data-fc-pool]')?.textContent;
+    if (!raw) return;
+    const pool = JSON.parse(raw) as { photo: string; firstName: string; role: string }[];
+    for (let i = pool.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [pool[i], pool[j]] = [pool[j], pool[i]];
+    }
+    fc.querySelectorAll<HTMLElement>('[data-fc-person]').forEach((slot, i) => {
+      const p = pool[i];
+      if (!p) return;
+      slot.querySelector('img')!.src = p.photo;
+      slot.querySelector('strong')!.textContent = p.firstName;
+      slot.querySelector('[data-fc-role]')!.textContent = p.role;
+    });
+  });
+</script>
 
 <style>
   .fc {
-    --cell: 7.5rem;
-    --cols: 10;
-    --rows: 6;
+    --cols: 12;
+    --rows: 4;
+    --cell: clamp(5.25rem, calc((100vw - 3rem) / 12), 6.5rem);
     position: relative;
     overflow: clip;
-    padding-block: clamp(3rem, 2rem + 3vw, 5rem);
+    padding-block: clamp(2.5rem, 1.5rem + 2.5vw, 4rem);
   }
   .fc__board {
     position: relative;
@@ -166,8 +194,8 @@ const people = new Map((await getPeople(peopleSlugs)).map((p) => [p.slug, p]));
     width: 100%;
     height: 100%;
   }
-  .fc__tile--soft {
-    background: var(--bg-muted);
+  .fc__tile--blush {
+    background: var(--pink-wash);
   }
   .fc__tile--ink {
     background: var(--ink);
@@ -177,23 +205,23 @@ const people = new Map((await getPeople(peopleSlugs)).map((p) => [p.slug, p]));
   }
 
   .fc__copy {
-    grid-column: 3 / 9;
-    grid-row: 2 / 6;
+    grid-column: 4 / 10;
+    grid-row: 1 / 5;
     position: relative;
     z-index: 1;
     display: grid;
     align-content: center;
     justify-items: center;
-    gap: 1.5rem;
-    padding: 1rem;
-    background: radial-gradient(closest-side, #fff 70%, rgba(255, 255, 255, 0));
+    gap: 1.25rem;
+    padding: 0.5rem 1rem;
+    background: radial-gradient(closest-side, #fff 72%, rgba(255, 255, 255, 0));
     text-align: center;
   }
   .fc__title {
-    max-width: 15ch;
-    font-size: clamp(2.25rem, 1.4rem + 2.6vw, 3.75rem);
+    max-width: 16ch;
+    font-size: clamp(2.25rem, 1.3rem + 1.9vw, 3.25rem);
     font-weight: 500;
-    line-height: 1.04;
+    line-height: 1.05;
     letter-spacing: -0.035em;
     text-wrap: balance;
   }
@@ -205,12 +233,22 @@ const people = new Map((await getPeople(peopleSlugs)).map((p) => [p.slug, p]));
     flex-wrap: wrap;
     justify-content: center;
     gap: 0.75rem;
-    margin-top: 0.25rem;
   }
 
+  /* Tablets and phones: taller 10 x 7 board, copy in the middle */
   @media (max-width: 1023px) {
     .fc {
-      --cell: 6rem;
+      --cols: 10;
+      --rows: 7;
+      --cell: 5rem;
+    }
+    .fc__tile {
+      grid-column: var(--mc);
+      grid-row: var(--mr);
+    }
+    .fc__copy {
+      grid-column: 3 / 9;
+      grid-row: 2 / 7;
     }
     .fc__title {
       font-size: clamp(2rem, 1.2rem + 2.6vw, 2.75rem);
@@ -219,23 +257,14 @@ const people = new Map((await getPeople(peopleSlugs)).map((p) => [p.slug, p]));
   @media (max-width: 767px) {
     .fc {
       --cell: 4rem;
-      --rows: 7;
     }
-    .fc__tile {
-      display: none;
-      grid-column: var(--mc);
-      grid-row: var(--mr);
-    }
-    .fc__tile[style*='--mc'] {
-      display: block;
-    }
-    .fc__tile--mark[style*='--mc'] {
-      display: grid;
+    .fc__tile--mark {
       padding: 16%;
     }
+    .fc__tile--edge {
+      display: none;
+    }
     .fc__copy {
-      grid-column: 3 / 9;
-      grid-row: 2 / 7;
       gap: 1.125rem;
       padding: 0.5rem 0;
     }

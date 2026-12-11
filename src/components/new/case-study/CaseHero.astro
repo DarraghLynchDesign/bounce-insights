@@ -96,8 +96,9 @@ const photo = study.heroImage && !/opengraph/i.test(study.heroImage.url) ? study
     object-position: left center;
   }
   .ch__title {
-    max-width: 18ch;
-    font-size: clamp(2.375rem, 1.5rem + 3.2vw, 4.25rem);
+    max-width: 24ch;
+    text-wrap: balance;
+    font-size: clamp(2.125rem, 1.5rem + 2vw, 3.25rem);
     font-weight: 500;
     line-height: 1.02;
     letter-spacing: -0.035em;

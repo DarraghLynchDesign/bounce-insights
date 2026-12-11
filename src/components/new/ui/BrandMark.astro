@@ -12,14 +12,15 @@ export type BrandMarkName = 'bounce' | 'ripple' | 'bars' | 'loop' | 'dots' | 'ch
 interface Props {
   name: BrandMarkName;
   /** Tile background the mark sits on (colours adapt) */
-  tone?: 'none' | 'soft' | 'ink' | 'pink';
+  tone?: 'none' | 'soft' | 'blush' | 'ink' | 'pink';
   class?: string;
   label?: string;
 }
 const { name, tone = 'none', class: className, label } = Astro.props;
 const ink = tone === 'ink' || tone === 'pink' ? '#ffffff' : '#111110';
 const accent = tone === 'pink' ? '#111110' : '#e14ed2';
-const faint = tone === 'ink' ? 'rgba(255,255,255,.28)' : tone === 'pink' ? 'rgba(255,255,255,.45)' : 'rgba(17,17,16,.18)';
+const faint =
+  tone === 'ink' ? 'rgba(255,255,255,.28)' : tone === 'pink' ? 'rgba(255,255,255,.45)' : tone === 'blush' ? 'rgba(181,39,159,.28)' : 'rgba(17,17,16,.18)';
 const dots: { x: number; y: number; on: boolean }[] = [];
 if (name === 'dots') {
   const cluster = new Set(['3,1', '4,1', '2,2', '3,2', '4,2', '3,3', '5,2']);

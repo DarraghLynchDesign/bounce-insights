@@ -214,16 +214,22 @@ const benefits = [
     color: var(--ink-4);
   }
 
-  /* The Bounce column: a raised white panel */
+  /* The Bounce column: a raised white panel with a pink cap */
   .cmp__table .cmp__col--bounce {
     background: #fff;
-    border-inline: 1px solid var(--line);
+    border-inline: 1px solid var(--pink-line);
     color: var(--ink);
   }
   .cmp__table thead .cmp__col--bounce {
-    border-top: 1px solid var(--line);
+    border-top: 1px solid var(--pink);
+    border-inline-color: var(--pink);
     border-radius: var(--r-lg) var(--r-lg) 0 0;
-    border-bottom-color: var(--ink);
+    border-bottom-color: var(--pink);
+    background: var(--pink);
+    color: #fff;
+  }
+  .cmp__table thead .cmp__col--bounce .cmp__brand-ball {
+    background: #fff;
   }
   .cmp__table tbody tr:last-child .cmp__col--bounce {
     border-bottom: 1px solid var(--line);
@@ -234,7 +240,7 @@ const benefits = [
     border-bottom-color: transparent;
   }
   .cmp__table tbody tr:last-child .cmp__col--bounce {
-    border-bottom-color: var(--line);
+    border-bottom-color: var(--pink-line);
   }
   .cmp__col--bounce .cmp__mark--yes {
     background: var(--pink);
