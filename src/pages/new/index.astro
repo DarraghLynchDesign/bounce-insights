@@ -1,0 +1,32 @@
+---
+// Redesign preview of the homepage. Compare with / via the design switcher in the header.
+import NewLayout from '../../layouts/NewLayout.astro';
+import Hero from '../../components/new/home/Hero.astro';
+import LogoBounce from '../../components/new/home/LogoBounce.astro';
+import HowItWorksWheel from '../../components/new/home/HowItWorksWheel.astro';
+import ProblemsSolved from '../../components/new/home/ProblemsSolved.astro';
+import Comparison from '../../components/new/home/Comparison.astro';
+import Testimonials from '../../components/new/home/Testimonials.astro';
+import Trust from '../../components/new/home/Trust.astro';
+import FinalCta from '../../components/new/shared/FinalCta.astro';
+
+const seo = {
+  title: 'The expertise you want at the speed you need | Bounce Insights',
+  description:
+    'Get consumer insights you can confidently defend, delivered in days, so you can spend more time actioning insights and less time acquiring them.',
+  ogTitle: 'The expertise you want at the speed you need | Bounce Insights',
+  ogDescription:
+    'Get consumer insights you can confidently defend, delivered in days, so you can spend more time actioning insights and less time acquiring them.',
+  ogImage: '/assets/wf/6a34d2e5629fe0b582311669_Homepage-Opengraph-Image.jpg',
+};
+---
+<NewLayout seo={seo}>
+  <Hero />
+  <LogoBounce />
+  <HowItWorksWheel />
+  <ProblemsSolved />
+  <Comparison />
+  <Testimonials />
+  <Trust />
+  <FinalCta />
+</NewLayout>

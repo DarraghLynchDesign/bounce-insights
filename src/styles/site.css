@@ -130,3 +130,10 @@ html.w-mod-js [data-reveal].is-revealed {
 
 /* Rich-text H1s are demoted to H2 for SEO (one H1 per page); keep the original H1 spacing */
 .w-richtext h2.heading-style-h1 { margin-top: 0; margin-bottom: 0; }
+
+/* Design comparison switcher in the ported nav (component: components/global/DesignSwitcher.astro) */
+.navbar_container > .navbar_menu { margin-left: auto; }
+.navbar_container > .ds-webflow { margin-left: 1.25rem; }
+@media screen and (max-width: 991px) {
+  .navbar_container > .ds-webflow { margin-left: auto; margin-right: 1rem; }
+}

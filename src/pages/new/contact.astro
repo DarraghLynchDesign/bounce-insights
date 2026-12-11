@@ -1,0 +1,326 @@
+---
+// Redesign preview of /contact. Same demo form (field names, HubSpot mapping, validation) as the current
+// page, handled by src/scripts/forms.ts via data-form="demo".
+import NewLayout from '../../layouts/NewLayout.astro';
+import Grid from '../../components/new/ui/Grid.astro';
+import Icon from '../../components/new/ui/Icon.astro';
+import AvatarPill from '../../components/new/ui/AvatarPill.astro';
+import LogoBounce from '../../components/new/home/LogoBounce.astro';
+import { SITE } from '../../lib/site';
+
+const seo = {
+  title: 'Contact',
+  description: 'Get in touch. Our team at Bounce would love to hear from you.',
+  ogTitle: 'Contact',
+  ogDescription: 'Get in touch. Our team at Bounce would love to hear from you.',
+};
+
+const steps = [
+  'Tell us the business question you need answered.',
+  'Someone from our research team gets back to you to scope it.',
+  'We show you how Bounce answers it, using your question.',
+];
+
+const methods = [
+  {
+    icon: 'mail',
+    label: 'Email us',
+    value: 'accounts@bounceinsights.com',
+    href: 'mailto:accounts@bounceinsights.com?subject=Bounce%20Insights%20Enquiry',
+  },
+  { icon: 'calendar', label: 'Book a meeting', value: 'Schedule a call', href: 'https://meetings-eu1.hubspot.com/rob-kiely', external: true },
+] as const;
+
+const heard = [
+  ['google-search', 'Google Search'],
+  ['ai-search', 'AI Search'],
+  ['linkedin', 'LinkedIn'],
+  ['referral', 'Referral'],
+  ['other', 'Other'],
+];
+const questions = [
+  "How are my brand's ads performing in market?",
+  'Which of my creative ideas resonates best with my target audience?',
+  'Which of my new packaging ideas will help my brand win at shelf?',
+  "What are the drivers for people to purchase my brand's products?",
+  'How is my brand performing versus competitors?',
+  'Other',
+];
+
+const maps: Record<string, string> = {
+  Dublin: 'https://maps.app.goo.gl/dmn9jynzvioLgjE98',
+};
+const mapsHref = (lines: readonly string[]) =>
+  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(lines.join(' ').replace(/,\s*/g, ', '))}`;
+---
+<NewLayout seo={seo}>
+  <section class="ct n-has-grid">
+    <Grid variant="top" soft interactive />
+    <div class="n-container ct__inner">
+      <div class="ct__intro">
+        <AvatarPill label="Your research team" />
+        <h1 class="n-h1 ct__title">Get in touch</h1>
+        <p class="n-lead">Our team at Bounce would love to hear from you.</p>
+
+        <div class="ct__next">
+          <p class="ct__kicker">What happens next</p>
+          <ol class="ct__steps" role="list">
+            {steps.map((s, i) => (
+              <li><span class="ct__num">{String(i + 1).padStart(2, '0')}</span><span>{s}</span></li>
+            ))}
+          </ol>
+        </div>
+      </div>
+
+      <div class="ct__card w-form">
+        <form id="Book-Demo-Form" name="wf-form-Book-Demo-Form" data-name="Book Demo Form" data-form="demo" class="ct__form">
+          <div class="ct__row">
+            <div class="n-field">
+              <label for="Name">Name</label>
+              <input class="n-input" maxlength="256" name="Name" data-name="Name" placeholder="Ada Lovelace" type="text" id="Name" autocomplete="name" required />
+            </div>
+            <div class="n-field">
+              <label for="Work-Email">Work email</label>
+              <input class="n-input" maxlength="256" name="Work-Email" data-name="Work Email" placeholder="ada@lovelace.com" type="email" id="Work-Email" autocomplete="email" required />
+            </div>
+          </div>
+          <div class="ct__row">
+            <div class="n-field">
+              <label for="Telephone">Telephone number</label>
+              <input class="n-input" maxlength="256" name="Telephone" data-name="Telephone" placeholder="+1 234 567 8910" type="tel" id="Telephone" autocomplete="tel" required />
+            </div>
+            <div class="n-field">
+              <label for="hear_about_bounce">Where did you hear about Bounce?</label>
+              <select id="hear_about_bounce" name="hear_about_bounce" data-name="hear_about_bounce" class="n-select" required>
+                <option value="">Choose one</option>
+                {heard.map(([v, l]) => <option value={v}>{l}</option>)}
+              </select>
+            </div>
+          </div>
+          <div class="n-field">
+            <label for="Business-Question">Which business question are you looking to answer?</label>
+            <select id="Business-Question" name="Business Question" class="n-select">
+              <option value="">Choose one</option>
+              {questions.map((q) => <option value={q}>{q}</option>)}
+            </select>
+          </div>
+          <div class="n-field">
+            <label for="Message">Anything else? <span class="ct__optional">Optional</span></label>
+            <textarea id="Message" name="Message" maxlength="5000" data-name="Message" placeholder="Type your message..." class="n-textarea"></textarea>
+          </div>
+          <input type="hidden" id="current-page" data-name="Current Page" />
+          <label class="ct__check">
+            <input type="checkbox" name="Privacy-Policy-Checkbox" id="Privacy-Policy-Checkbox" data-name="Privacy Policy Checkbox" required />
+            <span>I accept the <a href="/legal/privacy-policy" target="_blank">privacy policy</a>.</span>
+          </label>
+          <div class="ct__submit">
+            <button type="submit" class="n-btn n-btn--primary n-btn--lg" data-wait="Please wait...">Send message</button>
+            <p class="ct__app">Using the Bounce Insights app? <a href="/app-support">Get app support here.</a></p>
+          </div>
+        </form>
+        <div class="w-form-done n-form-done ct__done" role="status">
+          <Icon name="check" size={20} class="ct__done-icon" />
+          <p class="ct__done-title">Thank you!</p>
+          <p>Your submission has been received and one of our ‘Bouncers’ will be in touch soon!</p>
+        </div>
+        <div class="w-form-fail n-form-fail" role="alert">
+          Something went wrong when submitting this form. Try again and if the error persists, please email
+          <a href="mailto:info@bounceinsights.com">info@bounceinsights.com</a>.
+        </div>
+      </div>
+
+      <ul class="ct__methods" role="list">
+        {methods.map((m) => (
+          <li>
+            <a class="ct__method" href={m.href} {...('external' in m && m.external ? { target: '_blank', rel: 'noopener' } : {})}>
+              <Icon name={m.icon} size={18} class="ct__method-icon" />
+              <span class="ct__method-copy">
+                <span class="ct__method-label">{m.label}</span>
+                <span class="ct__method-value">{m.value}</span>
+              </span>
+              <Icon name={'external' in m ? 'arrow-up-right' : 'arrow-right'} size={16} class="ct__method-go" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="n-section n-section--tight ct-offices" aria-labelledby="offices-title">
+    <div class="n-container">
+      <div class="ct-offices__head">
+        <h2 id="offices-title" class="ct-offices__title">Our offices</h2>
+        <p class="n-muted">Our HQ is in Dublin, Ireland. We also have Bounce offices in London and New York.</p>
+      </div>
+      <ul class="ct-offices__list" role="list">
+        {SITE.offices.map((o, i) => (
+          <li class="ct-office">
+            <div class="ct-office__top">
+              <Icon name="pin" size={16} />
+              <h3>{o.city}</h3>
+              {i === 0 && <span class="n-chip ct-office__hq">HQ</span>}
+            </div>
+            <address>{o.lines.map((l) => <span>{l.replace(/,$/, '').replace(/\.$/, '')}</span>)}</address>
+            <a class="n-link" href={maps[o.city] ?? mapsHref(o.lines)} target="_blank" rel="noopener">
+              Get directions <Icon name="arrow-up-right" size={14} />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <LogoBounce />
+</NewLayout>
+
+<style>
+  .ct {
+    position: relative;
+    padding-block: clamp(2.5rem, 1.5rem + 4vw, 5rem);
+    border-bottom: 1px solid var(--line);
+    overflow: clip;
+  }
+  .ct__inner {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+    grid-template-areas: 'intro card' 'methods card';
+    grid-template-rows: auto 1fr;
+    gap: 2rem clamp(2.5rem, 1rem + 5vw, 6rem);
+    align-items: start;
+  }
+  .ct__intro { grid-area: intro; }
+  .ct__card { grid-area: card; }
+  .ct__methods { grid-area: methods; }
+  .ct__intro { display: grid; gap: 1.25rem; justify-items: start; padding-top: 0.5rem; }
+  .ct__title { margin-top: 0.25rem; }
+
+  .ct__next { margin-top: 1rem; width: 100%; }
+  .ct__kicker { font-size: var(--fs-xs); font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 0.75rem; }
+  .ct__steps { display: grid; border-top: 1px solid var(--line); }
+  .ct__steps li {
+    display: grid;
+    grid-template-columns: 2.25rem minmax(0, 1fr);
+    gap: 0.5rem;
+    padding-block: 0.875rem;
+    border-bottom: 1px solid var(--line);
+    font-size: var(--fs-sm);
+    color: var(--ink-2);
+  }
+  .ct__num { font-variant-numeric: tabular-nums; color: var(--pink-text); font-weight: 500; }
+
+  .ct__methods { display: grid; gap: 0.625rem; }
+  .ct__method {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    padding: 0.875rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(6px);
+    text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .ct__method:hover { border-color: var(--line-strong); background: #fff; }
+  .ct__method :global(.ct__method-icon) { color: var(--ink-3); flex: none; }
+  .ct__method-copy { display: grid; flex: 1; min-width: 0; }
+  .ct__method-label { font-size: var(--fs-xs); color: var(--ink-3); }
+  .ct__method-value { font-size: var(--fs-sm); font-weight: 500; color: var(--ink); overflow-wrap: anywhere; }
+  .ct__method :global(.ct__method-go) { color: var(--ink-4); flex: none; transition: transform 0.25s var(--ease), color 0.2s; }
+  .ct__method:hover :global(.ct__method-go) { color: var(--ink); transform: translateX(2px); }
+
+  .ct__card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--r-xl);
+    box-shadow: var(--shadow-lg);
+    padding: clamp(1.25rem, 0.75rem + 2vw, 2.25rem);
+  }
+  .ct__form { display: grid; gap: 1.125rem; }
+  .ct__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.125rem; }
+  .ct__optional { font-weight: 400; color: var(--ink-4); margin-left: 0.25rem; }
+
+  .ct__check { display: flex; gap: 0.625rem; align-items: flex-start; font-size: var(--fs-sm); color: var(--ink-2); cursor: pointer; }
+  .ct__check input {
+    appearance: none;
+    flex: none;
+    width: 1.125rem;
+    height: 1.125rem;
+    margin-top: 0.125rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 5px;
+    background: #fff;
+    display: grid;
+    place-content: center;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .ct__check input::after {
+    content: '';
+    width: 0.625rem;
+    height: 0.625rem;
+    background: #fff;
+    clip-path: polygon(14% 52%, 0 66%, 38% 100%, 100% 22%, 86% 8%, 38% 72%);
+    transform: scale(0);
+    transition: transform 0.15s var(--ease);
+  }
+  .ct__check input:checked { background: var(--ink); border-color: var(--ink); }
+  .ct__check input:checked::after { transform: scale(1); }
+  .ct__check input:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .ct__check a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
+
+  .ct__submit { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin-top: 0.25rem; }
+  .ct__app { font-size: var(--fs-xs); color: var(--ink-3); }
+  .ct__app a { color: var(--ink-2); text-decoration: underline; text-underline-offset: 2px; }
+
+  .ct__done { padding: 2rem 1.5rem; text-align: center; border: 0; background: var(--bg-soft); }
+  .ct__done :global(.ct__done-icon) {
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0.625rem;
+    border-radius: 50%;
+    background: var(--ink);
+    color: #fff;
+    margin: 0 auto 0.875rem;
+    display: block;
+  }
+  .ct__done-title { font-size: var(--fs-h4); font-weight: 500; margin-bottom: 0.25rem; }
+
+  .ct-offices__head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem 2rem;
+    margin-bottom: 1.75rem;
+  }
+  .ct-offices__title { font-size: var(--fs-h3); font-weight: 500; letter-spacing: -0.02em; }
+  .ct-offices__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  .ct-office {
+    display: grid;
+    gap: 0.875rem;
+    align-content: start;
+    padding: 1.375rem;
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    background: var(--bg-soft);
+  }
+  .ct-office__top { display: flex; align-items: center; gap: 0.5rem; color: var(--ink-3); }
+  .ct-office__top h3 { font-size: var(--fs-h4); font-weight: 500; color: var(--ink); letter-spacing: -0.01em; }
+  .ct-office__hq { margin-left: auto; }
+  .ct-office address { font-style: normal; display: grid; font-size: var(--fs-sm); color: var(--ink-2); line-height: 1.55; }
+  .ct-office .n-link { justify-self: start; font-size: var(--fs-sm); }
+
+  @media (max-width: 991px) {
+    .ct__inner { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'intro' 'card' 'methods'; grid-template-rows: auto; }
+    .ct__next { display: none; }
+    .ct-offices__list { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 991px) {
+    .ct__methods { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 599px) {
+    .ct__row, .ct__methods { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

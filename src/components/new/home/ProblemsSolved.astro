@@ -1,0 +1,261 @@
+---
+// Replaces the three long "frustration / how to solve it / proof" rows with one scannable grid:
+// read across a row to compare, or down a column for one problem's full story.
+import Icon from '../ui/Icon.astro';
+
+const problems = [
+  {
+    tag: 'Speed',
+    hear: "When I'm quoting time frames to my stakeholders, it's two to three weeks minimum.",
+    who: 'Sargento',
+    solve: 'Run custom research in days, not weeks',
+    text: 'Under the growing pressure to do more with less, weeks no longer cut it for most requests. Get consumer insights at the speed your business needs.',
+    proof: 'Data comes through very quickly, and the platform enables analysis incredibly quickly and efficiently.',
+    logo: '/assets/wf/66278285f58b07af69729e46_Marks-and-Spencer.svg',
+    client: 'M&S',
+  },
+  {
+    tag: 'Existing knowledge',
+    hear: "There's so much insight we already have at the company, but no one knows where to find it.",
+    who: 'FanDuel',
+    solve: 'Retrieve answers from existing research instantly',
+    text: 'Save time and money running duplicative research by chatting with your existing data to find out if you already have the answer you need.',
+    proof: "“I'll feed it into Bounce” is a regular starting point for projects now. I love that it doesn't hallucinate, spots gaps in our existing research, and highlights contradictions.",
+    logo: '/assets/wf/6a2947fe67111ab81379d3ad_kepak-logo.svg',
+    client: 'Kepak',
+  },
+  {
+    tag: 'Expertise',
+    hear: "We've been using a quick turnaround platform, but it really doesn't do what we need.",
+    who: 'MGO&MD',
+    solve: 'Lean on your dedicated research team for guidance and context',
+    text: "Unlike other platforms, you'll have a team of experienced researchers on-hand to make sure you get exactly what you need.",
+    proof: 'I needed a research partner that could combine agile speed and flexibility with full-service project management, without the DIY trade-off or premium price tag.',
+    logo: '/assets/wf/662781ecec67cf4047763594_Mondelez.svg',
+    client: 'Mondelez',
+  },
+];
+const rows = [
+  { key: 'hear', label: 'What we hear', icon: 'message' },
+  { key: 'solve', label: 'With Bounce', icon: 'ball' },
+  { key: 'proof', label: 'Client proof', icon: 'quote' },
+] as const;
+---
+<section class="ps n-section" aria-labelledby="ps-title">
+  <div class="n-container">
+    <div class="n-section-head n-section-head--split">
+      <div class="ps__head">
+        <p class="n-eyebrow">Problems we solve</p>
+        <h2 class="n-h2" id="ps-title">Three frustrations we hear, and how Bounce solves them</h2>
+      </div>
+      <p class="n-lead n-muted">Read across to see what changes, or down for the full story with proof from teams who've made the switch.</p>
+    </div>
+
+    <div class="ps__grid">
+      <div class="ps__labels" aria-hidden="true">
+        <span class="ps__label ps__label--head"></span>
+        {rows.map((r) => (
+          <span class:list={['ps__label', `ps__label--${r.key}`]}>
+            {r.icon === 'ball' ? <span class="ps__ball"></span> : <Icon name={r.icon} size={16} />}
+            {r.label}
+          </span>
+        ))}
+      </div>
+      {problems.map((p, i) => (
+        <article class="ps__col" data-n-reveal style={`--d:${i * 80}ms`} aria-labelledby={`ps-${i}`}>
+          <header class="ps__cell ps__cell--head">
+            <span class="ps__num">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="ps__tag" id={`ps-${i}`}>{p.tag}</h3>
+          </header>
+          <div class="ps__cell ps__cell--hear">
+            <p class="ps__mini" aria-hidden="true"><Icon name="message" size={14} /> What we hear</p>
+            <blockquote class="ps__hear">
+              <p>“{p.hear}”</p>
+              <footer>{p.who}</footer>
+            </blockquote>
+          </div>
+          <div class="ps__cell ps__cell--solve">
+            <p class="ps__mini" aria-hidden="true"><span class="ps__ball"></span> With Bounce</p>
+            <h4 class="ps__solve">{p.solve}</h4>
+            <p class="ps__text">{p.text}</p>
+          </div>
+          <div class="ps__cell ps__cell--proof">
+            <p class="ps__mini" aria-hidden="true"><Icon name="quote" size={14} /> Client proof</p>
+            <figure class="ps__proof">
+              <img src={p.logo} alt={p.client} loading="lazy" decoding="async" height="28" />
+              <blockquote><p>{p.proof}</p></blockquote>
+            </figure>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .ps__head {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .ps__grid {
+    display: grid;
+    grid-template-columns: 9.5rem repeat(3, minmax(0, 1fr));
+    grid-template-rows: auto auto auto auto;
+    border-top: 1px solid var(--ink);
+  }
+  .ps__labels,
+  .ps__col {
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+  }
+  .ps__label {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: 1.75rem 1rem 1.75rem 0;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink-3);
+    font-size: var(--fs-xs);
+    font-weight: 500;
+  }
+  .ps__label :global(.n-icon) {
+    margin-top: 0.05rem;
+  }
+  .ps__label--head {
+    padding: 0;
+  }
+  .ps__label--solve {
+    color: var(--ink);
+  }
+  .ps__label--proof {
+    border-bottom: 0;
+  }
+  .ps__ball {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    margin: 0.3rem 0.25rem 0 0.2rem;
+    border-radius: 50%;
+    background: var(--pink);
+  }
+  .ps__col {
+    border-left: 1px solid var(--line);
+  }
+  .ps__cell {
+    padding: 1.75rem clamp(1rem, 0.5rem + 1.2vw, 1.75rem);
+    border-bottom: 1px solid var(--line);
+  }
+  .ps__cell--proof {
+    border-bottom: 0;
+  }
+  .ps__cell--head {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    padding-block: 1.25rem;
+  }
+  .ps__num {
+    color: var(--pink-text);
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .ps__tag {
+    font-size: var(--fs-h4);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .ps__mini {
+    display: none;
+  }
+  .ps__hear {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0;
+  }
+  .ps__hear p {
+    color: var(--ink-2);
+    font-size: 1.0625rem;
+    line-height: 1.5;
+  }
+  .ps__hear footer {
+    color: var(--ink-3);
+    font-size: var(--fs-xs);
+  }
+  .ps__cell--solve {
+    display: grid;
+    align-content: start;
+    gap: 0.625rem;
+    background: var(--bg-soft);
+  }
+  .ps__solve {
+    font-size: clamp(1.25rem, 1.1rem + 0.45vw, 1.5rem);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  .ps__text {
+    color: var(--ink-2);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+  .ps__proof {
+    display: grid;
+    gap: 1rem;
+    margin: 0;
+  }
+  .ps__proof img {
+    width: auto;
+    height: 1.75rem;
+    max-width: 7rem;
+    object-fit: contain;
+    object-position: left center;
+  }
+  .ps__proof blockquote {
+    margin: 0;
+  }
+  .ps__proof p {
+    color: var(--ink-2);
+    font-size: var(--fs-sm);
+    line-height: 1.55;
+  }
+
+  @media (max-width: 991px) {
+    .ps__grid {
+      grid-template-columns: 1fr;
+      grid-template-rows: none;
+      gap: 1rem;
+      border-top: 0;
+    }
+    .ps__labels {
+      display: none;
+    }
+    .ps__col {
+      display: block;
+      grid-row: auto;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--r-xl);
+    }
+    .ps__mini {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+      color: var(--ink-3);
+      font-size: var(--fs-xs);
+      font-weight: 500;
+    }
+    .ps__cell--solve .ps__mini {
+      margin-bottom: 0.125rem;
+      color: var(--ink);
+    }
+    .ps__mini .ps__ball {
+      margin: 0 0.125rem;
+    }
+    .ps__cell {
+      padding: 1.25rem;
+    }
+  }
+</style>

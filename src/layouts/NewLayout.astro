@@ -1,0 +1,69 @@
+---
+// Shell for the redesign preview (/new/*). Same head, consent and analytics as the current site
+// (components/global/SiteHead.astro), new nav/footer and design system. Always noindex, and the
+// canonical points at the live page so the preview never competes with it in search.
+import 'vanilla-cookieconsent/dist/cookieconsent.css';
+import '../styles/new/system.css';
+import SiteHead from '../components/global/SiteHead.astro';
+import type { SeoProps } from '../components/global/SiteHead.astro';
+import Nav from '../components/new/global/Nav.astro';
+import Footer from '../components/new/global/Footer.astro';
+import { SITE } from '../lib/site';
+import { toCurrentPath } from '../lib/design';
+
+interface Props {
+  seo: SeoProps;
+  hideFooter?: boolean;
+}
+const { seo, hideFooter = false } = Astro.props;
+const livePath = toCurrentPath(Astro.url.pathname);
+const headSeo: SeoProps = { ...seo, canonical: new URL(livePath, SITE.url).href, noindex: true };
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <SiteHead seo={headSeo} />
+    <slot name="head" />
+  </head>
+  <body>
+    <noscript
+      ><iframe
+        src={`https://www.googletagmanager.com/ns.html?id=${SITE.gtmId}`}
+        height="0"
+        width="0"
+        style="display:none;visibility:hidden"
+        title="Google Tag Manager"></iframe></noscript
+    >
+    <a href="#main" class="n-skip">Skip to content</a>
+    <Nav />
+    <main id="main">
+      <slot />
+    </main>
+    {!hideFooter && <Footer />}
+
+    <script>
+      import '../scripts/new/site';
+    </script>
+    <script>
+      import '../scripts/consent';
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  .n-skip {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 1000;
+    padding: 0.625rem 1rem;
+    border-radius: var(--r);
+    background: var(--ink);
+    color: #fff;
+    text-decoration: none;
+  }
+  .n-skip:focus {
+    top: 0.75rem;
+  }
+</style>

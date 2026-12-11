@@ -1,0 +1,690 @@
+---
+// "Bounce is designed to keep momentum moving": the four steps ride a wheel as you scroll, one in focus
+// at a time. After step 4 the wheel keeps turning back to step 1 and zooms out to show the whole loop;
+// each step in that overview takes you back to it in full.
+// Without JS, or with reduced motion, the steps are a plain list of cards.
+import StepUI from './StepUI.astro';
+import AvatarPill from '../ui/AvatarPill.astro';
+
+const steps = [
+  {
+    title: 'Find out what you already know',
+    short: 'Find out what you already know',
+    text: "Ask questions of your past research from any source or supplier. Unlike a keyword search, you'll get the actual answer back with traceable citations.",
+  },
+  {
+    title: "Find out what you don't know",
+    short: "Find out what you don't know",
+    text: "If the insights you need aren't available in your past research, Bounce will run a gap analysis to identify what's missing and will design a study for you.",
+  },
+  {
+    title: 'Fill in the gaps',
+    short: 'Fill in the gaps',
+    text: 'Free from rigid templates, Bounce will run your custom consumer research in days, managed by a team of dedicated researchers to guarantee quality.',
+  },
+  {
+    title: 'Feed your future knowledge base',
+    short: 'Feed your future knowledge base',
+    text: 'This new study automatically feeds back into your research repository, so your business can continue sourcing value from these insights for future business questions.',
+  },
+] as const;
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+<section class="hw n-section" id="how-it-works" aria-labelledby="hw-title" data-hw>
+  <div class="n-container">
+    <div class="n-section-head n-section-head--center hw__head">
+      <p class="n-eyebrow">How it works</p>
+      <h2 class="n-h2" id="hw-title">Bounce is designed to keep momentum moving</h2>
+      <p class="n-lead n-muted">
+        Instantly see if your existing data has the insight you need. If it doesn't and you need to fill the gaps,
+        launch a custom study with your research lead. For needs big or small, Bounce&nbsp;it.
+      </p>
+    </div>
+  </div>
+
+  <div class="hw__track">
+    <div class="hw__stage">
+      <svg class="hw__svg" aria-hidden="true" focusable="false">
+        <circle class="hw__ring" cx="0" cy="0" r="1"></circle>
+        <circle class="hw__progress" cx="0" cy="0" r="1" pathLength="360"></circle>
+      </svg>
+
+      <ol class="hw__cards n-container" role="list">
+        {steps.map((s, i) => (
+          <li class="hw__card" data-i={i}>
+            <div class="hw__card-copy">
+              <p class="hw__step"><span>{pad(i + 1)}</span> Step {i + 1} of {steps.length}</p>
+              <h3 class="hw__title">{s.title}</h3>
+              <p class="hw__text">{s.text}</p>
+              {i === 2 && <AvatarPill label="Your research team" class="hw__pill" />}
+            </div>
+            <div class="hw__card-ui">
+              <StepUI step={i as 0 | 1 | 2 | 3} />
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      <div class="hw__nodes" data-hw-nodes>
+        {steps.map((s, i) => (
+          <button type="button" class="hw__node" data-go={i} aria-label={`Step ${i + 1}: ${s.title}`}><span>{i + 1}</span></button>
+        ))}
+      </div>
+
+      <span class="hw__ball" aria-hidden="true"></span>
+
+      <div class="hw__centre" aria-hidden="true">
+        <p class="hw__centre-kicker">For needs big or small,</p>
+        <p class="hw__centre-title">Bounce it.</p>
+        <p class="hw__centre-note">Every study feeds the next.<br />Pick a step to revisit it.</p>
+      </div>
+
+      <div class="hw__chips" data-hw-chips>
+        {steps.map((s, i) => (
+          <button type="button" class="hw__chip" data-go={i}>
+            <span class="hw__chip-num">{pad(i + 1)}</span>
+            <span class="hw__chip-title">{s.short}</span>
+          </button>
+        ))}
+      </div>
+
+      <button type="button" class="hw__skip" data-go="all">
+        See all four steps
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hw {
+    overflow: clip;
+  }
+  .hw__head {
+    margin-bottom: clamp(2rem, 1rem + 3vw, 3.5rem);
+  }
+
+  /* ---------- Static layout (no JS / reduced motion): a simple list of cards ---------- */
+  .hw__cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin-block: 0;
+  }
+  .hw__card {
+    display: grid;
+    align-content: start;
+    gap: 1.5rem;
+    padding: clamp(1.25rem, 0.9rem + 1vw, 1.75rem);
+    border: 1px solid var(--line);
+    border-radius: var(--r-xl);
+    background: #fff;
+  }
+  .hw__card-copy {
+    display: grid;
+    align-content: start;
+    gap: 0.75rem;
+  }
+  .hw__step {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    color: var(--ink-3);
+    font-size: var(--fs-xs);
+    font-weight: 500;
+  }
+  .hw__step span {
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 50%;
+    background: var(--pink);
+    color: #fff;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  .hw__title {
+    font-size: var(--fs-h3);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+  .hw__text {
+    color: var(--ink-2);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+  .hw__pill {
+    justify-self: start;
+    margin-top: 0.5rem;
+  }
+  .hw__card-ui {
+    padding: clamp(0.75rem, 0.5rem + 1vw, 1.25rem);
+    border-radius: var(--r-lg);
+    background: var(--bg-soft);
+  }
+  .hw__svg,
+  .hw__nodes,
+  .hw__ball,
+  .hw__centre,
+  .hw__chips,
+  .hw__skip {
+    display: none;
+  }
+  @media (max-width: 767px) {
+    .hw__cards {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* ---------- Live wheel ---------- */
+  .hw--live .hw__stage {
+    position: sticky;
+    top: var(--nav-h);
+    height: calc(100vh - var(--nav-h));
+    height: calc(100svh - var(--nav-h));
+    overflow: hidden;
+  }
+  @media (min-width: 768px) {
+    .hw--live .hw__stage {
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+    }
+  }
+  .hw--live .hw__cards {
+    display: block;
+    position: absolute;
+    inset: 0;
+    max-width: none;
+    padding: 0;
+  }
+  .hw--live .hw__card {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: min(43rem, calc(100vw - 2 * var(--gutter)));
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: 2rem;
+    box-shadow: var(--shadow-lg);
+    transform-origin: 50% 50%;
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+  }
+  @media (max-width: 767px) {
+    .hw--live .hw__card {
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+  }
+  /* Phones and short screens: the wheel needs the room, so the card keeps just its copy. */
+  @media (max-width: 767px), (max-height: 640px) {
+    .hw--live .hw__card-ui {
+      display: none;
+    }
+  }
+
+  .hw--live .hw__svg {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+  .hw__ring {
+    fill: none;
+    stroke: var(--line-strong);
+    stroke-width: 1;
+  }
+  .hw__progress {
+    fill: none;
+    stroke: var(--pink);
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+
+  .hw--live .hw__nodes,
+  .hw--live .hw__chips {
+    display: block;
+  }
+  .hw__node {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin: -1.375rem 0 0 -1.375rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    font: inherit;
+    cursor: pointer;
+  }
+  .hw__node span {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 50%;
+    background: #fff;
+    color: var(--ink-3);
+    font-size: 0.75rem;
+    font-weight: 600;
+    transition:
+      background-color 0.3s var(--ease),
+      border-color 0.3s var(--ease),
+      color 0.3s var(--ease),
+      scale 0.3s var(--ease);
+  }
+  .hw__node:hover span {
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+  .hw__node.is-done span {
+    border-color: var(--ink-3);
+    color: var(--ink);
+  }
+  .hw__node.is-active span {
+    border-color: var(--pink);
+    background: var(--pink);
+    color: #fff;
+    scale: 1.15;
+  }
+
+  .hw--live .hw__ball {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 12px;
+    height: 12px;
+    margin: -6px 0 0 -6px;
+    border-radius: 50%;
+    background: var(--pink);
+    box-shadow: inset -2px -2px 3px rgba(0, 0, 0, 0.12);
+    opacity: 0;
+  }
+
+  .hw--live .hw__centre {
+    display: grid;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 15rem;
+    justify-items: center;
+    gap: 0.375rem;
+    text-align: center;
+    opacity: 0;
+  }
+  .hw__centre-kicker {
+    color: var(--ink-3);
+    font-size: var(--fs-sm);
+  }
+  .hw__centre-title {
+    font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.75rem);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+  .hw__centre-note {
+    margin-top: 0.5rem;
+    color: var(--ink-3);
+    font-size: var(--fs-xs);
+    line-height: 1.5;
+  }
+
+  .hw__chip {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 14.5rem;
+    padding: 0.625rem 1rem 0.625rem 0.625rem;
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    background: #fff;
+    box-shadow: var(--shadow);
+    color: var(--ink);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    opacity: 0;
+    transition:
+      border-color 0.25s var(--ease),
+      box-shadow 0.25s var(--ease);
+  }
+  .hw__chip:hover,
+  .hw__chip:focus-visible {
+    border-color: var(--ink);
+    box-shadow: var(--shadow-lg);
+  }
+  .hw__chip-num {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background: var(--bg-muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+    transition:
+      background-color 0.25s var(--ease),
+      color 0.25s var(--ease);
+  }
+  .hw__chip:hover .hw__chip-num,
+  .hw__chip:focus-visible .hw__chip-num {
+    background: var(--pink);
+    color: #fff;
+  }
+  .hw__chip-title {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.25;
+  }
+  @media (max-width: 767px) {
+    .hw__chip {
+      flex-direction: column;
+      align-items: center;
+      gap: 0.375rem;
+      width: 9.5rem;
+      padding: 0.625rem;
+      text-align: center;
+    }
+    .hw__chip-num {
+      width: 1.75rem;
+      height: 1.75rem;
+      font-size: 0.6875rem;
+    }
+    .hw__chip-title {
+      font-size: 0.8125rem;
+    }
+    .hw--live .hw__centre {
+      width: 9.5rem;
+    }
+    .hw__centre-kicker,
+    .hw__centre-note {
+      display: none;
+    }
+  }
+
+  .hw--live .hw__skip {
+    position: absolute;
+    left: 50%;
+    bottom: max(1rem, 3vh);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 2.25rem;
+    padding: 0 0.875rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--ink-2);
+    font: inherit;
+    font-size: var(--fs-xs);
+    font-weight: 500;
+    cursor: pointer;
+    translate: -50% 0;
+    transition:
+      border-color 0.2s var(--ease),
+      color 0.2s var(--ease);
+  }
+  .hw__skip:hover {
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+  .hw__skip[hidden] {
+    display: none;
+  }
+</style>
+
+<script>
+  const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+  const smooth = (t: number) => {
+    const x = clamp(t);
+    return x * x * (3 - 2 * x);
+  };
+  const band = (v: number, a: number, b: number) => smooth((v - a) / (b - a));
+  const RAD = Math.PI / 180;
+
+  // Scroll timeline, in units of `unit` px: each step dwells, then the wheel turns to the next.
+  // After step 4 the wheel turns once more (back to step 1) while zooming out to the overview.
+  const DWELL = 0.55;
+  const TOTAL = 4.6;
+
+  function targetAt(u: number) {
+    const k = Math.floor(clamp(u, 0, 3.999));
+    const f = clamp(u, 0, 4) - k;
+    const r = k + smooth((f - DWELL) / (1 - DWELL));
+    const z = k === 3 ? smooth((f - DWELL) / (1 - DWELL)) : 0;
+    return { r, z };
+  }
+
+  function init(root: HTMLElement) {
+    if (!window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
+    const track = root.querySelector<HTMLElement>('.hw__track')!;
+    const stage = root.querySelector<HTMLElement>('.hw__stage')!;
+    const cards = [...root.querySelectorAll<HTMLElement>('.hw__card')];
+    const nodes = [...root.querySelectorAll<HTMLElement>('.hw__node')];
+    const chips = [...root.querySelectorAll<HTMLElement>('.hw__chip')];
+    const nodesWrap = root.querySelector<HTMLElement>('[data-hw-nodes]')!;
+    const chipsWrap = root.querySelector<HTMLElement>('[data-hw-chips]')!;
+    const ring = root.querySelector<SVGCircleElement>('.hw__ring')!;
+    const progress = root.querySelector<SVGCircleElement>('.hw__progress')!;
+    const ball = root.querySelector<HTMLElement>('.hw__ball')!;
+    const centre = root.querySelector<HTMLElement>('.hw__centre')!;
+    const skip = root.querySelector<HTMLElement>('.hw__skip')!;
+
+    root.classList.add('hw--live');
+
+    let W = 0, H = 0, cardW = 0, cardH = 0, chipW = 0, chipH = 0, centreW = 0, centreH = 0, unit = 1, trackTop = 0, navH = 0;
+    const cur = { r: 0, z: 0 };
+    let ballA = -90;
+    let orbit = 0;
+    let mode: 'focus' | 'overview' | '' = '';
+    let active = -1;
+    let running = false;
+    let last = 0;
+
+    function measure() {
+      W = stage.clientWidth;
+      H = stage.clientHeight;
+      navH = parseFloat(getComputedStyle(stage).top) || 0;
+      cards.forEach((c) => (c.style.height = ''));
+      cardW = cards[0].offsetWidth;
+      cardH = Math.max(...cards.map((c) => c.offsetHeight));
+      cards.forEach((c) => (c.style.height = `${cardH}px`));
+      chipW = chips[0].offsetWidth;
+      chipH = Math.max(...chips.map((c) => c.offsetHeight));
+      centreW = centre.offsetWidth;
+      centreH = centre.offsetHeight;
+      unit = Math.max(420, window.innerHeight * 0.85);
+      track.style.height = `${H + TOTAL * unit}px`;
+      trackTop = track.getBoundingClientRect().top + window.scrollY;
+    }
+
+    function scrollU() {
+      return (window.scrollY + navH - trackTop) / unit;
+    }
+
+    function setMode(next: 'focus' | 'overview') {
+      if (next === mode) return;
+      mode = next;
+      // Only the controls you can see are reachable by keyboard.
+      nodesWrap.inert = next !== 'focus';
+      chipsWrap.inert = next !== 'overview';
+      chipsWrap.style.pointerEvents = next === 'overview' ? 'auto' : 'none';
+      nodesWrap.style.pointerEvents = next === 'focus' ? 'auto' : 'none';
+      skip.hidden = next !== 'focus';
+    }
+
+    function render(dt: number) {
+      const { r, z: e } = cur;
+      const mobile = W < 768;
+
+      // Focus geometry: a large wheel whose top carries the active card.
+      // Card + the top of the wheel sit in the upper part of the stage, leaving room below for the arc.
+      const padTop = clamp((H - cardH - (mobile ? 150 : 210)) / 2, 16, 140);
+      const yc = padTop + cardH / 2;
+      const Rf = mobile ? Math.max(W * 1.9, 720) : Math.max(W * 0.85, 1050);
+      const sF = Math.asin(Math.min(0.9, (cardW + (mobile ? 28 : 110)) / Rf)) / RAD;
+      const ringF = Rf - cardH / 2 - (mobile ? 36 : 52);
+      // Overview geometry: the whole wheel, centred, with the four steps around it. On phones the steps
+      // sit on the diagonals so the middle stays clear.
+      const tilt = mobile ? -45 : 0;
+      const fit = mobile ? Math.SQRT1_2 : 1;
+      const Ro = Math.max(80, Math.min(H * 0.32, 300, (W / 2 - chipW / 2 - 12) / fit, ((H - chipH) / 2 - 24) / fit));
+
+      const cx = W / 2;
+      const cy = lerp(yc + Rf, H / 2, e);
+      const R = lerp(Rf, Ro, e);
+      const ringR = lerp(ringF, Ro, e);
+      const s = lerp(sF, 90, e);
+
+      const angle = (i: number) => -90 + (i - r) * s + tilt * e;
+      const cardFade = 1 - band(e, 0, 0.55);
+      const chipIn = band(e, 0.45, 1);
+
+      cards.forEach((card, i) => {
+        const a = angle(i);
+        const d = Math.abs(i - r);
+        const x = cx + R * Math.cos(a * RAD);
+        const y = cy + R * Math.sin(a * RAD);
+        const o = clamp(1 - d * 0.62) * cardFade;
+        const sc = (1 - Math.min(d, 1.5) * 0.05) * lerp(1, 0.6, e);
+        card.style.opacity = o.toFixed(3);
+        card.style.visibility = o < 0.01 ? 'hidden' : 'visible';
+        card.style.transform = `translate3d(${(x - cardW / 2).toFixed(2)}px, ${(y - cardH / 2).toFixed(2)}px, 0) rotate(${(a + 90).toFixed(3)}deg) scale(${sc.toFixed(4)})`;
+      });
+
+      const nodeO = 1 - band(e, 0, 0.4);
+      const idx = clamp(Math.round(r), 0, 3);
+      nodes.forEach((node, i) => {
+        const a = angle(i);
+        node.style.transform = `translate3d(${(cx + ringR * Math.cos(a * RAD)).toFixed(2)}px, ${(cy + ringR * Math.sin(a * RAD)).toFixed(2)}px, 0)`;
+        node.style.opacity = nodeO.toFixed(3);
+        node.classList.toggle('is-active', i === idx && e < 0.5);
+        node.classList.toggle('is-done', i < idx);
+      });
+      if (idx !== active) {
+        active = idx;
+        nodes.forEach((n, i) => (i === idx ? n.setAttribute('aria-current', 'step') : n.removeAttribute('aria-current')));
+      }
+
+      chips.forEach((chip, i) => {
+        const a = angle(i);
+        const px = cx + ringR * Math.cos(a * RAD);
+        const py = cy + ringR * Math.sin(a * RAD);
+        chip.style.opacity = chipIn.toFixed(3);
+        chip.style.visibility = chipIn < 0.01 ? 'hidden' : 'visible';
+        chip.style.transform = `translate3d(${(px - chipW / 2).toFixed(2)}px, ${(py - chipH / 2).toFixed(2)}px, 0) scale(${lerp(0.85, 1, chipIn).toFixed(4)})`;
+      });
+
+      // Ring and pink progress (from step 1 round to the focus point).
+      ring.setAttribute('cx', cx.toFixed(2));
+      ring.setAttribute('cy', cy.toFixed(2));
+      ring.setAttribute('r', Math.max(1, ringR).toFixed(2));
+      progress.setAttribute('cx', cx.toFixed(2));
+      progress.setAttribute('cy', cy.toFixed(2));
+      progress.setAttribute('r', Math.max(1, ringR).toFixed(2));
+      const len = clamp(r * s, 0, 360);
+      progress.setAttribute('stroke-dasharray', `${len.toFixed(2)} 360`);
+      progress.setAttribute('transform', `rotate(${(-90 - r * s).toFixed(3)} ${cx.toFixed(2)} ${cy.toFixed(2)})`);
+      progress.style.opacity = String(nodeO);
+
+      // In the overview a pink ball keeps looping round the steps.
+      const inOverview = e > 0.98;
+      if (inOverview) {
+        orbit += (dt / 9000) * 360;
+        ballA = -90 + orbit;
+      } else {
+        // Ease back to the top of the wheel, then restart the loop from there next time.
+        ballA = lerp(ballA, -90 + Math.round((ballA + 90) / 360) * 360, 0.2);
+        orbit = ballA + 90;
+      }
+      ball.style.opacity = band(e, 0.7, 1).toFixed(3);
+      ball.style.transform = `translate3d(${(cx + ringR * Math.cos(ballA * RAD)).toFixed(2)}px, ${(cy + ringR * Math.sin(ballA * RAD)).toFixed(2)}px, 0)`;
+
+      const centreO = band(e, 0.55, 1);
+      centre.style.opacity = centreO.toFixed(3);
+      centre.style.transform = `translate3d(${(cx - centreW / 2).toFixed(2)}px, ${(cy - centreH / 2).toFixed(2)}px, 0)`;
+      skip.style.opacity = String(nodeO);
+
+      setMode(e > 0.6 ? 'overview' : 'focus');
+    }
+
+    function frame(now: number) {
+      const dt = Math.min(64, now - (last || now));
+      last = now;
+      const t = targetAt(scrollU());
+      const k = 1 - Math.pow(1 - 0.16, dt / 16.7);
+      cur.r += (t.r - cur.r) * k;
+      cur.z += (t.z - cur.z) * k;
+      if (Math.abs(t.r - cur.r) < 0.0005) cur.r = t.r;
+      if (Math.abs(t.z - cur.z) < 0.0005) cur.z = t.z;
+      render(dt);
+      if (running) requestAnimationFrame(frame);
+    }
+
+    function start() {
+      if (running) return;
+      running = true;
+      last = 0;
+      requestAnimationFrame(frame);
+    }
+    function stop() {
+      running = false;
+    }
+
+    function goTo(where: string) {
+      const u = where === 'all' ? 4.3 : Number(where) + DWELL * 0.45;
+      window.scrollTo({ top: trackTop - navH + u * unit, behavior: 'instant' as ScrollBehavior });
+    }
+    root.querySelectorAll<HTMLElement>('[data-go]').forEach((el) =>
+      el.addEventListener('click', () => {
+        goTo(el.dataset.go!);
+        if (el.classList.contains('hw__chip')) {
+          // Keep keyboard focus sensible once the overview hides the chips.
+          requestAnimationFrame(() => nodes[Number(el.dataset.go)]?.focus({ preventScroll: true }));
+        }
+      }),
+    );
+
+    measure();
+    const t0 = targetAt(scrollU());
+    cur.r = t0.r;
+    cur.z = t0.z;
+    render(16);
+
+    let resizeRaf = 0;
+    const onResize = () => {
+      cancelAnimationFrame(resizeRaf);
+      resizeRaf = requestAnimationFrame(() => {
+        measure();
+        render(16);
+      });
+    };
+    new ResizeObserver(onResize).observe(stage);
+    window.addEventListener('resize', onResize);
+    document.fonts?.ready.then(onResize);
+
+    new IntersectionObserver(
+      ([entry]) => (entry.isIntersecting ? start() : stop()),
+      { rootMargin: '25% 0px' },
+    ).observe(track);
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-hw]').forEach(init);
+</script>

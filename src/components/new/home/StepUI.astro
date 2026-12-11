@@ -1,0 +1,328 @@
+---
+// Clean UI vignettes for the four how-it-works steps (replacing the old screenshot crops).
+import Icon from '../ui/Icon.astro';
+import { getPerson } from '../../../lib/new-design';
+interface Props { step: 0 | 1 | 2 | 3 }
+const { step } = Astro.props;
+const lead = step === 2 ? await getPerson('shane-minogue') : undefined;
+---
+<div class="su" aria-hidden="true">
+  {step === 0 && (
+    <div class="su__win">
+      <div class="su__ask"><Icon name="search" size={15} /> How do shoppers feel about our new pack?</div>
+      <div class="su__answer">
+        <p class="su__label"><Icon name="sparkle" size={13} /> Answer</p>
+        <p>Shoppers rate the new pack as more premium<sup>1</sup>, but it's harder to spot on shelf<sup>2</sup>.</p>
+      </div>
+      <ul class="su__rows" role="list">
+        <li><span class="su__num">1</span><Icon name="file" size={15} /><span class="su__grow">Pack test · Mar 2025</span><span class="su__muted">p. 14</span></li>
+        <li><span class="su__num">2</span><Icon name="file" size={15} /><span class="su__grow">Shopper journey · 2024</span><span class="su__muted">p. 6</span></li>
+      </ul>
+    </div>
+  )}
+  {step === 1 && (
+    <div class="su__win">
+      <div class="su__head"><span>Gap analysis</span><span class="su__chip">3 of 5 covered</span></div>
+      <ul class="su__rows su__rows--check" role="list">
+        <li><span class="su__ok"><Icon name="check" size={13} stroke={2} /></span><span class="su__grow">Brand awareness</span><span class="su__muted">2 studies</span></li>
+        <li><span class="su__ok"><Icon name="check" size={13} stroke={2} /></span><span class="su__grow">Purchase drivers</span><span class="su__muted">3 studies</span></li>
+        <li><span class="su__ok"><Icon name="check" size={13} stroke={2} /></span><span class="su__grow">Category usage</span><span class="su__muted">1 study</span></li>
+        <li class="is-gap"><span class="su__gap"></span><span class="su__grow">Pack format preference</span><span class="su__tag">Gap</span></li>
+        <li class="is-gap"><span class="su__gap"></span><span class="su__grow">Price sensitivity</span><span class="su__tag">Gap</span></li>
+      </ul>
+      <div class="su__foot"><Icon name="target" size={15} /> Recommended: a short custom study to close both gaps</div>
+    </div>
+  )}
+  {step === 2 && (
+    <div class="su__win">
+      <div class="su__head"><span>Custom study</span><span class="su__chip su__chip--live"><i></i>In field</span></div>
+      <p class="su__title">Pack format &amp; price sensitivity</p>
+      <div class="su__chips"><span class="su__chip">Ireland</span><span class="su__chip">Gen Z &amp; Millennials</span><span class="su__chip">n = 1,000</span></div>
+      <ol class="su__timeline" role="list">
+        <li class="is-done"><span></span>Brief<em>Thu</em></li>
+        <li class="is-now"><span></span>Fieldwork<em>Fri–Sun</em></li>
+        <li><span></span>Report<em>Mon</em></li>
+      </ol>
+      {lead && (
+        <div class="su__lead">
+          <img src={lead.avatar} alt="" width="64" height="64" loading="lazy" />
+          <p><strong>{lead.firstName}</strong> I've reframed Q4 so the answer is one you can defend in the room.</p>
+        </div>
+      )}
+    </div>
+  )}
+  {step === 3 && (
+    <div class="su__win">
+      <div class="su__head"><span>Research library</span><span class="su__muted"><Icon name="search" size={14} /></span></div>
+      <ul class="su__rows su__rows--lib" role="list">
+        <li class="is-new"><Icon name="file" size={15} /><span class="su__grow">Pack format &amp; price sensitivity<small>Dec 2026 · added just now</small></span><span class="su__tag su__tag--new">New</span></li>
+        <li><Icon name="file" size={15} /><span class="su__grow">Brand tracker Q3<small>Oct 2025</small></span></li>
+        <li><Icon name="file" size={15} /><span class="su__grow">Usage &amp; attitudes<small>Jun 2024</small></span></li>
+        <li><Icon name="file" size={15} /><span class="su__grow">Creative test: summer campaign<small>May 2024</small></span></li>
+      </ul>
+      <div class="su__foot"><Icon name="loop" size={15} /> Indexed and searchable by your whole team</div>
+    </div>
+  )}
+</div>
+
+<style>
+  .su {
+    font-size: 0.8125rem;
+    line-height: 1.45;
+  }
+  .su__win {
+    display: grid;
+    gap: 0.75rem;
+    padding: 1rem;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: var(--shadow);
+  }
+  .su :global(.n-icon) {
+    flex: none;
+    color: var(--ink-3);
+  }
+  .su__ask {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 2.5rem;
+    padding: 0 0.75rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 10px;
+    font-weight: 500;
+  }
+  .su__answer {
+    padding: 0.75rem 0.875rem;
+    border-radius: 10px;
+    background: var(--bg-soft);
+    color: var(--ink);
+  }
+  .su__label {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    margin-bottom: 0.25rem;
+    color: var(--ink-3);
+    font-size: 0.6875rem;
+    font-weight: 500;
+  }
+  .su__label :global(.n-icon) {
+    color: var(--pink);
+  }
+  .su sup {
+    display: inline-grid;
+    place-items: center;
+    min-width: 0.95rem;
+    height: 0.95rem;
+    margin-left: 0.1rem;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: #fff;
+    font-size: 0.5625rem;
+    font-weight: 600;
+    vertical-align: 0.35em;
+  }
+  .su__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: 500;
+  }
+  .su__chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    height: 1.5rem;
+    padding: 0 0.55rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--ink-2);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .su__chip--live i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--pink);
+    animation: su-pulse 1.6s ease-in-out infinite;
+  }
+  .su__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+  }
+  .su__title {
+    font-size: 0.9375rem;
+    font-weight: 500;
+  }
+  .su__rows {
+    display: grid;
+    margin: 0;
+  }
+  .su__rows li {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.5rem 0.125rem;
+    border-top: 1px solid var(--line);
+  }
+  .su__rows li:first-child {
+    border-top: 0;
+  }
+  .su__grow {
+    flex: 1;
+    min-width: 0;
+  }
+  .su__grow small {
+    display: block;
+    color: var(--ink-3);
+    font-size: 0.6875rem;
+  }
+  .su__muted {
+    display: inline-flex;
+    color: var(--ink-3);
+    font-size: 0.75rem;
+  }
+  .su__num {
+    display: grid;
+    place-items: center;
+    width: 1.125rem;
+    height: 1.125rem;
+    border-radius: 50%;
+    background: var(--bg-muted);
+    font-size: 0.625rem;
+    font-weight: 600;
+  }
+  .su__ok {
+    display: grid;
+    place-items: center;
+    width: 1.125rem;
+    height: 1.125rem;
+    border-radius: 50%;
+    background: var(--ink);
+  }
+  .su__ok :global(.n-icon) {
+    color: #fff;
+  }
+  .su__gap {
+    width: 1.125rem;
+    height: 1.125rem;
+    border: 1.5px dashed var(--pink);
+    border-radius: 50%;
+  }
+  .su__tag {
+    padding: 0.125rem 0.5rem;
+    border-radius: 999px;
+    background: var(--pink-soft);
+    color: var(--pink-text);
+    font-size: 0.6875rem;
+    font-weight: 600;
+  }
+  .su__tag--new {
+    background: var(--ink);
+    color: #fff;
+  }
+  .su__rows li.is-gap .su__grow {
+    font-weight: 500;
+  }
+  .su__rows--lib li.is-new {
+    margin: 0 -0.5rem;
+    padding-inline: 0.625rem;
+    border-radius: 10px;
+    border-top-color: transparent;
+    background: var(--bg-soft);
+  }
+  .su__rows--lib li.is-new + li {
+    border-top-color: transparent;
+  }
+  .su__foot {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--line);
+    color: var(--ink-2);
+  }
+  .su__timeline {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin: 0.25rem 0 0;
+  }
+  .su__timeline li {
+    position: relative;
+    display: grid;
+    gap: 0.1rem;
+    padding-top: 1rem;
+    font-weight: 500;
+  }
+  .su__timeline li::before {
+    content: '';
+    position: absolute;
+    top: 0.3rem;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--line);
+  }
+  .su__timeline li.is-done::before {
+    background: var(--ink);
+  }
+  .su__timeline li.is-now::before {
+    background: linear-gradient(90deg, var(--ink) 55%, var(--line) 55%);
+  }
+  .su__timeline span {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0.75rem;
+    height: 0.75rem;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: var(--line-strong);
+    box-shadow: 0 0 0 1px var(--line-strong);
+  }
+  .su__timeline li.is-done span {
+    background: var(--ink);
+    box-shadow: 0 0 0 1px var(--ink);
+  }
+  .su__timeline li.is-now span {
+    background: var(--pink);
+    box-shadow: 0 0 0 1px var(--pink);
+  }
+  .su__timeline em {
+    color: var(--ink-3);
+    font-size: 0.6875rem;
+    font-style: normal;
+    font-weight: 400;
+  }
+  .su__lead {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.625rem;
+    padding: 0.75rem;
+    border-radius: 10px;
+    background: var(--bg-soft);
+  }
+  .su__lead img {
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 50%;
+    flex: none;
+  }
+  .su__lead strong {
+    font-weight: 600;
+    margin-right: 0.25rem;
+  }
+  .su__foot :global(.n-icon) {
+    color: var(--pink);
+  }
+  @keyframes su-pulse {
+    50% {
+      opacity: 0.35;
+    }
+  }
+</style>

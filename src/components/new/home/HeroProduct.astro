@@ -1,0 +1,453 @@
+---
+// Hero product composition: a clean, live-rendered representation of the platform (ask your past research,
+// spot the gaps, hand over to a research lead). Replaces the raster laptop + chat-bubble screenshots.
+import Icon from '../ui/Icon.astro';
+import { getPerson, getPeople } from '../../../lib/new-design';
+const maire = await getPerson('maire-mccarron');
+const team = await getPeople(['liz-corcoran', 'shane-minogue', 'maire-mccarron']);
+---
+<div class="hp" data-hp aria-label="Illustration of the Bounce platform answering a research question" role="img">
+  <div class="hp__window">
+    <div class="hp__top">
+      <span class="hp__title"><span class="hp__dot"></span>Ask your research</span>
+      <span class="hp__team" aria-hidden="true">
+        {team.map((p) => <img src={p.avatar} alt="" width="40" height="40" loading="eager" />)}
+      </span>
+    </div>
+
+    <div class="hp__body">
+      <div class="hp__ask hp__step" style="--i:0">
+        <Icon name="search" size={16} />
+        <span class="hp__typed">What's driving Gen Z beer choice in Ireland?</span>
+      </div>
+
+      <div class="hp__answer hp__step" style="--i:1">
+        <p class="hp__label"><Icon name="sparkle" size={14} /> Answer from 14 past studies</p>
+        <p class="hp__text">
+          Social occasions and taste lead choice<sup>1</sup>. Interest in alcohol-free options is growing fastest among 18–24s<sup>2</sup>.
+        </p>
+        <div class="hp__sources">
+          <span class="hp__source"><span>1</span>Brand tracker · Q3 2025</span>
+          <span class="hp__source"><span>2</span>Usage &amp; attitudes · 2024</span>
+        </div>
+      </div>
+
+      <div class="hp__gap hp__step" style="--i:2">
+        <span class="hp__gap-icon"><Icon name="target" size={16} /></span>
+        <div class="hp__gap-copy">
+          <p class="hp__gap-title">2 gaps found</p>
+          <p class="hp__gap-text">No recent data on pack formats or price sensitivity.</p>
+        </div>
+        <span class="hp__btn">Fill the gaps</span>
+      </div>
+
+      {maire && (
+        <div class="hp__lead hp__step" style="--i:3">
+          <img src={maire.avatar} alt="" width="64" height="64" class="hp__lead-avatar" />
+          <div class="hp__lead-copy">
+            <p class="hp__lead-name">{maire.name} <span>{maire.role}</span></p>
+            <div class="hp__lead-msg">
+              <p class="hp__typing" aria-hidden="true"><i></i><i></i><i></i></p>
+              <p class="hp__lead-text">I've drafted a 12-question study to fill both gaps. You'll have results by Monday.</p>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  </div>
+
+  <div class="hp__float hp__step" style="--i:4">
+    <span class="hp__float-icon"><Icon name="check" size={14} stroke={2} /></span>
+    <span>
+      <span class="hp__float-title">Report ready</span>
+      <span class="hp__float-meta">Monday, 09:12 · 1,000 respondents</span>
+    </span>
+  </div>
+</div>
+
+<script>
+  // Play the sequence once the composition is on screen.
+  const hp = document.querySelector<HTMLElement>('[data-hp]');
+  if (hp) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+      hp.classList.add('is-done');
+    } else {
+      const io = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) {
+            hp.classList.add('is-playing');
+            io.disconnect();
+          }
+        },
+        { threshold: 0.3 },
+      );
+      io.observe(hp);
+    }
+  }
+</script>
+
+<style>
+  .hp {
+    position: relative;
+    width: 100%;
+    max-width: 34rem;
+    margin-left: auto;
+    padding: 0 0 2.5rem 0;
+    font-size: 0.875rem;
+  }
+  .hp__window {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: var(--shadow-lg);
+  }
+  .hp__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.875rem 1.125rem;
+    border-bottom: 1px solid var(--line);
+    background: var(--bg-soft);
+  }
+  .hp__title {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: var(--fs-xs);
+    font-weight: 500;
+    color: var(--ink-2);
+  }
+  .hp__dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--pink);
+  }
+  .hp__team {
+    display: flex;
+  }
+  .hp__team img {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px var(--bg-soft);
+  }
+  .hp__team img + img {
+    margin-left: -6px;
+  }
+  .hp__body {
+    display: grid;
+    gap: 0.75rem;
+    padding: 1.125rem;
+  }
+  .hp__ask {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    height: 2.75rem;
+    padding: 0 0.875rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 12px;
+    color: var(--ink);
+    font-weight: 500;
+    box-shadow: 0 0 0 4px var(--bg-soft);
+  }
+  .hp__ask :global(.n-icon) {
+    flex: none;
+    color: var(--ink-3);
+  }
+  .hp__typed {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .hp__answer {
+    padding: 0.875rem 1rem 1rem;
+    border-radius: 12px;
+    background: var(--bg-soft);
+  }
+  .hp__label {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    margin-bottom: 0.5rem;
+    color: var(--ink-3);
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+  .hp__label :global(.n-icon) {
+    color: var(--pink);
+  }
+  .hp__text {
+    color: var(--ink);
+    line-height: 1.55;
+  }
+  .hp__text sup {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1rem;
+    height: 1rem;
+    margin-left: 0.15rem;
+    border-radius: 4px;
+    background: #fff;
+    border: 1px solid var(--line);
+    color: var(--ink-2);
+    font-size: 0.625rem;
+    font-weight: 600;
+    line-height: 1;
+    vertical-align: 0.35em;
+  }
+  .hp__sources {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    margin-top: 0.75rem;
+  }
+  .hp__source {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    height: 1.625rem;
+    padding: 0 0.625rem 0 0.25rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--ink-2);
+    font-size: 0.75rem;
+  }
+  .hp__source span {
+    display: grid;
+    place-items: center;
+    width: 1.125rem;
+    height: 1.125rem;
+    border-radius: 50%;
+    background: var(--bg-muted);
+    font-size: 0.625rem;
+    font-weight: 600;
+  }
+  .hp__gap {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 0.75rem 0.75rem 0.875rem;
+    border: 1px dashed var(--pink-line);
+    border-radius: 12px;
+    background: var(--pink-soft);
+  }
+  .hp__gap-icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--pink-text);
+  }
+  .hp__gap-copy {
+    flex: 1;
+    min-width: 0;
+  }
+  .hp__gap-title {
+    font-weight: 500;
+  }
+  .hp__gap-text {
+    color: var(--ink-2);
+    font-size: 0.8125rem;
+    line-height: 1.4;
+  }
+  .hp__btn {
+    flex: none;
+    padding: 0.5rem 0.75rem;
+    border-radius: 8px;
+    background: var(--ink);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+  .hp__lead {
+    display: flex;
+    gap: 0.75rem;
+    padding: 0.25rem 0.25rem 0;
+  }
+  .hp__lead-avatar {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    flex: none;
+  }
+  .hp__lead-copy {
+    position: relative;
+    flex: 1;
+    padding: 0.75rem 0.875rem;
+    border: 1px solid var(--line);
+    border-radius: 4px 12px 12px 12px;
+  }
+  .hp__lead-name {
+    margin-bottom: 0.25rem;
+    font-weight: 500;
+  }
+  .hp__lead-name span {
+    margin-left: 0.25rem;
+    color: var(--ink-3);
+    font-size: 0.75rem;
+    font-weight: 400;
+  }
+  .hp__lead-text {
+    color: var(--ink-2);
+    line-height: 1.5;
+  }
+  .hp__lead-msg {
+    display: grid;
+  }
+  .hp__lead-msg > * {
+    grid-area: 1 / 1;
+  }
+  .hp__typing {
+    display: flex;
+    gap: 4px;
+    height: 1.3rem;
+    align-items: center;
+    opacity: 0;
+  }
+  .hp__typing i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--ink-4);
+    animation: hp-dot 0.9s ease-in-out infinite;
+  }
+  .hp__typing i:nth-child(2) {
+    animation-delay: 0.15s;
+  }
+  .hp__typing i:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+  .hp__float {
+    position: absolute;
+    left: -2rem;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem 0.75rem 0.75rem;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: var(--shadow-lg);
+  }
+  .hp__float-icon {
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 50%;
+    background: var(--ink);
+    color: #fff;
+  }
+  .hp__float-title {
+    display: block;
+    font-weight: 500;
+  }
+  .hp__float-meta {
+    display: block;
+    color: var(--ink-3);
+    font-size: 0.75rem;
+  }
+
+  /* Sequence */
+  :global(.js) .hp__step {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  .hp.is-playing .hp__step {
+    animation: hp-in 0.6s var(--ease) forwards;
+    animation-delay: calc(0.35s + var(--i) * 0.9s);
+  }
+  .hp.is-playing .hp__typed {
+    animation: hp-type 0.9s steps(40, end) 0.35s both;
+  }
+  .hp.is-playing .hp__typing {
+    animation: hp-typing 1.3s linear calc(0.35s + 3 * 0.9s + 0.3s) both;
+  }
+  .hp.is-playing .hp__lead-text {
+    animation: hp-in-fade 0.45s ease calc(0.35s + 3 * 0.9s + 1.6s) both;
+  }
+  .hp.is-playing .hp__float {
+    animation-delay: calc(0.35s + 3 * 0.9s + 2.2s);
+  }
+  .hp.is-done .hp__step {
+    opacity: 1;
+    transform: none;
+  }
+  @keyframes hp-in {
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes hp-type {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+  @keyframes hp-typing {
+    0%,
+    92% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes hp-in-fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes hp-dot {
+    0%,
+    80%,
+    100% {
+      opacity: 0.35;
+      transform: translateY(0);
+    }
+    40% {
+      opacity: 1;
+      transform: translateY(-2px);
+    }
+  }
+
+  @media (max-width: 991px) {
+    .hp {
+      margin-inline: auto;
+    }
+    .hp__float {
+      left: 1rem;
+    }
+  }
+  @media (max-width: 479px) {
+    .hp__gap {
+      flex-wrap: wrap;
+    }
+    .hp__gap-copy {
+      flex: 1 1 calc(100% - 3rem);
+    }
+    .hp__btn {
+      margin-left: 2.75rem;
+    }
+    .hp__float {
+      left: 0.5rem;
+      right: auto;
+    }
+  }
+</style>

@@ -1,0 +1,81 @@
+---
+import Grid from '../ui/Grid.astro';
+import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
+import HeroProduct from './HeroProduct.astro';
+import { newHref } from '../../../lib/design';
+---
+<section class="hh n-has-grid">
+  <Grid variant="right" />
+  <div class="n-container hh__inner">
+    <div class="hh__copy">
+      <p class="n-eyebrow" data-n-reveal>The Insights Operating System</p>
+      <h1 class="n-h1 hh__title" data-n-reveal style="--d:60ms">The expertise you want at the speed you need</h1>
+      <p class="n-lead hh__lead" data-n-reveal style="--d:120ms">
+        Built by researchers for researchers, Bounce helps you do more with less. Get consumer insights you can confidently defend,
+        delivered in days, so you spend more time actioning insights and less time acquiring them.
+      </p>
+      <ul role="list" class="hh__points" data-n-reveal style="--d:180ms">
+        <li><Icon name="search" size={18} /> Retrieve insights from your existing research instantly</li>
+        <li><Icon name="clock" size={18} /> Run new custom research in days</li>
+      </ul>
+      <div class="hh__actions" data-n-reveal style="--d:240ms">
+        <Button href={newHref('/contact')} size="lg">Book a demo</Button>
+        <Button href="#how-it-works" variant="secondary" size="lg">How it works</Button>
+      </div>
+    </div>
+    <div class="hh__visual">
+      <HeroProduct />
+    </div>
+  </div>
+</section>
+
+<style>
+  .hh {
+    padding-block: clamp(3rem, 1.5rem + 5vw, 6.5rem) clamp(3rem, 2rem + 3vw, 5rem);
+  }
+  .hh__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(2.5rem, 1rem + 4vw, 5rem);
+  }
+  .hh__title {
+    margin-top: 1.25rem;
+  }
+  .hh__lead {
+    max-width: 34rem;
+    margin-top: 1.5rem;
+  }
+  .hh__points {
+    display: grid;
+    gap: 0.625rem;
+    margin: 1.75rem 0 0;
+    color: var(--ink);
+    font-size: 0.9375rem;
+    font-weight: 500;
+  }
+  .hh__points li {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+  }
+  .hh__points :global(.n-icon) {
+    flex: none;
+    color: var(--pink);
+  }
+  .hh__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2.25rem;
+  }
+  @media (max-width: 991px) {
+    .hh__inner {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .hh__copy {
+      max-width: 40rem;
+    }
+  }
+</style>

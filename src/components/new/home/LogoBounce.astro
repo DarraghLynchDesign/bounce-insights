@@ -1,0 +1,274 @@
+---
+// Client logo marquee with the Bounce ball: the ball hops from logo to logo as each one reaches the centre,
+// and the logo it lands on comes into colour. Vanilla JS (no GSAP); static row with reduced motion.
+const logos = [
+  ['6a3494619c1be9130cd7f102_logo_coca-cola', 'Coca-Cola'],
+  ['6a349461eeb3143ca5ab9b95_logo_tiktok', 'TikTok'],
+  ['6a349461090fb3eb9097d9d9_logo_tesco', 'Tesco'],
+  ['6a3494619e312a69a7407208_logo_doordash', 'DoorDash'],
+  ['6a349461090fb3eb9097da03_logo_heineken', 'Heineken'],
+  ['6a34946136fe5f175034e226_logo_virgin', 'Virgin'],
+  ['6a349461b8470e3cc98d0caf_logo_ebay', 'eBay'],
+  ['6a34946143a40205c9624252_logo_unilever', 'Unilever'],
+  ['6a3494617f19ea8c03c3d584_logo_m-s', 'M&S'],
+  ['6a34946103a76dcc65eebcd5_logo_diageo', 'Diageo'],
+  ['6a3494613786087800d4be0d_logo_perrigo', 'Perrigo'],
+  ['6a3494614340b50bc70469c7_logo_pernod-ricard', 'Pernod Ricard'],
+];
+interface Props { label?: string }
+const { label = 'Trusted by insight teams at the world’s leading brands' } = Astro.props;
+---
+<section class="lb" aria-label="Clients">
+  <p class="lb__label">{label}</p>
+  <div class="lb__stage" data-lb>
+    <div class="lb__track">
+      <ul role="list" class="lb__list">
+        {logos.map(([file, name]) => (
+          <li class="lb__item">
+            <img src={`/assets/img/${file}-400w.webp`} alt={name} width="400" height="200" loading="lazy" decoding="async" />
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="lb__ball-wrap" aria-hidden="true">
+      <span class="lb__shadow"></span>
+      <span class="lb__ball"></span>
+    </div>
+  </div>
+</section>
+
+<script>
+  const stage = document.querySelector<HTMLElement>('[data-lb]');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (stage && !reduce.matches) {
+    const track = stage.querySelector<HTMLElement>('.lb__track')!;
+    const list = stage.querySelector<HTMLElement>('.lb__list')!;
+    const ballWrap = stage.querySelector<HTMLElement>('.lb__ball-wrap')!;
+    const ball = stage.querySelector<HTMLElement>('.lb__ball')!;
+    const shadow = stage.querySelector<HTMLElement>('.lb__shadow')!;
+    const SPEED = 58; // px per second
+    const HOP = 0.62; // hop height as a share of the pitch (capped below)
+
+    let items: HTMLElement[] = [];
+    let pitch = 0;
+    let itemW = 0;
+    let loopW = 0;
+    let centre = 0;
+    let hop = 40;
+    let offset = 0;
+    let last = 0;
+    let lastK = -1;
+    let running = false;
+    let visible = false;
+
+    function measure() {
+      track.querySelectorAll('.lb__list.is-clone').forEach((c) => c.remove());
+      const first = list.children[0] as HTMLElement;
+      const second = list.children[1] as HTMLElement;
+      itemW = first.offsetWidth;
+      pitch = second.offsetLeft - first.offsetLeft;
+      loopW = pitch * list.children.length;
+      centre = stage!.clientWidth / 2;
+      hop = Math.min(52, pitch * HOP);
+      // enough copies to cover the stage plus one loop
+      const copies = Math.ceil((stage!.clientWidth + loopW) / loopW);
+      for (let i = 0; i < copies; i++) {
+        const clone = list.cloneNode(true) as HTMLElement;
+        clone.classList.add('is-clone');
+        clone.setAttribute('aria-hidden', 'true');
+        clone.querySelectorAll('img').forEach((img) => (img.alt = ''));
+        track.appendChild(clone);
+      }
+      items = Array.from(track.querySelectorAll<HTMLElement>('.lb__item'));
+      ballWrap.style.left = `${centre}px`;
+      stage!.classList.add('is-ready');
+    }
+
+    function frame(now: number) {
+      if (!running) return;
+      const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
+      last = now;
+      offset = (offset - SPEED * dt) % loopW;
+      track.style.transform = `translate3d(${offset}px,0,0)`;
+
+      // Which logo is under the centre, and how far through the hop to the next one we are
+      const u = (centre - offset - itemW / 2) / pitch;
+      const k = Math.floor(u);
+      const phase = u - k; // 0 = landing on logo k, 1 = landing on logo k+1
+      const height = 4 * phase * (1 - phase); // 0..1
+      const impact = Math.max(0, 1 - Math.min(phase, 1 - phase) / 0.08);
+      const sx = 1 + 0.28 * impact;
+      const sy = 1 - 0.24 * impact + 0.06 * height * (1 - impact);
+      ball.style.transform = `translate3d(-50%, ${-height * hop}px, 0) scale(${sx}, ${sy})`;
+      shadow.style.transform = `translateX(-50%) scale(${1 - 0.55 * height})`;
+      shadow.style.opacity = String(0.5 - 0.38 * height);
+
+      if (k !== lastK) {
+        lastK = k;
+        const idx = ((k % items.length) + items.length) % items.length;
+        const hit = items[idx];
+        hit?.classList.remove('is-hit');
+        void hit?.offsetWidth; // restart the dip animation
+        hit?.classList.add('is-hit', 'is-lit');
+      }
+      // logos fade back to grey once they have scrolled away
+      for (const item of items) {
+        if (!item.classList.contains('is-lit')) continue;
+        const x = item.offsetLeft + offset + itemW / 2;
+        if (x < centre - pitch * 3.2) item.classList.remove('is-lit', 'is-hit');
+      }
+      requestAnimationFrame(frame);
+    }
+
+    const start = () => {
+      if (running || !visible || document.hidden) return;
+      running = true;
+      last = 0;
+      requestAnimationFrame(frame);
+    };
+    const stop = () => (running = false);
+
+    measure();
+    new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      visible ? start() : stop();
+    }).observe(stage);
+    document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+    let t: number;
+    window.addEventListener('resize', () => {
+      clearTimeout(t);
+      t = window.setTimeout(() => {
+        stop();
+        measure();
+        start();
+      }, 150);
+    });
+  }
+</script>
+
+<style>
+  .lb {
+    padding-block: clamp(2.5rem, 1.75rem + 2vw, 3.5rem) clamp(2rem, 1.5rem + 2vw, 3rem);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .lb__label {
+    margin-bottom: 1.25rem;
+    color: var(--ink-3);
+    font-size: var(--fs-xs);
+    font-weight: 500;
+    text-align: center;
+  }
+  .lb__stage {
+    --item-w: 8.5rem;
+    --item-h: 4.25rem;
+    --gap: 3rem;
+    position: relative;
+    height: calc(var(--item-h) + 3.75rem);
+    padding-top: 3.75rem;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  }
+  .lb__track {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+  }
+  .lb__list {
+    display: flex;
+    gap: var(--gap);
+    margin: 0;
+    padding-right: var(--gap);
+  }
+  .lb__item {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: var(--item-w);
+    height: var(--item-h);
+  }
+  .lb__item img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: grayscale(1);
+    opacity: 0.42;
+    transition: filter 0.35s ease, opacity 0.35s ease;
+  }
+  .lb__item:global(.is-lit) img {
+    filter: none;
+    opacity: 1;
+  }
+  .lb__item:global(.is-hit) img {
+    animation: lb-dip 0.32s var(--ease);
+  }
+  @keyframes lb-dip {
+    35% {
+      transform: translateY(2px);
+    }
+  }
+  .lb__ball-wrap {
+    position: absolute;
+    top: 3.75rem;
+    left: 50%;
+    width: 0;
+    height: 1rem;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    /* sits on the logo row's visual top edge */
+    transform: translateY(calc(var(--item-h) * 0.24 - 0.75rem));
+  }
+  .lb__stage:global(.is-ready) .lb__ball-wrap {
+    opacity: 1;
+  }
+  .lb__ball {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 50%;
+    background: var(--pink);
+    box-shadow: inset -1.5px -2px 0 rgba(17, 17, 16, 0.12);
+    transform-origin: 50% 100%;
+    will-change: transform;
+  }
+  .lb__shadow {
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    width: 0.9rem;
+    height: 0.2rem;
+    border-radius: 50%;
+    background: rgba(17, 17, 16, 0.35);
+    filter: blur(1px);
+    transform: translateX(-50%);
+  }
+  @media (max-width: 767px) {
+    .lb__stage {
+      --item-w: 6.5rem;
+      --item-h: 3.5rem;
+      --gap: 2rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lb__stage {
+      height: auto;
+      padding-top: 0;
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+    .lb__track {
+      width: auto;
+    }
+    .lb__list {
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 0 var(--gutter);
+    }
+    .lb__ball-wrap {
+      display: none;
+    }
+  }
+</style>

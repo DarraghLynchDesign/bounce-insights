@@ -1,0 +1,50 @@
+---
+// Redesign preview of the case study template. Compare with /case-studies/<slug> via the header switcher.
+import NewLayout from '../../../layouts/NewLayout.astro';
+import CaseHero from '../../../components/new/case-study/CaseHero.astro';
+import CaseBody from '../../../components/new/case-study/CaseBody.astro';
+import MoreCases from '../../../components/new/case-study/MoreCases.astro';
+import FinalCta from '../../../components/new/shared/FinalCta.astro';
+import { getCaseStudies } from '../../../lib/cms';
+import { absolute, breadcrumbLd, organizationLd } from '../../../lib/seo';
+import type { CaseStudy } from '../../../lib/types';
+
+export async function getStaticPaths() {
+  const studies = await getCaseStudies();
+  return studies.map((study) => ({ params: { slug: study.slug }, props: { study, others: studies.filter((s) => s.slug !== study.slug) } }));
+}
+
+const { study, others } = Astro.props as { study: CaseStudy; others: CaseStudy[] };
+const path = `/case-studies/${study.slug}`;
+const title = study.seo?.title || `${study.client.name} Case Study | Bounce Insights`;
+const description = study.seo?.description || study.excerpt;
+const seo = {
+  title,
+  description,
+  ogTitle: study.seo?.ogTitle,
+  ogImage: study.seo?.ogImage?.url || study.heroImage?.url,
+  jsonLd: [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: study.heading.replace(/\n/g, ' '),
+      description,
+      about: { '@type': 'Organization', name: study.client.name },
+      articleSection: 'Case Studies',
+      image: study.heroImage ? [absolute(study.heroImage.url)] : undefined,
+      datePublished: study.publishedAt,
+      dateModified: study.updatedAt ?? study.publishedAt,
+      author: organizationLd,
+      publisher: organizationLd,
+      mainEntityOfPage: absolute(path),
+    },
+    breadcrumbLd([{ name: 'Clients', path: '/clients' }, { name: study.client.name, path }]),
+  ],
+};
+---
+<NewLayout seo={seo}>
+  <CaseHero study={study} />
+  <CaseBody study={study} />
+  <MoreCases studies={others} />
+  <FinalCta />
+</NewLayout>

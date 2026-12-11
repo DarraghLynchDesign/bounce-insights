@@ -1,0 +1,381 @@
+---
+// New-design header: logo, main links (business questions menu), design switcher, primary CTA.
+import { getCollection } from 'astro:content';
+import DesignSwitcher from '../../global/DesignSwitcher.astro';
+import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
+import { NEW_PREFIX, newHref, toCurrentPath } from '../../../lib/design';
+
+const areaOrder = ['innovation', 'advertising', 'shopper', 'brand'];
+const areas = (await getCollection('business-areas', (e) => !e.data.draft))
+  .map((e) => e.data)
+  .sort((a, b) => areaOrder.indexOf(a.slug) - areaOrder.indexOf(b.slug));
+const questions = (await getCollection('business-questions', (e) => !e.data.draft)).map((e) => e.data).slice(0, 3);
+
+const path = toCurrentPath(Astro.url.pathname);
+const links = [
+  { href: '/why-choose-bounce', label: 'Why Bounce' },
+  { href: '/clients', label: 'Clients' },
+  { href: '/about-us', label: 'About' },
+];
+const isCurrent = (href: string) => path === href || path.startsWith(href + '/');
+---
+<header class="nn" data-nn>
+  <div class="nn__bar n-container">
+    <a href={NEW_PREFIX} class="nn__logo" aria-label="Bounce Insights home">
+      <img src="/assets/wf/661ec0e12e8cd7d447aaad95_Bounce-Insights-Logo.svg" alt="Bounce Insights" width="98" height="32" />
+    </a>
+
+    <nav class="nn__links" aria-label="Main">
+      <div class="nn__dd" data-nn-dd>
+        <button type="button" class="nn__link nn__link--btn" aria-expanded="false" aria-controls="nn-bq">
+          Business questions <Icon name="chevron-down" size={16} />
+        </button>
+        <div class="nn__panel" id="nn-bq">
+          <div class="nn__panel-inner">
+            <div class="nn__panel-col">
+              <p class="nn__panel-title">By business area</p>
+              <ul role="list" class="nn__areas">
+                {areas.map((a) => (
+                  <li>
+                    <a href={newHref(`/business-questions/${a.slug}`)} class="nn__area">
+                      <span class="nn__area-icon">{a.iconSvg && <Fragment set:html={a.iconSvg} />}</span>
+                      <span>
+                        <span class="nn__area-name">{a.name}</span>
+                        <span class="nn__area-desc">{a.shortDescription}</span>
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div class="nn__panel-col nn__panel-col--soft">
+              <p class="nn__panel-title">I want to know…</p>
+              <ul role="list" class="nn__questions">
+                {questions.map((q) => (
+                  <li><a href={newHref(`/business-question/${q.slug}`)} class="nn__question">{q.name}<Icon name="arrow-right" size={16} /></a></li>
+                ))}
+              </ul>
+              <a href={newHref('/business-questions')} class="n-link nn__all">All business questions <Icon name="arrow-right" size={16} /></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      {links.map((l) => (
+        <a href={newHref(l.href)} class="nn__link" aria-current={isCurrent(l.href) ? 'page' : undefined}>{l.label}</a>
+      ))}
+    </nav>
+
+    <div class="nn__actions">
+      <DesignSwitcher context="new" />
+      <Button href={newHref('/contact')} size="sm" class="nn__cta">Book a demo</Button>
+      <button type="button" class="nn__burger" aria-expanded="false" aria-controls="nn-mobile" aria-label="Menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="nn__mobile" id="nn-mobile">
+    <div class="n-container nn__mobile-inner">
+      <p class="nn__panel-title">Business questions</p>
+      <ul role="list" class="nn__mobile-list">
+        {areas.map((a) => <li><a href={newHref(`/business-questions/${a.slug}`)}>{a.name}</a></li>)}
+        <li><a href={newHref('/business-questions')}>All business questions</a></li>
+      </ul>
+      <ul role="list" class="nn__mobile-list nn__mobile-list--main">
+        {links.map((l) => <li><a href={newHref(l.href)}>{l.label}</a></li>)}
+        <li><a href={newHref('/contact')}>Contact</a></li>
+      </ul>
+      <Button href={newHref('/contact')} size="lg" class="n-btn--block">Book a demo</Button>
+    </div>
+  </div>
+</header>
+
+<style>
+  .nn {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.82);
+    -webkit-backdrop-filter: saturate(1.6) blur(14px);
+    backdrop-filter: saturate(1.6) blur(14px);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.25s ease, background-color 0.25s ease;
+  }
+  .nn.is-scrolled,
+  .nn.is-open {
+    border-bottom-color: var(--line);
+    background: rgba(255, 255, 255, 0.94);
+  }
+  .nn__bar {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    height: var(--nav-h);
+  }
+  .nn__logo {
+    display: block;
+    flex: none;
+  }
+  .nn__logo img {
+    width: 98px;
+    height: auto;
+  }
+  .nn__links {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin-right: auto;
+  }
+  .nn__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    height: 2.25rem;
+    padding: 0 0.75rem;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: var(--ink-2);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.2s ease, background-color 0.2s ease;
+  }
+  .nn__link:hover,
+  .nn__link[aria-expanded='true'] {
+    color: var(--ink);
+    background: var(--bg-muted);
+  }
+  .nn__link[aria-current='page'] {
+    color: var(--ink);
+  }
+  .nn__link :global(.n-icon) {
+    transition: transform 0.2s ease;
+  }
+  .nn__link[aria-expanded='true'] :global(.n-icon) {
+    transform: rotate(180deg);
+  }
+  .nn__actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  /* Business questions menu */
+  .nn__dd {
+    position: relative;
+  }
+  .nn__panel {
+    position: absolute;
+    top: calc(100% + 0.75rem);
+    left: -0.75rem;
+    width: min(46rem, calc(100vw - 2rem));
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    transition: opacity 0.2s ease, transform 0.25s var(--ease), visibility 0s linear 0.25s;
+  }
+  .nn__dd.is-open .nn__panel {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: opacity 0.2s ease, transform 0.25s var(--ease), visibility 0s;
+  }
+  .nn__panel::before {
+    content: '';
+    position: absolute;
+    inset: -0.75rem 0 auto;
+    height: 0.75rem;
+  }
+  .nn__panel-inner {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    background: #fff;
+    box-shadow: var(--shadow-lg);
+  }
+  .nn__panel-col {
+    padding: 1.25rem;
+  }
+  .nn__panel-col--soft {
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-soft);
+    border-left: 1px solid var(--line);
+  }
+  .nn__panel-title {
+    margin: 0 0 0.75rem 0.5rem;
+    color: var(--ink-3);
+    font-size: var(--fs-xs);
+    font-weight: 500;
+  }
+  .nn__areas {
+    display: grid;
+    gap: 0.125rem;
+    margin: 0;
+  }
+  .nn__area {
+    display: flex;
+    gap: 0.875rem;
+    padding: 0.625rem 0.5rem;
+    border-radius: var(--r);
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+  }
+  .nn__area:hover {
+    background: var(--bg-soft);
+  }
+  .nn__area-icon {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    flex: none;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    color: var(--ink);
+  }
+  .nn__area-icon :global(svg) {
+    width: 1.05rem;
+    height: 1.05rem;
+  }
+  .nn__area-name {
+    display: block;
+    font-size: 0.9375rem;
+    font-weight: 500;
+  }
+  .nn__area-desc {
+    display: block;
+    margin-top: 0.125rem;
+    color: var(--ink-3);
+    font-size: var(--fs-xs);
+    line-height: 1.4;
+  }
+  .nn__questions {
+    display: grid;
+    gap: 0.25rem;
+    margin: 0 0 1rem;
+  }
+  .nn__question {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 0.625rem 0.5rem;
+    border-radius: var(--r);
+    color: var(--ink);
+    font-size: 0.9375rem;
+    line-height: 1.35;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+  }
+  .nn__question :global(.n-icon) {
+    flex: none;
+    margin-top: 0.1rem;
+    color: var(--ink-4);
+    transition: transform 0.2s var(--ease), color 0.2s ease;
+  }
+  .nn__question:hover {
+    background: #fff;
+  }
+  .nn__question:hover :global(.n-icon) {
+    color: var(--ink);
+    transform: translateX(2px);
+  }
+  .nn__all {
+    margin: auto 0 0.25rem 0.5rem;
+    font-size: var(--fs-sm);
+  }
+
+  /* Mobile */
+  .nn__burger {
+    display: none;
+    position: relative;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    background: #fff;
+    cursor: pointer;
+  }
+  .nn__burger span {
+    position: absolute;
+    left: 50%;
+    width: 1rem;
+    height: 1.5px;
+    margin-left: -0.5rem;
+    background: var(--ink);
+    transition: transform 0.25s var(--ease);
+  }
+  .nn__burger span:first-child {
+    top: calc(50% - 3.5px);
+  }
+  .nn__burger span:last-child {
+    top: calc(50% + 2.5px);
+  }
+  .nn.is-open .nn__burger span:first-child {
+    transform: translateY(3px) rotate(45deg);
+  }
+  .nn.is-open .nn__burger span:last-child {
+    transform: translateY(-3px) rotate(-45deg);
+  }
+  .nn__mobile {
+    display: none;
+  }
+
+  @media (max-width: 991px) {
+    .nn__links,
+    .nn__cta {
+      display: none;
+    }
+    .nn__burger {
+      display: block;
+    }
+    .nn__actions {
+      margin-left: auto;
+    }
+    .nn__mobile {
+      position: fixed;
+      inset: var(--nav-h) 0 0;
+      display: block;
+      overflow-y: auto;
+      background: #fff;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-8px);
+      transition: opacity 0.2s ease, transform 0.25s var(--ease), visibility 0s linear 0.25s;
+    }
+    .nn.is-open .nn__mobile {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+      transition: opacity 0.2s ease, transform 0.25s var(--ease), visibility 0s;
+    }
+    .nn__mobile-inner {
+      padding-block: 1.5rem 2.5rem;
+    }
+    .nn__mobile-inner .nn__panel-title {
+      margin-left: 0;
+    }
+    .nn__mobile-list {
+      margin: 0 0 1.75rem;
+      border-top: 1px solid var(--line);
+    }
+    .nn__mobile-list a {
+      display: block;
+      padding: 0.875rem 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 1.0625rem;
+      font-weight: 500;
+      text-decoration: none;
+    }
+    .nn__mobile-list--main a {
+      font-size: 1.375rem;
+      letter-spacing: -0.015em;
+    }
+  }
+</style>

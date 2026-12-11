@@ -1,0 +1,305 @@
+---
+import Icon from '../ui/Icon.astro';
+import { newHref } from '../../../lib/design';
+
+interface Props { eyebrow?: string; title?: string; lead?: string }
+const {
+  eyebrow = 'Customers',
+  title = 'Trusted by insight, brand and marketing leaders',
+  lead = 'From global drinks brands to Ireland’s favourite grocers, teams use Bounce to get answers they can stand behind.',
+} = Astro.props;
+
+const quotes = [
+  {
+    logo: '/assets/wf/68b1c7a025b10eb92520324f_coca-cola.svg',
+    client: 'Coca-Cola HBC',
+    headline: 'Bounce is any Insights Manager’s dream come true',
+    body: 'Agility, speed and great support from the team. They pair technological and consultancy expertise in an excellent end to end service. The platform is really user friendly and the turnover time is impressive, giving fast paced organisations a ready to use tool to answer strategic questions and capture market dynamics.',
+    name: 'Richard Harten',
+    role: 'Category Insights Manager, Coca-Cola HBC Ireland',
+  },
+  {
+    logo: '/assets/wf/662781ecf29826246e8b117c_Diageo.svg',
+    client: 'Diageo',
+    headline: 'Working with Bounce means we have direct access to consumers when we need it',
+    body: 'Since the beginning of our relationship with Bounce the team have been extremely helpful and responsive. They are very collaborative partners and are always willing to enhance the Dashboard to our specific needs. Working with Bounce means we have direct access to consumers when we need it and as a result the insights we’ve garnered from Bounce have been extremely valuable to our brands and to our organisation.',
+    name: 'Brónagh O’Donovan',
+    role: 'Consumer & Shopping Planning Manager, Diageo Ireland',
+  },
+  {
+    logo: '/assets/wf/68b1ccfdefb78f8acd50eda4_kerry_2.svg',
+    client: 'Kerry Group',
+    headline: 'The team at Bounce are fantastic: incredibly responsive, smart, and genuinely collaborative.',
+    body: 'Their platform is quick, intuitive, and easy to navigate, making it simple to extract meaningful insight that drives better, faster decision-making. A brilliant partner for agile, consumer-led research.',
+    name: 'David Deeley',
+    role: 'Senior Insights Manager, Kerry Group',
+  },
+  {
+    logo: '/assets/wf/662781ec8b5fbbdf10786f69_Pernod-Ricard.svg',
+    client: 'Pernod Ricard',
+    headline: 'Bounce Insights is a critical insight driving platform for us.',
+    body: "The Bounce platform is flexible, easy to use and gives us access to an extremely robust panel of our consumers. We've used it for research both large scale and small, and it has proved to be a capable tool in steering quality decisions within our business. The team at Bounce are knowledgeable, responsive and extremely easy to work with. I would highly recommend Bounce to any company large or small looking for an insights and market research solution.",
+    name: 'Oskar Persson',
+    role: 'Head of Brands, Pernod Ricard',
+  },
+  {
+    logo: '/assets/wf/66278285f58b07af69729e46_Marks-and-Spencer.svg',
+    client: 'M&S',
+    headline: 'We have worked with Bounce from their early days.',
+    body: 'They designed their platform specifically for Insights, and it has evolved and developed with the needs of Insight professionals at its heart. The platform is flexible, easy to use, and integrates excellent AI capabilities within it. Data comes through very quickly, and the platform enables analysis incredibly quickly and efficiently. The team at Bounce are hugely responsive and professional, always looking to do more to help our team at M&S.',
+    name: 'Paul Burditt',
+    role: 'Consumer Insight Manager, M&S',
+  },
+  {
+    logo: '/assets/wf/68b1cd249509d338b6670e35_tropicana_2.svg',
+    client: 'Tropicana',
+    headline: 'The team’s agility and speed of actioning feedback is unparalleled.',
+    body: 'The platform is constantly improving and becoming more and more user friendly. I also would like to call out the client service team for their excellent service, I have worked with a number of people on the team and they are always on hand to answer questions, take feedback and providing best in class solutions for our business issues. Looking forward to continuing our partnership!',
+    name: 'Seoin Talbot',
+    role: 'Category Lead, Tropicana',
+  },
+];
+---
+<section class="tm n-section" aria-labelledby="tm-title">
+  <div class="n-container">
+    <div class="n-section-head n-section-head--split">
+      <div class="tm__head">
+        <p class="n-eyebrow">{eyebrow}</p>
+        <h2 class="n-h2" id="tm-title">{title}</h2>
+      </div>
+      <p class="n-lead n-muted">{lead}</p>
+    </div>
+
+    <figure class="tm__feature" data-n-reveal>
+      <div class="tm__media">
+        <img
+          src="/assets/img/6af3da509d4ebef7d02917bf_heineken-cs-e671-1536w.webp"
+          alt="Mary McMahon of Heineken Ireland and Charlie Butler of Bounce Insights at Quirk's Dallas 2026"
+          width="1536"
+          height="1024"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <div class="tm__feature-body">
+        <img class="tm__feature-logo" src="/assets/img/6a349461090fb3eb9097da03_logo_heineken-720w.webp" alt="Heineken" height="36" loading="lazy" />
+        <blockquote class="tm__feature-quote">
+          <p class="tm__feature-headline">“That’s one of the reasons we really value Bounce. The agility and speed.”</p>
+          <p class="tm__feature-text">
+            I put a research request into the team a couple of weeks ago <mark class="n-mark">on a Thursday and by Monday, I had the full report</mark>,
+            accessible on the dashboard. So I knew, on Monday, I was getting it, and I was able to carve out time in my diary to absorb it and look
+            at the insights from my brand’s perspective.
+          </p>
+        </blockquote>
+        <figcaption class="tm__feature-foot">
+          <span><strong>Mary McMahon</strong>Head of Insights, Media and Innovation, Heineken Ireland</span>
+          <a class="n-link" href={newHref('/case-studies/heineken')}>Read case study <Icon name="arrow-right" size={16} /></a>
+        </figcaption>
+      </div>
+    </figure>
+
+    <ul class="tm__list" role="list">
+      {quotes.map((q, i) => (
+        <li class="tm__card" data-n-reveal style={`--d:${(i % 3) * 70}ms`}>
+          <figure>
+            <img class="tm__logo" src={q.logo} alt={q.client} height="28" loading="lazy" decoding="async" />
+            <blockquote>
+              <p class="tm__headline">“{q.headline}”</p>
+              <details class="tm__more">
+                <summary>Read full quote <Icon name="chevron-down" size={14} /></summary>
+                <p>{q.body}</p>
+              </details>
+            </blockquote>
+            <figcaption class="tm__who">
+              <strong>{q.name}</strong>
+              <span>{q.role}</span>
+            </figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .tm__head {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .tm__feature {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    margin: 0 0 1.25rem;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--r-xl);
+    background: #fff;
+  }
+  .tm__media {
+    position: relative;
+    min-height: 24rem;
+    background: var(--bg-muted);
+  }
+  .tm__media img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 40%;
+  }
+  .tm__feature-body {
+    display: grid;
+    align-content: space-between;
+    gap: 2rem;
+    padding: clamp(1.5rem, 1rem + 2vw, 3rem);
+  }
+  .tm__feature-logo {
+    width: auto;
+    height: 2.75rem;
+    margin-left: -0.25rem;
+  }
+  .tm__feature-quote {
+    display: grid;
+    gap: 1.25rem;
+    margin: 0;
+  }
+  .tm__feature-headline {
+    font-size: clamp(1.5rem, 1.15rem + 1.2vw, 2.25rem);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+  .tm__feature-text {
+    color: var(--ink-2);
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+  .tm__feature-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+    font-size: var(--fs-sm);
+  }
+  .tm__feature-foot span {
+    display: grid;
+    color: var(--ink-3);
+  }
+  .tm__feature-foot strong {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .tm__list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin: 0;
+  }
+  .tm__card figure {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 1.5rem;
+    height: 100%;
+    margin: 0;
+    padding: 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: var(--r-xl);
+    background: #fff;
+  }
+  .tm__logo {
+    width: auto;
+    max-width: 7.5rem;
+    height: 1.75rem;
+    object-fit: contain;
+    object-position: left center;
+  }
+  .tm__card blockquote {
+    display: grid;
+    align-content: start;
+    gap: 0.75rem;
+    margin: 0;
+  }
+  .tm__headline {
+    font-size: 1.125rem;
+    font-weight: 500;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+  }
+  .tm__more summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    color: var(--ink-3);
+    font-size: var(--fs-xs);
+    font-weight: 500;
+    list-style: none;
+    cursor: pointer;
+  }
+  .tm__more summary::-webkit-details-marker {
+    display: none;
+  }
+  .tm__more summary:hover {
+    color: var(--ink);
+  }
+  .tm__more[open] summary :global(.n-icon) {
+    rotate: 180deg;
+  }
+  .tm__more p {
+    margin-top: 0.75rem;
+    color: var(--ink-2);
+    font-size: var(--fs-sm);
+    line-height: 1.6;
+  }
+  .tm__who {
+    display: grid;
+    gap: 0.125rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+    font-size: var(--fs-xs);
+  }
+  .tm__who strong {
+    font-size: var(--fs-sm);
+    font-weight: 500;
+  }
+  .tm__who span {
+    color: var(--ink-3);
+  }
+
+  @media (max-width: 991px) {
+    .tm__feature {
+      grid-template-columns: 1fr;
+    }
+    .tm__media {
+      min-height: 0;
+      aspect-ratio: 4 / 3;
+    }
+    .tm__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 767px) {
+    .tm__list {
+      display: flex;
+      gap: 0.75rem;
+      margin-inline: calc(var(--gutter) * -1);
+      padding: 0 var(--gutter) 0.5rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: var(--gutter);
+      scrollbar-width: none;
+    }
+    .tm__list::-webkit-scrollbar {
+      display: none;
+    }
+    .tm__card {
+      flex: 0 0 82%;
+      scroll-snap-align: start;
+    }
+  }
+</style>

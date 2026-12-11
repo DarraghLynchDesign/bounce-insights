@@ -1,0 +1,472 @@
+---
+// New case study body: one readable column with a sticky "On this page" list. The same blocks as the
+// current template (types.ts CsBlock), restyled: numbered challenges instead of pink-square icons, pull
+// quotes with a pink rule, and the grid background kept (quietly) on the "grid" sections.
+import type { CaseStudy, CsBlock } from '../../../lib/types';
+import { srcset } from '../../../lib/images';
+import { html as toHtml } from '../../../lib/cms';
+import { newHref } from '../../../lib/design';
+import Grid from '../ui/Grid.astro';
+import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
+import AvatarPill from '../ui/AvatarPill.astro';
+
+interface Props { study: CaseStudy }
+const { study } = Astro.props;
+
+const slugify = (s: string) =>
+  s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[’'".?:]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const ids = new Map<string, string>();
+const used = new Set<string>();
+for (const section of study.sections)
+  for (const b of section.blocks)
+    if (b._type === 'csLabel') {
+      let id = slugify(b.text) || 'section';
+      while (used.has(id)) id += '-2';
+      used.add(id);
+      ids.set(b._key, id);
+    }
+const toc = study.sections.flatMap((s) => s.blocks.flatMap((b) => (b._type === 'csLabel' ? [{ id: ids.get(b._key)!, text: b.text }] : [])));
+const pad = (n: string | number) => String(n).padStart(2, '0');
+const cleanAttribution = (s: string) => s.replace(/\s*(said|shared)?\s*:\s*$/i, '').trim();
+type Block = CsBlock;
+---
+<div class="cb-wrap">
+  <div class="n-container cb">
+    <aside class="cb__aside">
+      <div class="cb__sticky">
+        {toc.length > 1 && (
+          <nav class="cb__toc" aria-label="On this page" data-cb-toc>
+            <p class="cb__toc-title">On this page</p>
+            <ol role="list">
+              {toc.map((t) => <li><a href={`#${t.id}`}>{t.text}</a></li>)}
+            </ol>
+          </nav>
+        )}
+        <div class="cb__aside-cta">
+          <AvatarPill label="Research team" tone="ink" />
+          <p>Want results like {study.client.name}'s? Talk to the team behind them.</p>
+          <Button href={newHref('/contact')} size="sm">Book a demo</Button>
+        </div>
+      </div>
+    </aside>
+
+    <article class="cb__article">
+      {study.sections.map((section) => (
+        <section class:list={['cb__section', `cb__section--${section.style}`]}>
+          {section.style === 'grid' && (
+            <div class="cb__band" aria-hidden="true"><Grid variant="full" soft interactive={false} /></div>
+          )}
+          {section.blocks.map((b: Block) =>
+            b._type === 'csLabel' ? (
+              <h2 class:list={['cb__h2', b.spaced && 'is-spaced']} id={ids.get(b._key)}>{b.text}</h2>
+            ) : b._type === 'csText' ? (
+              <div class="cb__prose" set:html={toHtml(b)} />
+            ) : b._type === 'csStoryHeading' ? (
+              <h3 class="cb__story"><span>{pad(b.number)}</span>{b.text}</h3>
+            ) : b._type === 'csChallenges' ? (
+              <ol class="cb__challenges" role="list">
+                {b.items.map((it, i) => (
+                  <li>
+                    <span class="cb__ch-num">{pad(i + 1)}</span>
+                    <div class="cb__ch-body">
+                      <h3>{it.title}</h3>
+                      {it.text && <p class="cb__ch-text" set:html={it.text} />}
+                      {it.quote && <blockquote class="cb__ch-quote"><p set:html={`“${it.quote}”`} /></blockquote>}
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            ) : b._type === 'csQuote' ? (
+              <figure class="cb__quote">
+                {b.intro && <p class="cb__quote-intro">{b.intro}</p>}
+                <blockquote>
+                  <p set:html={`“${toHtml(b, true)}”`} />
+                </blockquote>
+                {b.attribution && !b.intro && <figcaption>{cleanAttribution(b.attribution)}</figcaption>}
+              </figure>
+            ) : b._type === 'csFigure' ? (
+              b.image && (
+                <figure class="cb__figure">
+                  <img src={b.image.url} srcset={srcset(b.image.url)} sizes="(max-width: 991px) 100vw, 760px" loading="lazy" alt={b.image.alt ?? ''} />
+                </figure>
+              )
+            ) : b._type === 'csEmbed' ? (
+              <div class="cb__embed" data-embed-src={b.url} data-embed-title={b.title ?? 'LinkedIn post'}>
+                <div class="cb__embed-card">
+                  <span class="cb__embed-icon"><Icon name="linkedin" size={20} /></span>
+                  <div>
+                    <p class="cb__embed-title">{b.title ?? 'LinkedIn post'}</p>
+                    <p class="cb__embed-note">Loads content from LinkedIn.</p>
+                  </div>
+                  <button type="button" class="n-btn n-btn--secondary n-btn--sm">View post</button>
+                </div>
+              </div>
+            ) : b._type === 'csCta' ? (
+              <div class="cb__cta">
+                <div>
+                  <p class="cb__cta-title">The expertise you want at the speed you need</p>
+                  <p class="cb__cta-text">Get consumer insights you can confidently defend, delivered in days.</p>
+                </div>
+                <Button href={newHref('/contact')}>Book a demo</Button>
+              </div>
+            ) : null,
+          )}
+        </section>
+      ))}
+    </article>
+  </div>
+</div>
+
+<style>
+  .cb-wrap {
+    overflow-x: clip;
+  }
+  .cb {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 47.5rem);
+    justify-content: space-between;
+    gap: 4rem;
+  }
+  .cb__aside {
+    padding-top: clamp(3rem, 2rem + 3vw, 5rem);
+  }
+  .cb__sticky {
+    position: sticky;
+    top: calc(var(--nav-h) + 2rem);
+    display: grid;
+    gap: 2rem;
+  }
+  .cb__toc-title {
+    margin-bottom: 0.75rem;
+    color: var(--ink-3);
+    font-size: var(--fs-xs);
+    font-weight: 500;
+  }
+  .cb__toc ol {
+    display: grid;
+    margin: 0;
+    border-left: 1px solid var(--line);
+  }
+  .cb__toc a {
+    display: block;
+    margin-left: -1px;
+    padding: 0.4rem 0 0.4rem 1rem;
+    border-left: 1px solid transparent;
+    color: var(--ink-3);
+    font-size: var(--fs-sm);
+    line-height: 1.35;
+    text-decoration: none;
+    transition:
+      color 0.2s var(--ease),
+      border-color 0.2s var(--ease);
+  }
+  .cb__toc a:hover {
+    color: var(--ink);
+  }
+  .cb__toc a[aria-current='true'] {
+    border-left-color: var(--pink);
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .cb__aside-cta {
+    display: grid;
+    justify-items: start;
+    gap: 0.875rem;
+    padding: 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    background: #fff;
+  }
+  .cb__aside-cta p {
+    color: var(--ink-2);
+    font-size: var(--fs-sm);
+    line-height: 1.5;
+  }
+
+  .cb__article {
+    min-width: 0;
+  }
+  .cb__section {
+    position: relative;
+    display: grid;
+    gap: 1.5rem;
+    padding-block: clamp(3rem, 2rem + 3vw, 5rem);
+  }
+  .cb__section + .cb__section--panel {
+    border-top: 1px solid var(--line);
+  }
+  .cb__band {
+    position: absolute;
+    inset: 0 -100vw;
+    z-index: -1;
+    border-block: 1px solid var(--line);
+    background: var(--bg-soft);
+  }
+  .cb__h2 {
+    scroll-margin-top: calc(var(--nav-h) + 1.5rem);
+    font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.5rem);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+  }
+  .cb__h2.is-spaced,
+  .cb__section > * + .cb__h2 {
+    margin-top: 2rem;
+  }
+  .cb__prose {
+    display: grid;
+    gap: 1.125rem;
+    color: var(--ink-2);
+    font-size: 1.0625rem;
+    line-height: 1.7;
+  }
+  .cb__prose :global(p),
+  .cb__prose :global(li) {
+    color: var(--ink-2);
+    font-size: 1.0625rem;
+    line-height: 1.7;
+  }
+  .cb__prose :global(strong) {
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .cb__prose :global(a) {
+    color: var(--ink);
+    text-decoration-color: var(--pink);
+    text-underline-offset: 3px;
+  }
+  .cb__prose :global(ul),
+  .cb__prose :global(ol) {
+    display: grid;
+    gap: 0.5rem;
+    padding-left: 1.25rem;
+  }
+  .cb__story {
+    display: flex;
+    align-items: baseline;
+    gap: 0.875rem;
+    margin-top: 1.5rem;
+    font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+  }
+  .cb__story span {
+    flex: none;
+    color: var(--pink-text);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .cb__challenges {
+    display: grid;
+    margin: 0.5rem 0 0;
+    border-top: 1px solid var(--ink);
+  }
+  .cb__challenges li {
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1fr);
+    gap: 1rem;
+    padding: 1.75rem 0;
+    border-bottom: 1px solid var(--line-strong);
+  }
+  .cb__ch-num {
+    color: var(--pink-text);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.6;
+  }
+  .cb__ch-body {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .cb__ch-body h3 {
+    font-size: 1.25rem;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+  .cb__ch-text {
+    color: var(--ink-2);
+    line-height: 1.65;
+  }
+  .cb__ch-quote {
+    margin: 0;
+    padding-left: 1rem;
+    border-left: 2px solid var(--line-strong);
+  }
+  .cb__ch-quote p {
+    color: var(--ink-2);
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  .cb__quote {
+    display: grid;
+    gap: 1rem;
+    margin: 1rem 0;
+    padding: 0.25rem 0 0.25rem clamp(1.25rem, 0.75rem + 1.5vw, 2rem);
+    border-left: 2px solid var(--pink);
+  }
+  .cb__quote-intro {
+    color: var(--ink-3);
+    font-size: var(--fs-sm);
+  }
+  .cb__quote blockquote {
+    margin: 0;
+  }
+  .cb__quote blockquote p {
+    font-size: clamp(1.25rem, 1.1rem + 0.55vw, 1.625rem);
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: -0.015em;
+  }
+  .cb__quote :global(.cs-highlight) {
+    padding: 0.05em 0.15em;
+    border-radius: 4px;
+    background: var(--pink-soft);
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+  .cb__quote figcaption {
+    color: var(--ink-3);
+    font-size: var(--fs-sm);
+  }
+
+  .cb__figure {
+    margin: 1rem 0;
+    overflow: hidden;
+    border-radius: var(--r-xl);
+    background: var(--bg-muted);
+  }
+  .cb__figure img {
+    width: 100%;
+    height: auto;
+  }
+
+  .cb__embed-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    background: #fff;
+  }
+  .cb__embed-card > div {
+    flex: 1;
+    min-width: 0;
+  }
+  .cb__embed-icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: var(--r);
+    background: var(--bg-muted);
+  }
+  .cb__embed-title {
+    font-weight: 500;
+    line-height: 1.35;
+  }
+  .cb__embed-note {
+    color: var(--ink-3);
+    font-size: var(--fs-xs);
+  }
+  .cb__embed :global(iframe) {
+    display: block;
+    width: 100%;
+    height: 780px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    background: #fff;
+  }
+
+  .cb__cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem 2rem;
+    margin-top: 1rem;
+    padding: clamp(1.5rem, 1rem + 1.5vw, 2.25rem);
+    border-radius: var(--r-xl);
+    background: var(--ink);
+    color: #fff;
+  }
+  .cb__cta-title {
+    font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+    font-weight: 500;
+    letter-spacing: -0.015em;
+  }
+  .cb__cta-text {
+    margin-top: 0.25rem;
+    color: rgba(255, 255, 255, 0.68);
+    font-size: var(--fs-sm);
+  }
+  .cb__cta :global(.n-btn--primary) {
+    background: #fff;
+    color: var(--ink);
+  }
+
+  @media (max-width: 991px) {
+    .cb {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+    }
+    .cb__aside {
+      display: none;
+    }
+  }
+  @media (max-width: 600px) {
+    .cb__challenges li {
+      grid-template-columns: 1fr;
+      gap: 0.5rem;
+    }
+    .cb__embed-card {
+      flex-wrap: wrap;
+    }
+    .cb__embed :global(iframe) {
+      height: 860px;
+    }
+  }
+</style>
+
+<script>
+  // Click-to-load LinkedIn post (the embed pulls a lot of media, so only on request).
+  document.querySelectorAll<HTMLElement>('.cb__embed').forEach((el) => {
+    el.querySelector('button')?.addEventListener('click', () => {
+      const iframe = document.createElement('iframe');
+      iframe.src = el.dataset.embedSrc!;
+      iframe.title = el.dataset.embedTitle ?? 'LinkedIn post';
+      iframe.setAttribute('allowfullscreen', '');
+      el.replaceChildren(iframe);
+    });
+  });
+
+  // Highlight the section you're reading in "On this page".
+  const toc = document.querySelector<HTMLElement>('[data-cb-toc]');
+  if (toc) {
+    const links = new Map([...toc.querySelectorAll<HTMLAnchorElement>('a')].map((a) => [a.hash.slice(1), a]));
+    const heads = [...links.keys()].map((id) => document.getElementById(id)).filter((h): h is HTMLElement => !!h);
+    const set = (id: string) => links.forEach((a, k) => a.setAttribute('aria-current', String(k === id)));
+    const update = () => {
+      const line = window.innerHeight * 0.3;
+      let current = heads[0]?.id;
+      for (const h of heads) if (h.getBoundingClientRect().top <= line) current = h.id;
+      // At the very bottom the last heading may never reach the line: mark it anyway.
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) current = heads.at(-1)?.id ?? current;
+      if (current) set(current);
+    };
+    let raf = 0;
+    window.addEventListener('scroll', () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(update);
+    }, { passive: true });
+    update();
+  }
+</script>

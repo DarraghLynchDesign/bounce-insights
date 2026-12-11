@@ -1,0 +1,176 @@
+---
+import type { CaseStudy } from '../../../lib/types';
+import { srcset } from '../../../lib/images';
+import { newHref } from '../../../lib/design';
+import Grid from '../ui/Grid.astro';
+import Icon from '../ui/Icon.astro';
+import BrandMark from '../ui/BrandMark.astro';
+
+interface Props { study: CaseStudy }
+const { study } = Astro.props;
+const lines = study.heading.split('\n');
+// Some studies only have a 2024 share image (gradient blobs) as their hero: show a clean logo tile instead.
+const photo = study.heroImage && !/opengraph/i.test(study.heroImage.url) ? study.heroImage : null;
+---
+<section class="ch n-has-grid">
+  <Grid variant="top" soft interactive />
+  <div class="n-container ch__inner">
+    <div class="ch__copy">
+      <nav class="ch__crumbs" aria-label="Breadcrumb">
+        <a href={newHref('/clients')}>Clients</a>
+        <Icon name="arrow-right" size={12} />
+        <span aria-current="page">{study.client.name}</span>
+      </nav>
+      {study.client.logo && (
+        <img class="ch__logo" src={study.client.logo.url} alt={study.client.name} height="48" decoding="async" />
+      )}
+      <h1 class="ch__title">
+        {lines.map((l, i) => <>{i > 0 && <br class="ch__br" />}{i > 0 && ' '}{l}</>)}
+      </h1>
+      {study.meta?.length > 0 && (
+        <dl class="ch__meta">
+          {study.meta.map((m) => (
+            <div>
+              <dt>{m.label}</dt>
+              <dd>{m.value.split('\n').map((v) => v.replace(/,$/, '').trim()).join(', ')}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+    </div>
+    {photo ? (
+      <div class="ch__media">
+        <img src={photo.url} srcset={srcset(photo.url)} sizes="(max-width: 991px) 100vw, 40vw" fetchpriority="high" alt={photo.alt ?? ''} />
+      </div>
+    ) : (
+      <div class="ch__media ch__media--tile" aria-hidden="true">
+        <BrandMark name="bounce" class="ch__tile-mark" />
+        {study.client.logo && <img class="ch__tile-logo" src={study.client.logo.url} alt="" />}
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+  .ch {
+    position: relative;
+    padding-block: clamp(2.5rem, 1.5rem + 4vw, 5rem) clamp(3rem, 2rem + 3vw, 4.5rem);
+    border-bottom: 1px solid var(--line);
+    overflow: clip;
+  }
+  .ch__inner {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+    align-items: center;
+    gap: clamp(2rem, 1rem + 4vw, 5rem);
+  }
+  .ch__copy {
+    display: grid;
+    justify-items: start;
+    gap: 1.75rem;
+  }
+  .ch__crumbs {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--ink-3);
+    font-size: var(--fs-xs);
+    font-weight: 500;
+  }
+  .ch__crumbs a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .ch__crumbs a:hover {
+    color: var(--ink);
+  }
+  .ch__crumbs span {
+    color: var(--ink);
+  }
+  .ch__logo {
+    width: auto;
+    max-width: 12rem;
+    height: 3.25rem;
+    object-fit: contain;
+    object-position: left center;
+  }
+  .ch__title {
+    max-width: 18ch;
+    font-size: clamp(2.375rem, 1.5rem + 3.2vw, 4.25rem);
+    font-weight: 500;
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+  }
+  .ch__meta {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    gap: 1.5rem 2.5rem;
+    width: 100%;
+    margin: 0.5rem 0 0;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+  .ch__meta dt {
+    margin-bottom: 0.375rem;
+    color: var(--ink-3);
+    font-size: var(--fs-xs);
+    font-weight: 500;
+  }
+  .ch__meta dd {
+    margin: 0;
+    font-size: var(--fs-sm);
+    line-height: 1.5;
+  }
+  .ch__media {
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+    border-radius: var(--r-xl);
+    background: var(--bg-muted);
+    box-shadow: var(--shadow-lg);
+  }
+  .ch__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .ch__media--tile {
+    position: relative;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--line);
+    background: #fff;
+    box-shadow: var(--shadow);
+  }
+  .ch__media--tile .ch__tile-logo {
+    width: 55%;
+    height: 30%;
+    object-fit: contain;
+  }
+  .ch__media--tile :global(.ch__tile-mark) {
+    position: absolute;
+    right: 8%;
+    bottom: 6%;
+    width: 34%;
+    height: auto;
+  }
+  @media (max-width: 991px) {
+    .ch__inner {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .ch__media {
+      aspect-ratio: 4 / 3;
+    }
+    .ch__br {
+      display: none;
+    }
+  }
+  @media (max-width: 600px) {
+    .ch__meta {
+      grid-template-columns: 1fr 1fr;
+    }
+    .ch__meta div:last-child {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

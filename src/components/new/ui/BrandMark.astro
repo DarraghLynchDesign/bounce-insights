@@ -1,0 +1,85 @@
+---
+// New Bounce brand elements: flat, geometric marks drawn in ink + one pink accent. They replace the
+// 2024 gradient blobs/tubes. All derive from the ball: its path, its rhythm, what it lands on.
+//
+//   bounce  the ball's trajectory (the core mark)
+//   ripple  an insight landing: rings from a single point
+//   bars    survey results, one answer stands out
+//   loop    the Insights OS cycle (know -> gaps -> fill -> feed)
+//   dots    a panel of respondents, a cluster in pink
+//   chat    the research team typing back
+export type BrandMarkName = 'bounce' | 'ripple' | 'bars' | 'loop' | 'dots' | 'chat';
+interface Props {
+  name: BrandMarkName;
+  /** Tile background the mark sits on (colours adapt) */
+  tone?: 'none' | 'soft' | 'ink' | 'pink';
+  class?: string;
+  label?: string;
+}
+const { name, tone = 'none', class: className, label } = Astro.props;
+const ink = tone === 'ink' || tone === 'pink' ? '#ffffff' : '#111110';
+const accent = tone === 'pink' ? '#111110' : '#e14ed2';
+const faint = tone === 'ink' ? 'rgba(255,255,255,.28)' : tone === 'pink' ? 'rgba(255,255,255,.45)' : 'rgba(17,17,16,.18)';
+const dots: { x: number; y: number; on: boolean }[] = [];
+if (name === 'dots') {
+  const cluster = new Set(['3,1', '4,1', '2,2', '3,2', '4,2', '3,3', '5,2']);
+  for (let r = 0; r < 6; r++) for (let c = 0; c < 6; c++) dots.push({ x: 45 + c * 30, y: 45 + r * 30, on: cluster.has(`${c},${r}`) });
+}
+---
+<svg
+  class:list={['n-mark-svg', `n-mark-svg--${name}`, className]}
+  viewBox="0 0 240 240"
+  fill="none"
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : 'true'}
+>
+  {name === 'bounce' && (
+    <g>
+      <path d="M22 182H220" stroke={faint} stroke-width="2" stroke-linecap="round" />
+      <path d="M26 182Q70 -54 114 182Q144 52 174 182Q192 116 208 182" stroke={ink} stroke-width="3" stroke-linecap="round" stroke-dasharray="0.1 9" />
+      <ellipse cx="208" cy="185" rx="15" ry="3" fill={faint} />
+      <circle cx="208" cy="167" r="13" fill={accent} />
+    </g>
+  )}
+  {name === 'ripple' && (
+    <g stroke-linecap="round">
+      <path d="M44 132a64 64 0 0 1 64 64" stroke={ink} stroke-width="3" />
+      <path d="M44 92a104 104 0 0 1 104 104" stroke={ink} stroke-width="3" opacity=".7" />
+      <path d="M44 52a144 144 0 0 1 144 144" stroke={ink} stroke-width="3" opacity=".42" />
+      <path d="M44 12a184 184 0 0 1 184 184" stroke={ink} stroke-width="3" opacity=".2" />
+      <circle cx="44" cy="196" r="16" fill={accent} />
+    </g>
+  )}
+  {name === 'bars' && (
+    <g stroke-linecap="round" stroke-width="16">
+      <path d="M44 64H204" stroke={accent} />
+      <path d="M44 100H160" stroke={ink} />
+      <path d="M44 136H128" stroke={ink} opacity=".55" />
+      <path d="M44 172H92" stroke={ink} opacity=".3" />
+    </g>
+  )}
+  {name === 'loop' && (
+    <g stroke-width="3" stroke-linecap="round">
+      <path d="M131 46a76 76 0 0 1 63 63" stroke={accent} />
+      <path d="M194 131a76 76 0 0 1-63 63" stroke={ink} />
+      <path d="M109 194a76 76 0 0 1-63-63" stroke={ink} />
+      <path d="M46 109a76 76 0 0 1 63-63" stroke={ink} />
+      <path d="m186 101 8 8 8-8" stroke={accent} stroke-linejoin="round" />
+      <circle cx="120" cy="120" r="10" fill={accent} />
+    </g>
+  )}
+  {name === 'dots' && (
+    <g>
+      {dots.map((d) => <circle cx={d.x} cy={d.y} r={d.on ? 7 : 4.5} fill={d.on ? accent : faint} />)}
+    </g>
+  )}
+  {name === 'chat' && (
+    <g>
+      <path d="M50 62a16 16 0 0 1 16-16h108a16 16 0 0 1 16 16v76a16 16 0 0 1-16 16H104l-34 28v-28h-4a16 16 0 0 1-16-16z" stroke={ink} stroke-width="3" stroke-linejoin="round" />
+      <circle cx="90" cy="100" r="8" fill={faint} />
+      <circle cx="120" cy="100" r="8" fill={accent} />
+      <circle cx="150" cy="100" r="8" fill={faint} />
+    </g>
+  )}
+</svg>

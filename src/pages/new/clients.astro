@@ -1,0 +1,215 @@
+---
+// Redesign preview of /clients: client stories, testimonials and the team's values.
+import NewLayout from '../../layouts/NewLayout.astro';
+import Grid from '../../components/new/ui/Grid.astro';
+import Icon from '../../components/new/ui/Icon.astro';
+import Button from '../../components/new/ui/Button.astro';
+import BrandMark from '../../components/new/ui/BrandMark.astro';
+import LogoBounce from '../../components/new/home/LogoBounce.astro';
+import Testimonials from '../../components/new/home/Testimonials.astro';
+import FinalCta from '../../components/new/shared/FinalCta.astro';
+import { getCaseStudies } from '../../lib/cms';
+import { newHref } from '../../lib/design';
+import { srcset } from '../../lib/images';
+
+const seo = {
+  title: '100+ clients make better business decisions with Bounce',
+  description: 'We work with businesses who want to put their customers ate the heart of their business decisions',
+  ogTitle: '100+ clients make better business decisions with Bounce',
+  ogDescription: 'We work with businesses who want to put their customers ate the heart of their business decisions',
+};
+
+const studies = await getCaseStudies();
+const isPhoto = (url?: string) => !!url && !/opengraph/i.test(url);
+
+const values = [
+  {
+    title: 'Be Sound',
+    text: 'We do everything with kindness and compassion. We hire people that our team and clients love. Most importantly soundness equals reliability.',
+  },
+  {
+    title: 'Build Trust',
+    text: 'This is the foundation of the insights industry. This is an active behaviour and together with clients we consistently enhance our reputation every day.',
+  },
+  {
+    title: 'Be Relentless',
+    text: 'We move forward no matter what and identify solutions. There is a joyful intensity to how we work, because we care deeply.',
+  },
+  {
+    title: 'Be Bold',
+    text: 'We give ourselves permission to be ambitious and to thrive in a disruptive environment that rewards calculated risk taking.',
+  },
+];
+const teamPhoto = '/assets/img/6a9fd298983dc258ee8d4b7b_bounce-team-sep-2026-1600w.webp';
+---
+<NewLayout seo={seo}>
+  <section class="cl-hero n-has-grid">
+    <Grid variant="center" soft interactive />
+    <div class="n-container cl-hero__inner">
+      <p class="n-eyebrow">Clients</p>
+      <h1 class="n-h1 cl-hero__title">100+ clients make better business decisions with Bounce</h1>
+      <p class="n-lead">We work with global brands to solve business challenges every day.</p>
+      <div class="cl-hero__actions">
+        <Button href={newHref('/contact')} size="lg">Book a demo</Button>
+        <Button href="#stories" variant="secondary" size="lg" ball={false}>Read client stories</Button>
+      </div>
+    </div>
+  </section>
+
+  <LogoBounce />
+
+  <section id="stories" class="n-section cl-stories" aria-labelledby="stories-title">
+    <div class="n-container">
+      <div class="n-section-head">
+        <p class="n-eyebrow">Client stories</p>
+        <h2 class="n-h2" id="stories-title">Trusted by data‑driven companies</h2>
+      </div>
+      <ul class="cl-stories__list" role="list">
+        {studies.map((s) => (
+          <li>
+            <a class="cl-story" href={newHref(`/case-studies/${s.slug}`)}>
+              <span class:list={['cl-story__media', !isPhoto(s.heroImage?.url) && 'cl-story__media--logo']}>
+                {isPhoto(s.heroImage?.url) ? (
+                  <img src={s.heroImage!.url} srcset={srcset(s.heroImage!.url)} sizes="(max-width: 767px) 100vw, 33vw" alt="" loading="lazy" decoding="async" />
+                ) : (
+                  <>
+                    <BrandMark name="bounce" class="cl-story__mark" />
+                    {s.client.logo && <img class="cl-story__tile-logo" src={s.client.logo.url} alt="" loading="lazy" decoding="async" />}
+                  </>
+                )}
+              </span>
+              <span class="cl-story__body">
+                <span class="cl-story__client">
+                  {s.client.logo && isPhoto(s.heroImage?.url) && <img src={s.client.logo.url} alt="" loading="lazy" decoding="async" />}
+                  {s.client.name}
+                </span>
+                <span class="cl-story__heading">{s.heading.replace(/\n/g, ' ')}</span>
+                {s.excerpt && <span class="cl-story__excerpt">{s.excerpt}</span>}
+                <span class="cl-story__more">Read case study <Icon name="arrow-right" size={16} /></span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <Testimonials
+    eyebrow="Testimonials"
+    title="What do our clients think?"
+    lead="Read about what our clients love about working with Bounce, don't just take our word for it."
+  />
+
+  <section class="n-section n-section--soft cl-values" aria-labelledby="values-title">
+    <div class="n-container cl-values__inner">
+      <figure class="cl-values__media">
+        <img
+          src={teamPhoto}
+          srcset={srcset(teamPhoto)}
+          sizes="(max-width: 991px) 100vw, 45vw"
+          alt="The Bounce team on a company offsite in 2026"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>The Bounce team, 2026</figcaption>
+      </figure>
+      <div>
+        <p class="n-eyebrow">How we work</p>
+        <h2 class="n-h2 cl-values__title" id="values-title">Our values</h2>
+        <ol class="cl-values__list" role="list">
+          {values.map((v, i) => (
+            <li>
+              <span class="cl-values__num">{String(i + 1).padStart(2, '0')}</span>
+              <div>
+                <h3>{v.title}</h3>
+                <p>{v.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <FinalCta />
+</NewLayout>
+
+<style>
+  .cl-hero {
+    position: relative;
+    padding-block: clamp(3.5rem, 2rem + 6vw, 7.5rem) clamp(3rem, 2rem + 4vw, 5.5rem);
+    overflow: clip;
+  }
+  .cl-hero__inner {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    gap: 1.25rem;
+    max-width: calc(54rem + var(--gutter) * 2);
+  }
+  .cl-hero__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-top: 0.75rem; }
+
+  .cl-stories { padding-bottom: 0; }
+  .cl-stories__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+  .cl-story {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--r-xl);
+    background: #fff;
+    text-decoration: none;
+    transition: border-color 0.2s, box-shadow 0.3s var(--ease), transform 0.3s var(--ease);
+  }
+  .cl-story:hover { border-color: var(--line-strong); box-shadow: var(--shadow); transform: translateY(-2px); }
+  .cl-story__media { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; background: var(--bg-muted); }
+  .cl-story__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease); }
+  .cl-story:hover .cl-story__media img { transform: scale(1.03); }
+  .cl-story__media--logo { display: grid; place-items: center; background: var(--bg-soft); border-bottom: 1px solid var(--line); }
+  .cl-story__media--logo .cl-story__tile-logo { width: auto; height: auto; max-width: 45%; max-height: 32%; object-fit: contain; }
+  .cl-story:hover .cl-story__media--logo .cl-story__tile-logo { transform: none; }
+  .cl-story__media :global(.cl-story__mark) { position: absolute; top: 1rem; left: 1rem; width: 2rem; height: 2rem; }
+  .cl-story__body { display: grid; gap: 0.625rem; align-content: start; padding: 1.375rem 1.375rem 1.5rem; }
+  .cl-story__client { display: flex; align-items: center; gap: 0.625rem; font-size: var(--fs-xs); font-weight: 500; color: var(--ink-3); }
+  .cl-story__client img { height: 1.25rem; width: auto; max-width: 4.5rem; object-fit: contain; }
+  .cl-story__heading { font-size: var(--fs-h4); font-weight: 500; line-height: 1.25; letter-spacing: -0.015em; color: var(--ink); text-wrap: balance; }
+  .cl-story__excerpt {
+    font-size: var(--fs-sm);
+    color: var(--ink-2);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .cl-story__more { display: inline-flex; align-items: center; gap: 0.375rem; margin-top: 0.375rem; font-size: var(--fs-sm); font-weight: 500; color: var(--ink); }
+  .cl-story__more :global(svg) { transition: transform 0.25s var(--ease); }
+  .cl-story:hover .cl-story__more :global(svg) { transform: translateX(3px); }
+
+  .cl-values__inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2.5rem, 1rem + 5vw, 6rem); align-items: center; }
+  .cl-values__media { margin: 0; }
+  .cl-values__media img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-xl); }
+  .cl-values__media figcaption { margin-top: 0.75rem; font-size: var(--fs-xs); color: var(--ink-3); }
+  .cl-values__title { margin-top: 1rem; }
+  .cl-values__list { display: grid; margin-top: 2rem; border-top: 1px solid var(--line-strong); }
+  .cl-values__list li {
+    display: grid;
+    grid-template-columns: 2.75rem minmax(0, 1fr);
+    gap: 0.5rem;
+    padding-block: 1.25rem;
+    border-bottom: 1px solid var(--line-strong);
+  }
+  .cl-values__num { font-size: var(--fs-sm); font-weight: 500; color: var(--pink-text); font-variant-numeric: tabular-nums; padding-top: 0.125rem; }
+  .cl-values__list h3 { font-size: var(--fs-h4); font-weight: 500; letter-spacing: -0.01em; margin-bottom: 0.375rem; }
+  .cl-values__list p { font-size: var(--fs-sm); color: var(--ink-2); max-width: 34rem; }
+
+  @media (max-width: 991px) {
+    .cl-stories__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cl-values__inner { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 639px) {
+    .cl-stories__list { grid-template-columns: minmax(0, 1fr); }
+    .cl-story__media { aspect-ratio: 16 / 10; }
+  }
+</style>

@@ -1,0 +1,90 @@
+---
+import Icon from '../ui/Icon.astro';
+const badges = [
+  { src: '/assets/wf/6a2952717fedb3cd8e4aa370_trust-iso.svg', alt: 'ISO 27001 certified' },
+  { src: '/assets/wf/6a29527200715394b20b1423_trust-greenbook.svg', alt: 'Greenbook' },
+  { src: '/assets/wf/6a29527111b87316b4a6a9b3_trust-mrs.svg', alt: 'MRS Evidence Matters' },
+  { src: '/assets/wf/6a295271abe9830ac981f969_trust-insight-250.svg', alt: 'Insight 250' },
+];
+---
+<section class="tr" aria-labelledby="tr-title">
+  <div class="n-container tr__inner">
+    <div class="tr__copy">
+      <span class="tr__icon"><Icon name="shield" size={18} /></span>
+      <div>
+        <h2 class="tr__title" id="tr-title">You're in good hands</h2>
+        <p class="tr__text">
+          Bounce combines ISO 27001-certified information security with industry-recognised research expertise, so you can make confident
+          decisions backed by accurate insights.
+          <a class="n-link" href="https://trust.bounceinsights.com" target="_blank" rel="noopener">Trust centre <Icon name="arrow-up-right" size={14} /></a>
+        </p>
+      </div>
+    </div>
+    <ul class="tr__badges" role="list">
+      {badges.map((b) => (
+        <li><img src={b.src} alt={b.alt} height="56" loading="lazy" decoding="async" /></li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .tr__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 2rem 4rem;
+    padding-block: clamp(2rem, 1.5rem + 2vw, 3rem);
+    border-block: 1px solid var(--line);
+  }
+  .tr__copy {
+    display: flex;
+    gap: 1rem;
+    max-width: 38rem;
+  }
+  .tr__icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    color: var(--ink);
+  }
+  .tr__title {
+    margin-bottom: 0.375rem;
+    font-size: var(--fs-h4);
+    font-weight: 500;
+  }
+  .tr__text {
+    color: var(--ink-2);
+    font-size: var(--fs-sm);
+    line-height: 1.6;
+  }
+  .tr__text .n-link {
+    margin-left: 0.25rem;
+  }
+  .tr__badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.5rem 2.5rem;
+    margin: 0;
+  }
+  .tr__badges img {
+    width: auto;
+    height: 3.25rem;
+  }
+  @media (max-width: 991px) {
+    .tr__inner {
+      grid-template-columns: 1fr;
+    }
+    .tr__badges {
+      gap: 1.25rem 2rem;
+    }
+    .tr__badges img {
+      height: 2.75rem;
+    }
+  }
+</style>
