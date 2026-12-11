@@ -74,10 +74,10 @@ const benefits = [
   'Told when your brief could be tighter or your question should be reframed',
 ];
 ---
-<section class="cmp n-section n-section--soft" aria-labelledby="cmp-title" data-cmp>
+<section class="cmp n-section" aria-labelledby="cmp-title" data-cmp>
   <div class="n-container">
     <div class="n-section-head n-section-head--center">
-      <AvatarPill label="Insights Operating System" note="Tool + team" />
+      <AvatarPill label="Insights Operating System" />
       <h2 class="n-h2" id="cmp-title">The alternatives, and why use Bounce</h2>
       <p class="n-lead n-muted">Bounce combines the speed and cost of a tool with the expertise and flexibility of a team.</p>
     </div>
@@ -96,11 +96,7 @@ const benefits = [
             <td class="cmp__corner"></td>
             {cols.map((c) => (
               <th scope="col" class:list={['cmp__col', `cmp__col--${c.key}`]} data-col={c.key}>
-                {c.key === 'bounce' ? (
-                  <span class="cmp__brand"><span class="cmp__brand-ball"></span>Bounce</span>
-                ) : (
-                  c.name
-                )}
+                {c.key === 'bounce' ? <span class="cmp__brand"><span class="cmp__brand-ball"></span>Bounce</span> : c.name}
               </th>
             ))}
           </tr>
@@ -111,12 +107,14 @@ const benefits = [
               <th scope="row" class="cmp__row">{row.label}</th>
               {row.cells.map(([mark, text], i) => (
                 <td class:list={['cmp__cell', `cmp__col--${cols[i].key}`]} data-col={cols[i].key}>
-                  <span class:list={['cmp__mark', `cmp__mark--${mark}`]}>
-                    {mark === 'yes' && <Icon name="check" size={12} stroke={2.25} />}
-                    {mark === 'no' && <Icon name="x" size={12} stroke={2} />}
-                    <span class="visually-hidden">{markLabel[mark]}: </span>
+                  <span class="cmp__in">
+                    <span class:list={['cmp__mark', `cmp__mark--${mark}`]}>
+                      {mark === 'yes' && <Icon name="check" size={14} stroke={2} />}
+                      {mark === 'no' && <Icon name="x" size={13} stroke={1.75} />}
+                      <span class="visually-hidden">{markLabel[mark]}: </span>
+                    </span>
+                    <span class="cmp__text">{text}</span>
                   </span>
-                  <span class="cmp__text">{text}</span>
                 </td>
               ))}
             </tr>
@@ -129,7 +127,7 @@ const benefits = [
       <p class="cmp__get-title">With Bounce, you get:</p>
       <ul class="cmp__get-list" role="list">
         {benefits.map((b) => (
-          <li><span class="cmp__mark cmp__mark--yes"><Icon name="check" size={12} stroke={2.25} /></span>{b}</li>
+          <li><span class="cmp__mark cmp__mark--yes"><Icon name="check" size={14} stroke={2} /></span>{b}</li>
         ))}
       </ul>
     </div>
@@ -144,7 +142,6 @@ const benefits = [
     overflow-x: auto;
     margin-inline: calc(var(--gutter) * -1);
     padding-inline: var(--gutter);
-    padding-top: 0.75rem;
     -webkit-overflow-scrolling: touch;
   }
   .cmp__table {
@@ -160,90 +157,69 @@ const benefits = [
   }
   .cmp__table th,
   .cmp__table td {
-    padding: 1.125rem 1.25rem;
-    border-bottom: 1px solid var(--line-strong);
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--line);
     text-align: left;
     vertical-align: top;
+    line-height: 1.45;
   }
   .cmp__table thead th,
   .cmp__table thead td {
-    padding-block: 1rem;
-    border-bottom-color: var(--ink);
-    font-size: var(--fs-sm);
+    padding-block: 1.25rem 0.875rem;
+    color: var(--ink-3);
     font-weight: 500;
     vertical-align: bottom;
+  }
+  .cmp__table tbody tr:last-child > * {
+    border-bottom: 0;
   }
   .cmp__row {
     color: var(--ink);
     font-weight: 500;
   }
   .cmp__cell {
-    color: var(--ink-2);
+    color: var(--ink-3);
   }
-  .cmp__cell,
-  .cmp__get-list li {
-    line-height: 1.45;
-  }
-  .cmp__cell {
-    position: relative;
-    padding-left: 3rem !important;
-  }
-  .cmp__cell .cmp__mark {
-    position: absolute;
-    top: 1.15rem;
-    left: 1.25rem;
+  .cmp__in {
+    display: flex;
+    gap: 0.5rem;
   }
   .cmp__mark {
     display: inline-grid;
     flex: none;
     place-items: center;
-    width: 1.125rem;
-    height: 1.125rem;
-    border-radius: 50%;
+    width: 0.875rem;
+    height: 1.45em;
   }
   .cmp__mark--yes {
-    background: var(--ink);
-    color: #fff;
+    color: var(--ink);
   }
-  .cmp__mark--part {
-    border: 1.5px solid var(--ink-3);
-    background: linear-gradient(90deg, var(--ink-3) 50%, transparent 50%);
+  .cmp__mark--part::before {
+    content: '';
+    width: 0.625rem;
+    height: 1.5px;
+    border-radius: 1px;
+    background: var(--ink-4);
   }
   .cmp__mark--no {
-    border: 1px solid var(--line-strong);
     color: var(--ink-4);
   }
 
-  /* The Bounce column: a raised white panel with a pink cap */
+  /* The Bounce column: a faint pink tint, nothing more */
   .cmp__table .cmp__col--bounce {
-    background: #fff;
-    border-inline: 1px solid var(--pink-line);
+    background: var(--pink-soft);
+    border-bottom-color: var(--pink-line);
     color: var(--ink);
   }
   .cmp__table thead .cmp__col--bounce {
-    border-top: 1px solid var(--pink);
-    border-inline-color: var(--pink);
     border-radius: var(--r-lg) var(--r-lg) 0 0;
-    border-bottom-color: var(--pink);
-    background: var(--pink);
-    color: #fff;
-  }
-  .cmp__table thead .cmp__col--bounce .cmp__brand-ball {
-    background: #fff;
+    color: var(--ink);
   }
   .cmp__table tbody tr:last-child .cmp__col--bounce {
-    border-bottom: 1px solid var(--line);
     border-radius: 0 0 var(--r-lg) var(--r-lg);
   }
-  .cmp__table tbody tr:last-child th,
-  .cmp__table tbody tr:last-child td {
-    border-bottom-color: transparent;
-  }
-  .cmp__table tbody tr:last-child .cmp__col--bounce {
-    border-bottom-color: var(--pink-line);
-  }
   .cmp__col--bounce .cmp__mark--yes {
-    background: var(--pink);
+    color: var(--pink-text);
   }
   .cmp__col--bounce .cmp__text {
     font-weight: 500;
@@ -252,13 +228,13 @@ const benefits = [
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    font-size: var(--fs-h4);
+    font-size: 1.0625rem;
     font-weight: 600;
     letter-spacing: -0.01em;
   }
   .cmp__brand-ball {
-    width: 10px;
-    height: 10px;
+    width: 8px;
+    height: 8px;
     border-radius: 50%;
     background: var(--pink);
   }
@@ -269,8 +245,8 @@ const benefits = [
     align-items: start;
     gap: 1rem 1.25rem;
     margin-top: clamp(2rem, 1.5rem + 2vw, 3rem);
-    padding-top: clamp(1.5rem, 1rem + 1.5vw, 2rem);
-    border-top: 1px solid var(--line-strong);
+    padding: clamp(1.5rem, 1rem + 1.5vw, 2rem) 1.25rem 0;
+    border-top: 1px solid var(--line);
   }
   .cmp__get-title {
     font-weight: 500;
@@ -283,13 +259,13 @@ const benefits = [
   }
   .cmp__get-list li {
     display: flex;
-    gap: 0.75rem;
+    gap: 0.625rem;
     color: var(--ink-2);
     font-size: var(--fs-sm);
+    line-height: 1.45;
   }
-  .cmp__get-list .cmp__mark {
-    margin-top: 0.1rem;
-    background: var(--pink);
+  .cmp__get-list .cmp__mark--yes {
+    color: var(--pink-text);
   }
 
   /* Phones: compare Bounce with one alternative at a time */
@@ -345,18 +321,12 @@ const benefits = [
     .cmp__table td {
       padding: 0.875rem 0.75rem;
     }
-    .cmp__cell {
-      padding-left: 2rem !important;
-    }
-    .cmp__cell .cmp__mark {
-      top: 0.9rem;
-      left: 0.625rem;
-    }
     .cmp__brand {
       font-size: 1rem;
     }
     .cmp__get {
       grid-template-columns: 1fr;
+      padding-inline: 0;
     }
     .cmp__get-list {
       grid-template-columns: 1fr;

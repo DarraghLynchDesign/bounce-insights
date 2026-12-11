@@ -177,52 +177,44 @@ ul[role='list'], ol[role='list'] { list-style: none; padding: 0; }
 .n-eyebrow::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--pink); flex: none; }
 .n-eyebrow--plain::before { display: none; }
 
-/* 2. Avatar pill (used sparingly, core features only): pink pill with the team tucked behind it */
+/* 2. Avatar pill (used sparingly, core features only): a thin pink outline, grey label, and the team
+   beside it with fine grey rings. */
 .n-pill {
-  --pill-h: 1.75rem;
-  --av: 1.625rem;
+  --av: 1.5rem;
   display: inline-flex;
   align-items: center;
-  isolation: isolate;
+  gap: 0.375rem;
+  padding: 0.1875rem 0.1875rem 0.1875rem 0.75rem;
+  border: 1px solid var(--pink);
+  border-radius: 999px;
+  color: var(--ink-3);
 }
 .n-pill__label {
-  position: relative;
-  z-index: 5;
-  display: inline-flex;
-  align-items: center;
-  height: var(--pill-h);
-  padding: 0 0.8rem;
-  border-radius: 999px;
-  background: var(--pink);
-  color: #fff;
   font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  line-height: 1;
   text-transform: uppercase;
-  box-shadow: 0 0 0 2px #fff;
 }
-.n-pill--ink .n-pill__label { background: var(--ink); }
-.n-pill__faces { display: flex; margin-left: calc(var(--av) * -0.55); }
+.n-pill__faces { display: flex; }
 .n-pill__face {
   position: relative;
   width: var(--av);
   height: var(--av);
   border-radius: 50%;
   object-fit: cover;
-  box-shadow: 0 0 0 2px #fff;
+  box-shadow: 0 0 0 1px var(--line-strong);
   background: var(--bg-muted);
   transition: transform 0.35s var(--ease);
 }
-.n-pill__face + .n-pill__face { margin-left: calc(var(--av) * -0.42); }
+.n-pill__face + .n-pill__face { margin-left: calc(var(--av) * -0.3); }
 .n-pill__face:nth-child(1) { z-index: 4; }
 .n-pill__face:nth-child(2) { z-index: 3; }
 .n-pill__face:nth-child(3) { z-index: 2; }
 .n-pill__face:nth-child(4) { z-index: 1; }
-.n-pill:hover .n-pill__face:nth-child(1) { transform: translateX(3px); }
-.n-pill:hover .n-pill__face:nth-child(2) { transform: translateX(6px); }
-.n-pill:hover .n-pill__face:nth-child(3) { transform: translateX(9px); }
-.n-pill:hover .n-pill__face:nth-child(4) { transform: translateX(12px); }
-.n-pill__note { margin-left: 0.75rem; color: var(--ink-3); font-size: var(--fs-xs); font-weight: 500; }
+.n-pill:hover .n-pill__face:nth-child(2) { transform: translateX(2px); }
+.n-pill:hover .n-pill__face:nth-child(3) { transform: translateX(4px); }
+.n-pill:hover .n-pill__face:nth-child(4) { transform: translateX(6px); }
 
 /* ---------------- Grid background ---------------- */
 /* Hairline grid with small marks at the intersections; fades out at the edges. A second, pink-tinted

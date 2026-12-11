@@ -4,7 +4,6 @@
 // The people change on every page load (see the script below); the server render is the fallback.
 import Button from '../ui/Button.astro';
 import BrandMark, { type BrandMarkName } from '../ui/BrandMark.astro';
-import AvatarPill from '../ui/AvatarPill.astro';
 import { getAllPeople } from '../../../lib/new-design';
 import { newHref } from '../../../lib/design';
 
@@ -20,33 +19,24 @@ const {
 } = Astro.props;
 const [before, after] = title.split('{accent}');
 
-// Desktop (1024px+): 12 x 4 cells, the middle six columns left clear for the copy.
-// Tablets and phones: 10 x 7 cells, copy in columns 3-8, rows 2-6. Phones only see columns 3-8.
+// Desktop (1024px+): 12 x 3 cells, the middle six columns left clear for the copy.
+// Tablets and phones: 10 x 6 cells, copy in columns 3-8, rows 2-5. Phones only see columns 3-8.
 // c/r = desktop column/row, mc/mr = tablet/phone column/row (all 1-based).
 type Place = { c: number; r: number; mc: number; mr: number };
-type Tile = Place & ({ person: true } | { mark: BrandMarkName; tone: 'none' | 'blush' | 'ink' | 'pink' });
+type Tile = Place & ({ person: true } | { mark: BrandMarkName; tone: 'blush' | 'ink' | 'pink' });
 const tiles: Tile[] = [
   { c: 2, r: 1, mc: 3, mr: 1, person: true },
-  { c: 1, r: 2, mc: 5, mr: 1, mark: 'bounce', tone: 'blush' },
-  { c: 3, r: 2, mc: 7, mr: 1, person: true },
-  { c: 10, r: 1, mc: 9, mr: 1, mark: 'dots', tone: 'none' },
-  { c: 12, r: 1, mc: 10, mr: 3, person: true },
-  { c: 11, r: 2, mc: 4, mr: 7, person: true },
-  { c: 2, r: 3, mc: 6, mr: 7, mark: 'ripple', tone: 'pink' },
-  { c: 10, r: 3, mc: 1, mr: 2, mark: 'bars', tone: 'ink' },
-  { c: 12, r: 3, mc: 1, mr: 5, mark: 'chat', tone: 'blush' },
-  { c: 1, r: 4, mc: 8, mr: 7, person: true },
-  { c: 3, r: 4, mc: 9, mr: 6, mark: 'bounce', tone: 'ink' },
-  { c: 11, r: 4, mc: 10, mr: 7, mark: 'loop', tone: 'blush' },
-  { c: 12, r: 4, mc: 2, mr: 3, person: true },
+  { c: 1, r: 2, mc: 6, mr: 1, mark: 'bounce', tone: 'blush' },
+  { c: 3, r: 3, mc: 4, mr: 6, person: true },
+  { c: 10, r: 1, mc: 1, mr: 3, mark: 'bars', tone: 'ink' },
+  { c: 12, r: 1, mc: 10, mr: 2, person: true },
+  { c: 11, r: 2, mc: 7, mr: 6, mark: 'ripple', tone: 'pink' },
+  { c: 12, r: 3, mc: 10, mr: 5, person: true },
 ];
 
-// Faces in the pill stay fixed; everyone else can appear in the grid.
-const pillPeople = ['liz-corcoran', 'maire-mccarron', 'shane-minogue'];
-const pool = (await getAllPeople())
-  .filter((p) => !pillPeople.includes(p.slug))
-  .map(({ photo, firstName, role }) => ({ photo, firstName, role }));
-// Server render: the first few people; the script reshuffles on load.
+// Everyone on the team can appear; the script reshuffles on load.
+const pool = (await getAllPeople()).map(({ photo, firstName, role }) => ({ photo, firstName, role }));
+// Server render: the first few people.
 let next = 0;
 const poolJson = JSON.stringify(pool).replace(/</g, '\\u003c');
 ---
@@ -73,14 +63,12 @@ const poolJson = JSON.stringify(pool).replace(/</g, '\\u003c');
     })}
 
     <div class="fc__copy">
-      <AvatarPill label="Real researchers" people={pillPeople} note="Ready when you are" />
       <h2 class="fc__title" id="fc-title">
         {before}{after !== undefined && <span class="n-accent">{accent}</span>}{after}
       </h2>
       {text && <p class="n-lead n-muted fc__text">{text}</p>}
       <div class="fc__actions">
         <Button href={newHref('/contact')} size="lg">Book a demo</Button>
-        <Button href={newHref('/about-us')} variant="secondary" size="lg">Meet the team</Button>
       </div>
     </div>
   </div>
@@ -110,7 +98,7 @@ const poolJson = JSON.stringify(pool).replace(/</g, '\\u003c');
 <style>
   .fc {
     --cols: 12;
-    --rows: 4;
+    --rows: 3;
     --cell: clamp(5.25rem, calc((100vw - 3rem) / 12), 6.5rem);
     position: relative;
     overflow: clip;
@@ -206,7 +194,7 @@ const poolJson = JSON.stringify(pool).replace(/</g, '\\u003c');
 
   .fc__copy {
     grid-column: 4 / 10;
-    grid-row: 1 / 5;
+    grid-row: 1 / 4;
     position: relative;
     z-index: 1;
     display: grid;
@@ -235,11 +223,11 @@ const poolJson = JSON.stringify(pool).replace(/</g, '\\u003c');
     gap: 0.75rem;
   }
 
-  /* Tablets and phones: taller 10 x 7 board, copy in the middle */
+  /* Tablets and phones: taller 10 x 6 board, copy in the middle */
   @media (max-width: 1023px) {
     .fc {
       --cols: 10;
-      --rows: 7;
+      --rows: 6;
       --cell: 5rem;
     }
     .fc__tile {
@@ -248,7 +236,7 @@ const poolJson = JSON.stringify(pool).replace(/</g, '\\u003c');
     }
     .fc__copy {
       grid-column: 3 / 9;
-      grid-row: 2 / 7;
+      grid-row: 2 / 6;
     }
     .fc__title {
       font-size: clamp(2rem, 1.2rem + 2.6vw, 2.75rem);
@@ -270,9 +258,6 @@ const poolJson = JSON.stringify(pool).replace(/</g, '\\u003c');
     }
     .fc__title {
       font-size: 2.125rem;
-    }
-    .fc__actions :global(.n-btn--secondary) {
-      display: none;
     }
   }
 </style>

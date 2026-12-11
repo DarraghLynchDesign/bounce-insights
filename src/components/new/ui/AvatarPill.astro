@@ -1,22 +1,19 @@
 ---
-// Eyebrow pill with real team members tucked behind it. Use sparingly: core features only.
+// Eyebrow pill with real team members beside the label. Use sparingly: core features only.
 import { getPeople, RESEARCH_TEAM } from '../../../lib/new-design';
 interface Props {
   label: string;
   people?: string[];
-  tone?: 'pink' | 'ink';
-  note?: string;
   class?: string;
 }
-const { label, people = RESEARCH_TEAM.slice(0, 3), tone = 'pink', note, class: className } = Astro.props;
+const { label, people = RESEARCH_TEAM.slice(0, 3), class: className } = Astro.props;
 const faces = await getPeople(people);
 ---
-<span class:list={['n-pill', tone === 'ink' && 'n-pill--ink', className]}>
+<span class:list={['n-pill', className]}>
   <span class="n-pill__label">{label}</span>
   {faces.length > 0 && (
     <span class="n-pill__faces">
       {faces.map((p) => <img class="n-pill__face" src={p.avatar} alt={p.name} title={`${p.name}, ${p.role}`} width="64" height="64" loading="lazy" decoding="async" />)}
     </span>
   )}
-  {note && <span class="n-pill__note">{note}</span>}
 </span>

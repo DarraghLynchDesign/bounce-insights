@@ -9,7 +9,7 @@ const lead = step === 2 ? await getPerson('shane-minogue') : undefined;
 <div class="su" aria-hidden="true">
   {step === 0 && (
     <div class="su__win">
-      <div class="su__ask"><Icon name="search" size={15} /> How do shoppers feel about our new pack?</div>
+      <div class="su__q"><span class="su__q-mark" aria-hidden="true">Q</span><p>How do shoppers feel about our new pack?</p></div>
       <div class="su__answer">
         <p class="su__label"><Icon name="sparkle" size={13} /> Answer</p>
         <p>Shoppers rate the new pack as more premium<sup>1</sup>, but it's harder to spot on shelf<sup>2</sup>.</p>
@@ -83,15 +83,30 @@ const lead = step === 2 ? await getPerson('shane-minogue') : undefined;
     flex: none;
     color: var(--ink-3);
   }
-  .su__ask {
+  .su__q {
     display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    height: 2.5rem;
-    padding: 0 0.75rem;
-    border: 1px solid var(--line-strong);
-    border-radius: 10px;
+    align-items: flex-start;
+    gap: 0.625rem;
+    padding: 0.125rem 0.125rem 0;
+  }
+  .su__q-mark {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 1.375rem;
+    height: 1.375rem;
+    margin-top: 0.0625rem;
+    border-radius: 50%;
+    background: var(--ink);
+    color: #fff;
+    font-size: 0.6875rem;
+    font-weight: 600;
+  }
+  .su__q p {
+    color: var(--ink);
+    font-size: 0.9375rem;
     font-weight: 500;
+    line-height: 1.4;
   }
   .su__answer {
     padding: 0.75rem 0.875rem;

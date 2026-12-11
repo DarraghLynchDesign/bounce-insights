@@ -1,6 +1,14 @@
 ---
 // Global footer, ported from Webflow. Newsletter submissions are handled by src/scripts/forms.ts.
 import DesignSwitcher from './DesignSwitcher.astro';
+import { newHref } from '../../lib/design';
+
+interface Props {
+  /** 'new' keeps internal links inside the redesign preview (/new/*) where a page exists there. */
+  design?: 'current' | 'new';
+}
+const { design = 'current' } = Astro.props;
+const link = (href: string) => (design === 'new' ? newHref(href) : href);
 const year = new Date().getFullYear();
 ---
 <footer class="footer_component">
@@ -14,7 +22,7 @@ const year = new Date().getFullYear();
 <div class="divider-line-h is-light-pink">
 </div>
 <div class="footer-new_hero-link-wrapper">
-<a href="/contact" class="footer-new_hero-link w-inline-block">
+<a href={link("/contact")} class="footer-new_hero-link w-inline-block">
 <div class="footer-new_hero-link-text">Talk to a Bounce expert</div>
 <div class="icon-embed-footer-new_hero-link w-embed">
 <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 42 42" fill="none" preserveAspectRatio="xMidYMid meet" aria-hidden="true" role="img">
@@ -48,28 +56,28 @@ const year = new Date().getFullYear();
 <div class="w-layout-grid footer-new_col-2">
 <div id="w-node-e4305210-b4c2-c098-7e8f-b1828f9a9409-5157c8b7" class="footer_links-list">
 <div class="footer-new_links-group-heading">Business Insights</div>
-<a href="/insight/brand-positioning" class="footer-new_hero-2-link w-inline-block">
+<a href={link("/insight/brand-positioning")} class="footer-new_hero-2-link w-inline-block">
 <div class="footer-new_hero-2-text">Brand Positioning</div>
 </a>
-<a href="/insight/creative-testing" class="footer-new_hero-2-link w-inline-block">
+<a href={link("/insight/creative-testing")} class="footer-new_hero-2-link w-inline-block">
 <div class="footer-new_hero-2-text">Creative Testing</div>
 </a>
-<a href="/insight/price-testing" class="footer-new_hero-2-link w-inline-block">
+<a href={link("/insight/price-testing")} class="footer-new_hero-2-link w-inline-block">
 <div class="footer-new_hero-2-text">Price Testing</div>
 </a>
-<a href="/insight/brand-equity-tracking" class="footer-new_hero-2-link w-inline-block">
+<a href={link("/insight/brand-equity-tracking")} class="footer-new_hero-2-link w-inline-block">
 <div class="footer-new_hero-2-text">Brand Equity Tracking</div>
 </a>
-<a href="/insight/shopper-journey" class="footer-new_hero-2-link w-inline-block">
+<a href={link("/insight/shopper-journey")} class="footer-new_hero-2-link w-inline-block">
 <div class="footer-new_hero-2-text">Shopper Journey</div>
 </a>
-<a href="/insight/concept-testing" class="footer-new_hero-2-link w-inline-block">
+<a href={link("/insight/concept-testing")} class="footer-new_hero-2-link w-inline-block">
 <div class="footer-new_hero-2-text">Concept Testing</div>
 </a>
-<a href="/insight/packaging-testing" class="footer-new_hero-2-link w-inline-block">
+<a href={link("/insight/packaging-testing")} class="footer-new_hero-2-link w-inline-block">
 <div class="footer-new_hero-2-text">Packaging Testing</div>
 </a>
-<a href="/insight/ad-tracking" class="footer-new_hero-2-link w-inline-block">
+<a href={link("/insight/ad-tracking")} class="footer-new_hero-2-link w-inline-block">
 <div class="footer-new_hero-2-text">Ad Tracking</div>
 </a>
 </div>
@@ -79,43 +87,43 @@ const year = new Date().getFullYear();
 <div id="w-node-e4305210-b4c2-c098-7e8f-b1828f9a9425-5157c8b7" class="w-layout-grid footer-new_col-3">
 <div id="w-node-e4305210-b4c2-c098-7e8f-b1828f9a9426-5157c8b7" class="footer_links-list">
 <div class="footer-new_links-group-heading">Business Areas</div>
-<a href="/business-questions/innovation" class="footer-new_link w-inline-block">
+<a href={link("/business-questions/innovation")} class="footer-new_link w-inline-block">
 <div>Innovation</div>
 </a>
-<a href="/business-questions/advertising" class="footer-new_link w-inline-block">
+<a href={link("/business-questions/advertising")} class="footer-new_link w-inline-block">
 <div>Advertising</div>
 </a>
-<a href="/business-questions/shopper" class="footer-new_link w-inline-block">
+<a href={link("/business-questions/shopper")} class="footer-new_link w-inline-block">
 <div>Shopper</div>
 </a>
-<a href="/business-questions/brand" class="footer-new_link w-inline-block">
+<a href={link("/business-questions/brand")} class="footer-new_link w-inline-block">
 <div>Brand</div>
 </a>
 </div>
 <div class="footer_links-list">
 <div class="footer-new_links-group-heading">More</div>
-<a href="/about-us" class="footer-new_link w-inline-block">
+<a href={link("/about-us")} class="footer-new_link w-inline-block">
 <div>About Us</div>
 </a>
-<a href="/why-choose-bounce" class="footer-new_link w-inline-block">
+<a href={link("/why-choose-bounce")} class="footer-new_link w-inline-block">
 <div>Why Bounce</div>
 </a>
-<a href="/clients" class="footer-new_link w-inline-block">
+<a href={link("/clients")} class="footer-new_link w-inline-block">
 <div>Clients</div>
 </a>
 <a href="https://bounce-insights.jobs.personio.com/?enable-new-page=true" target="_blank" class="footer-new_link w-inline-block">
 <div>Careers</div>
 </a>
-<a href="/blog" class="footer-new_link w-inline-block">
+<a href={link("/blog")} class="footer-new_link w-inline-block">
 <div>Blog</div>
 </a>
-<a href="/guides" class="footer-new_link w-inline-block">
+<a href={link("/guides")} class="footer-new_link w-inline-block">
 <div>Guides</div>
 </a>
 <a href="https://trust.bounceinsights.com/" target="_blank" class="footer-new_link w-inline-block">
 <div>Security</div>
 </a>
-<a href="/app-support" class="footer-new_link w-inline-block">
+<a href={link("/app-support")} class="footer-new_link w-inline-block">
 <div>App Support</div>
 </a>
 </div>
@@ -1159,7 +1167,7 @@ const year = new Date().getFullYear();
 <div class="w-form-fail">
 <div>Oops! Something went wrong while submitting the form.</div>
 </div>
-<p class="text-color-secondary">By signing up, you agree to our <a href="/legal/client-privacy-policy" class="footer-new_newsletter-form-pp-link">Privacy Policy</a> and receive emails from Bounce Insights.</p>
+<p class="text-color-secondary">By signing up, you agree to our <a href={link("/legal/client-privacy-policy")} class="footer-new_newsletter-form-pp-link">Privacy Policy</a> and receive emails from Bounce Insights.</p>
 </div>
 <div class="w-embed w-script">
 </div>
