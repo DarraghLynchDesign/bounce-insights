@@ -137,3 +137,10 @@ html.w-mod-js [data-reveal].is-revealed {
 @media screen and (max-width: 991px) {
   .navbar_container > .ds-webflow { margin-left: auto; margin-right: 1rem; }
 }
+/* ...and in the middle of the footer's bottom bar */
+.footer-new_bottom-wrapper:has(> .ds-webflow-footer) { grid-template-columns: 1fr auto 1fr; align-items: center; }
+.footer-new_bottom-wrapper > .ds-webflow-footer { justify-self: center; }
+@media screen and (max-width: 767px) {
+  .footer-new_bottom-wrapper:has(> .ds-webflow-footer) { grid-template-columns: 1fr; }
+  .footer-new_bottom-wrapper > .ds-webflow-footer { justify-self: start; }
+}

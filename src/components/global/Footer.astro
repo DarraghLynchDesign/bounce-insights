@@ -1,5 +1,6 @@
 ---
 // Global footer, ported from Webflow. Newsletter submissions are handled by src/scripts/forms.ts.
+import DesignSwitcher from './DesignSwitcher.astro';
 const year = new Date().getFullYear();
 ---
 <footer class="footer_component">
@@ -1166,6 +1167,7 @@ const year = new Date().getFullYear();
 </div>
 <div class="footer-new_bottom-wrapper">
 <div id="w-node-e4305210-b4c2-c098-7e8f-b1828f9a9466-5157c8b7" class="footer_credit-text">© <span fs-hacks-element="year" class="footer_credit-year">{year}</span> Bounce Insights. All rights reserved.</div>
+<DesignSwitcher context="current" class="ds-webflow-footer" />
 <div id="w-node-e4305210-b4c2-c098-7e8f-b1828f9a946b-5157c8b7" class="footer_credit-trust-wrapper">
 <img src="/assets/wf/6a2952717fedb3cd8e4aa370_trust-iso.svg" loading="lazy" alt="ISO 27001 Badge">
 <div class="footer-new_trust-text-wrap">

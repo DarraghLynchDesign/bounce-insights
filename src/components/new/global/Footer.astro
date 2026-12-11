@@ -1,5 +1,6 @@
 ---
 // New-design footer: light, quiet, with the newsletter form (posts via scripts/forms.ts like the current site).
+import DesignSwitcher from '../../global/DesignSwitcher.astro';
 import { SITE } from '../../../lib/site';
 import { NEW_PREFIX, newHref } from '../../../lib/design';
 import Icon from '../ui/Icon.astro';
@@ -82,6 +83,7 @@ const year = new Date().getFullYear();
 
     <div class="nf__bottom">
       <p>© {year} Bounce Insights. All rights reserved.</p>
+      <DesignSwitcher context="new" />
       <div class="nf__bottom-links">
         <a href={newHref('/legal/privacy-policy')}>Privacy</a>
         <a href={newHref('/legal/terms-and-conditions')}>Terms</a>
