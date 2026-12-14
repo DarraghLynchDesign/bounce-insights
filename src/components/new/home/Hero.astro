@@ -3,6 +3,7 @@ import Grid from '../ui/Grid.astro';
 import Button from '../ui/Button.astro';
 import Icon from '../ui/Icon.astro';
 import HeroProduct from './HeroProduct.astro';
+import GradientShape from '../ui/GradientShape.astro';
 import { newHref } from '../../../lib/design';
 ---
 <section class="hh n-has-grid">
@@ -25,6 +26,7 @@ import { newHref } from '../../../lib/design';
       </div>
     </div>
     <div class="hh__visual">
+      <GradientShape name="loop" class="hh__shape" sizes="(max-width: 991px) 70vw, 26vw" eager />
       <HeroProduct />
     </div>
   </div>
@@ -33,6 +35,28 @@ import { newHref } from '../../../lib/design';
 <style>
   .hh {
     padding-block: clamp(3rem, 1.5rem + 5vw, 6.5rem) clamp(3rem, 2rem + 3vw, 5rem);
+    overflow-x: clip;
+  }
+  /* One 2024 gradient shape, peeking out from behind the product */
+  .hh__visual {
+    position: relative;
+  }
+  .hh__visual :global(.hh__shape) {
+    position: absolute;
+    z-index: 0;
+    top: -25%;
+    right: -27%;
+    width: min(78%, 27rem);
+    height: auto;
+    rotate: 8deg;
+    pointer-events: none;
+  }
+  .hh__visual :global(.hp) {
+    z-index: 1;
+  }
+  .hh__copy {
+    position: relative;
+    z-index: 2;
   }
   .hh__inner {
     display: grid;
@@ -73,6 +97,12 @@ import { newHref } from '../../../lib/design';
   @media (max-width: 991px) {
     .hh__inner {
       grid-template-columns: minmax(0, 1fr);
+    }
+    .hh__visual :global(.hh__shape) {
+      top: auto;
+      bottom: -4%;
+      right: -16%;
+      width: min(58%, 20rem);
     }
     .hh__copy {
       max-width: 40rem;

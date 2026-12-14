@@ -1,14 +1,18 @@
 ---
-// New Bounce brand elements: flat, geometric marks drawn in ink + one pink accent. They replace the
-// 2024 gradient blobs/tubes. All derive from the ball: its path, its rhythm, what it lands on.
+// Bounce brand marks, drawn as pencil sketches: graphite line work over one flat colour shape that sits
+// slightly off-register, like a print. Human, but sparse enough to sit in the clean modern layout.
 //
-//   bounce  the ball's trajectory (the core mark)
-//   ripple  an insight landing: rings from a single point
-//   bars    survey results, one answer stands out
-//   loop    the Insights OS cycle (know -> gaps -> fill -> feed)
-//   dots    a panel of respondents, a cluster in pink
-//   chat    the research team typing back
-export type BrandMarkName = 'bounce' | 'ripple' | 'bars' | 'loop' | 'dots' | 'chat';
+//   bounce  a ball mid-bounce, its path dotted behind it (the core mark)
+//   bars    survey results, with the answer that stands out circled by hand
+//   chat    the research team writing back
+//   arrow   a hand-drawn arrow, curving down then across (for leading from one line to the next)
+//
+// The lines are generated at build time with Rough.js. Fixed seeds mean every build draws the same
+// marks, and a small SVG filter adds graphite grain. No JavaScript ships to the browser.
+import rough from 'roughjs';
+import { uid } from '../../../lib/uid';
+
+export type BrandMarkName = 'bounce' | 'bars' | 'chat' | 'arrow';
 interface Props {
   name: BrandMarkName;
   /** Tile background the mark sits on (colours adapt) */
@@ -17,15 +21,107 @@ interface Props {
   label?: string;
 }
 const { name, tone = 'none', class: className, label } = Astro.props;
-const ink = tone === 'ink' || tone === 'pink' ? '#ffffff' : '#111110';
-const accent = tone === 'pink' ? '#111110' : '#e14ed2';
-const faint =
-  tone === 'ink' ? 'rgba(255,255,255,.28)' : tone === 'pink' ? 'rgba(255,255,255,.45)' : tone === 'blush' ? 'rgba(181,39,159,.28)' : 'rgba(17,17,16,.18)';
-const dots: { x: number; y: number; on: boolean }[] = [];
-if (name === 'dots') {
-  const cluster = new Set(['3,1', '4,1', '2,2', '3,2', '4,2', '3,3', '5,2']);
-  for (let r = 0; r < 6; r++) for (let c = 0; c < 6; c++) dots.push({ x: 45 + c * 30, y: 45 + r * 30, on: cluster.has(`${c},${r}`) });
+
+// line: the pencil. flat: the off-register colour shape.
+const TONES = {
+  none: { line: '#2a2a27', flat: '#e14ed2' },
+  soft: { line: '#2a2a27', flat: '#e14ed2' },
+  blush: { line: '#2a2a27', flat: '#e14ed2' },
+  ink: { line: '#f3f2ee', flat: '#e14ed2' },
+  pink: { line: '#111110', flat: '#ffffff' },
+} as const;
+const c = TONES[tone];
+
+type Weight = 'line' | 'fine' | 'hatch';
+type Stroke = { d: string; w: Weight; o: number; dash?: string; solid?: boolean };
+type Layer = { flat?: string; strokes: Stroke[] };
+const WIDTH: Record<Weight, number> = { line: 1.7, fine: 1.4, hatch: 1 };
+
+const gen = rough.generator();
+let seed = 1;
+const layers: Layer[] = [];
+let layer: Layer = { strokes: [] };
+const nextLayer = (flat?: string) => {
+  if (layer.strokes.length || layer.flat) layers.push(layer);
+  layer = { flat, strokes: [] };
+};
+type Opts = Parameters<typeof gen.path>[1];
+const opts = (o: Opts = {}): Opts => ({ seed: seed++, roughness: 0.9, bowing: 0.8, stroke: '#000', strokeWidth: 1, ...o });
+const add = (drawable: ReturnType<typeof gen.path>, w: Weight = 'line', o = 1, dash?: string) => {
+  for (const p of gen.toPaths(drawable)) {
+    if (p.stroke !== 'none') layer.strokes.push({ d: p.d, w, o, dash });
+    else if (p.fill && p.fill !== 'none') layer.strokes.push({ d: p.d, w, o, solid: true });
+  }
+};
+/** Hatching across the side of a circle facing (dx, dy), like pencil shading on a ball. */
+const shade = (cx: number, cy: number, r: number, dx: number, dy: number, from = 0.3, gap = 4.5, o = 0.55) => {
+  const len = Math.hypot(dx, dy);
+  const [ux, uy] = [dx / len, dy / len];
+  const [vx, vy] = [-uy, ux];
+  for (let t = r * from; t < r * 0.96; t += gap) {
+    const h = Math.sqrt(r * r - t * t) * 0.92;
+    const [mx, my] = [cx + ux * t, cy + uy * t];
+    add(gen.line(mx - vx * h, my - vy * h, mx + vx * h, my + vy * h, opts({ roughness: 0.6, disableMultiStroke: true })), 'hatch', o);
+  }
+};
+const roundRect = (x: number, y: number, w: number, h: number, r: number) =>
+  `M${x + r} ${y}H${x + w - r}Q${x + w} ${y} ${x + w} ${y + r}V${y + h - r}Q${x + w} ${y + h} ${x + w - r} ${y + h}H${x + r}Q${x} ${y + h} ${x} ${y + h - r}V${y + r}Q${x} ${y} ${x + r} ${y}Z`;
+const OFF = 'translate(5 4)'; // how far the colour sits off-register
+
+if (name === 'bounce') {
+  // Ground, in two strokes, and the ball's shadow on it
+  add(gen.line(14, 202, 138, 200, opts({ roughness: 1.2 })), 'line', 0.6);
+  add(gen.line(128, 201, 228, 202, opts({ roughness: 1.2 })), 'line', 0.6);
+  add(gen.ellipse(188, 204, 50, 8, opts({ stroke: 'none', fill: '#000', fillStyle: 'hachure', hachureGap: 3, hachureAngle: -20 })), 'hatch', 0.5);
+  // The path it took
+  add(gen.path('M16 200Q48 -36 80 200Q110 48 140 200Q152 150 162 128', opts({ roughness: 0.5, disableMultiStroke: true })), 'fine', 0.8, '5 8');
+  // The ball: colour first, pencil over it
+  nextLayer('M158 112a30 30 0 1 0 60 0a30 30 0 1 0 -60 0Z');
+  add(gen.circle(188, 112, 60, opts({ roughness: 0.8 })), 'line', 1);
+  shade(188, 112, 30, 1, 1.1, 0.25, 5);
+  add(gen.path('M171 96q7-8 17-9', opts({ roughness: 0.4, disableMultiStroke: true })), 'fine', 0.7);
 }
+
+if (name === 'bars') {
+  add(gen.line(36, 30, 36, 212, opts({ roughness: 0.8 })), 'line', 0.55);
+  const bars = [
+    { y: 152, w: 90 },
+    { y: 112, w: 120 },
+    { y: 192, w: 56 },
+  ];
+  for (const b of bars) {
+    add(gen.path(roundRect(46, b.y - 11, b.w, 22, 9), opts()), 'line', 0.85);
+    add(gen.rectangle(50, b.y - 8, b.w - 8, 16, opts({ stroke: 'none', fill: '#000', fillStyle: 'hachure', hachureGap: 4.5, hachureAngle: -50 })), 'hatch', 0.35);
+  }
+  // The answer that stands out, in colour, circled by hand
+  nextLayer(roundRect(46, 61, 156, 22, 9));
+  add(gen.path(roundRect(46, 61, 156, 22, 9), opts()), 'line', 1);
+  add(gen.ellipse(126, 73, 206, 50, opts({ roughness: 1.4, bowing: 2.5 })), 'fine', 0.85);
+}
+
+if (name === 'chat') {
+  // Their question
+  add(
+    gen.path('M46 36H150Q168 36 168 54V106Q168 124 150 124H80L52 148L56 124H46Q28 124 28 106V54Q28 36 46 36Z', opts({ roughness: 0.9 })),
+    'line',
+    0.85,
+  );
+  add(gen.line(48, 62, 148, 61, opts({ roughness: 0.7 })), 'fine', 0.45);
+  add(gen.line(48, 80, 134, 80, opts({ roughness: 0.7 })), 'fine', 0.45);
+  add(gen.line(48, 98, 104, 98, opts({ roughness: 0.7 })), 'fine', 0.45);
+  // The team typing back
+  const reply = 'M102 116H194Q212 116 212 134V176Q212 194 194 194H190L198 218L166 194H102Q84 194 84 176V134Q84 116 102 116Z';
+  nextLayer(reply);
+  add(gen.path(reply, opts({ roughness: 0.9 })), 'line', 1);
+  for (const x of [122, 148, 174]) add(gen.circle(x, 155, 10, opts({ fill: '#000', fillStyle: 'solid', roughness: 0.6 })), 'fine', 1);
+}
+if (name === 'arrow') {
+  add(gen.path('M58 20C50 104 70 168 188 190', opts({ roughness: 0.7, bowing: 1 })), 'line', 0.9);
+  add(gen.path('M154 158L190 190L150 214', opts({ roughness: 0.6 })), 'line', 0.9);
+}
+nextLayer();
+
+const fid = uid('pencil');
 ---
 <svg
   class:list={['n-mark-svg', `n-mark-svg--${name}`, className]}
@@ -35,52 +131,27 @@ if (name === 'dots') {
   aria-label={label}
   aria-hidden={label ? undefined : 'true'}
 >
-  {name === 'bounce' && (
-    <g>
-      <path d="M22 182H220" stroke={faint} stroke-width="2" stroke-linecap="round" />
-      <path d="M26 182Q70 -54 114 182Q144 52 174 182Q192 116 208 182" stroke={ink} stroke-width="3" stroke-linecap="round" stroke-dasharray="0.1 9" />
-      <ellipse cx="208" cy="185" rx="15" ry="3" fill={faint} />
-      <circle cx="208" cy="167" r="13" fill={accent} />
-    </g>
-  )}
-  {name === 'ripple' && (
-    <g stroke-linecap="round">
-      <path d="M44 132a64 64 0 0 1 64 64" stroke={ink} stroke-width="3" />
-      <path d="M44 92a104 104 0 0 1 104 104" stroke={ink} stroke-width="3" opacity=".7" />
-      <path d="M44 52a144 144 0 0 1 144 144" stroke={ink} stroke-width="3" opacity=".42" />
-      <path d="M44 12a184 184 0 0 1 184 184" stroke={ink} stroke-width="3" opacity=".2" />
-      <circle cx="44" cy="196" r="16" fill={accent} />
-    </g>
-  )}
-  {name === 'bars' && (
-    <g stroke-linecap="round" stroke-width="16">
-      <path d="M44 64H204" stroke={accent} />
-      <path d="M44 100H160" stroke={ink} />
-      <path d="M44 136H128" stroke={ink} opacity=".55" />
-      <path d="M44 172H92" stroke={ink} opacity=".3" />
-    </g>
-  )}
-  {name === 'loop' && (
-    <g stroke-width="3" stroke-linecap="round">
-      <path d="M131 46a76 76 0 0 1 63 63" stroke={accent} />
-      <path d="M194 131a76 76 0 0 1-63 63" stroke={ink} />
-      <path d="M109 194a76 76 0 0 1-63-63" stroke={ink} />
-      <path d="M46 109a76 76 0 0 1 63-63" stroke={ink} />
-      <path d="m186 101 8 8 8-8" stroke={accent} stroke-linejoin="round" />
-      <circle cx="120" cy="120" r="10" fill={accent} />
-    </g>
-  )}
-  {name === 'dots' && (
-    <g>
-      {dots.map((d) => <circle cx={d.x} cy={d.y} r={d.on ? 7 : 4.5} fill={d.on ? accent : faint} />)}
-    </g>
-  )}
-  {name === 'chat' && (
-    <g>
-      <path d="M50 62a16 16 0 0 1 16-16h108a16 16 0 0 1 16 16v76a16 16 0 0 1-16 16H104l-34 28v-28h-4a16 16 0 0 1-16-16z" stroke={ink} stroke-width="3" stroke-linejoin="round" />
-      <circle cx="90" cy="100" r="8" fill={faint} />
-      <circle cx="120" cy="100" r="8" fill={accent} />
-      <circle cx="150" cy="100" r="8" fill={faint} />
-    </g>
-  )}
+  <defs>
+    <filter id={fid} x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="warp" />
+      <feDisplacementMap in="SourceGraphic" in2="warp" scale="1.6" xChannelSelector="R" yChannelSelector="G" result="drawn" />
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="1" seed="3" result="tooth" />
+      <feColorMatrix in="tooth" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.1 1.45" result="grain" />
+      <feComposite in="drawn" in2="grain" operator="in" />
+    </filter>
+  </defs>
+  {layers.map((l) => (
+    <>
+      {l.flat && <path d={l.flat} fill={c.flat} transform={OFF} />}
+      <g filter={`url(#${fid})`} stroke={c.line} stroke-linecap="round" stroke-linejoin="round">
+        {l.strokes.map((s) => (
+          s.solid ? (
+            <path d={s.d} fill={c.line} fill-opacity={s.o} stroke="none" />
+          ) : (
+            <path d={s.d} stroke-width={WIDTH[s.w]} stroke-opacity={s.o} stroke-dasharray={s.dash} vector-effect="non-scaling-stroke" />
+          )
+        ))}
+      </g>
+    </>
+  ))}
 </svg>

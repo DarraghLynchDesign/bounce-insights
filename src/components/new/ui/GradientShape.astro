@@ -1,0 +1,35 @@
+---
+// The 2024 brand's gradient tube shapes (pink into cyan), brought back sparingly: one behind the hero
+// product, one in the closing CTA grid. The flat solid blobs from the current site are not used.
+export type GradientShapeName = 'loop' | 'soft-loop' | 'ring' | 'zigzag';
+interface Props {
+  name: GradientShapeName;
+  class?: string;
+  /** CSS sizes hint for the browser's srcset choice */
+  sizes?: string;
+  /** Load straight away (above the fold) instead of lazily */
+  eager?: boolean;
+}
+const { name, class: className, sizes = '(max-width: 991px) 60vw, 40vw', eager = false } = Astro.props;
+
+const SHAPES: Record<GradientShapeName, { base: string; widths: number[]; w: number; h: number }> = {
+  loop: { base: '66348a02c0b49cc1e6670385_Abstract-Shape-1', widths: [400, 800, 1600], w: 1600, h: 1600 },
+  'soft-loop': { base: '66348af7a0774210bafec23e_Abstract-Shape-2', widths: [400, 800, 1600], w: 1600, h: 1787 },
+  ring: { base: '66348a2e912ec5fe0fce931c_Abstract-Shape-3', widths: [400, 800, 1600], w: 1600, h: 1600 },
+  zigzag: { base: '66348af7287ce7c2a304e3a4_Abstract-Shape-3', widths: [400, 800, 1600], w: 1600, h: 1058 },
+};
+const s = SHAPES[name];
+const src = (w: number) => `/assets/img/${s.base}-${w}w.webp`;
+---
+<img
+  class:list={['n-gshape', className]}
+  src={src(800)}
+  srcset={s.widths.map((w) => `${src(w)} ${w}w`).join(', ')}
+  sizes={sizes}
+  width={s.w}
+  height={s.h}
+  alt=""
+  aria-hidden="true"
+  loading={eager ? 'eager' : 'lazy'}
+  decoding="async"
+/>
