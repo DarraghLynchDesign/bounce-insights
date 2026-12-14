@@ -105,10 +105,7 @@ const quotes = [
             <img class="tm__logo" src={q.logo} alt={q.client} height="28" loading="lazy" decoding="async" />
             <blockquote>
               <p class="tm__headline">“{q.headline}”</p>
-              <details class="tm__more">
-                <summary>Read full quote <Icon name="chevron-down" size={14} /></summary>
-                <p>{q.body}</p>
-              </details>
+              <p class="tm__body">{q.body}</p>
             </blockquote>
             <figcaption class="tm__who">
               <strong>{q.name}</strong>
@@ -231,27 +228,7 @@ const quotes = [
     line-height: 1.35;
     letter-spacing: -0.01em;
   }
-  .tm__more summary {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.25rem;
-    color: var(--ink-3);
-    font-size: var(--fs-xs);
-    font-weight: 500;
-    list-style: none;
-    cursor: pointer;
-  }
-  .tm__more summary::-webkit-details-marker {
-    display: none;
-  }
-  .tm__more summary:hover {
-    color: var(--ink);
-  }
-  .tm__more[open] summary :global(.n-icon) {
-    rotate: 180deg;
-  }
-  .tm__more p {
-    margin-top: 0.75rem;
+  .tm__body {
     color: var(--ink-2);
     font-size: var(--fs-sm);
     line-height: 1.6;
