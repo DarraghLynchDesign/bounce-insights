@@ -9,9 +9,19 @@ const {
   lead = 'From global drinks brands to Ireland’s favourite grocers, teams use Bounce to get answers they can stand behind.',
 } = Astro.props;
 
+// One-colour, trimmed client logos (made by scripts/new-design/make-mono-logos.cjs).
+// Each is sized to the same visual area, so a wide wordmark and a stacked mark read at the same weight.
+// `weight` nudges the area for logos drawn with very heavy or very thin strokes.
+const LOGO_AREA = 3000; // px² at 1x
+const logo = (name: string, w: number, h: number, weight = 1) => {
+  const ratio = w / h;
+  const height = Math.round(Math.min(38, Math.max(20, Math.sqrt((LOGO_AREA * weight) / ratio))));
+  return { src: `/assets/new/logos/${name}.png`, width: Math.round(height * ratio), height };
+};
+
 const quotes = [
   {
-    logo: '/assets/wf/68b1c7a025b10eb92520324f_coca-cola.svg',
+    logo: logo('coca-cola', 338, 105),
     client: 'Coca-Cola HBC',
     headline: 'Bounce is any Insights Manager’s dream come true',
     body: 'Agility, speed and great support from the team. They pair technological and consultancy expertise in an excellent end to end service. The platform is really user friendly and the turnover time is impressive, giving fast paced organisations a ready to use tool to answer strategic questions and capture market dynamics.',
@@ -19,7 +29,7 @@ const quotes = [
     role: 'Category Insights Manager, Coca-Cola HBC Ireland',
   },
   {
-    logo: '/assets/wf/662781ecf29826246e8b117c_Diageo.svg',
+    logo: logo('diageo', 420, 93, 0.9),
     client: 'Diageo',
     headline: 'Working with Bounce means we have direct access to consumers when we need it',
     body: 'Since the beginning of our relationship with Bounce the team have been extremely helpful and responsive. They are very collaborative partners and are always willing to enhance the Dashboard to our specific needs. Working with Bounce means we have direct access to consumers when we need it and as a result the insights we’ve garnered from Bounce have been extremely valuable to our brands and to our organisation.',
@@ -27,7 +37,7 @@ const quotes = [
     role: 'Consumer & Shopping Planning Manager, Diageo Ireland',
   },
   {
-    logo: '/assets/wf/68b1ccfdefb78f8acd50eda4_kerry_2.svg',
+    logo: logo('kerry', 420, 93, 1.1),
     client: 'Kerry Group',
     headline: 'The team at Bounce are fantastic: incredibly responsive, smart, and genuinely collaborative.',
     body: 'Their platform is quick, intuitive, and easy to navigate, making it simple to extract meaningful insight that drives better, faster decision-making. A brilliant partner for agile, consumer-led research.',
@@ -35,7 +45,7 @@ const quotes = [
     role: 'Senior Insights Manager, Kerry Group',
   },
   {
-    logo: '/assets/wf/662781ec8b5fbbdf10786f69_Pernod-Ricard.svg',
+    logo: logo('pernod-ricard', 406, 159, 1.3),
     client: 'Pernod Ricard',
     headline: 'Bounce Insights is a critical insight driving platform for us.',
     body: "The Bounce platform is flexible, easy to use and gives us access to an extremely robust panel of our consumers. We've used it for research both large scale and small, and it has proved to be a capable tool in steering quality decisions within our business. The team at Bounce are knowledgeable, responsive and extremely easy to work with. I would highly recommend Bounce to any company large or small looking for an insights and market research solution.",
@@ -43,7 +53,7 @@ const quotes = [
     role: 'Head of Brands, Pernod Ricard',
   },
   {
-    logo: '/assets/wf/66278285f58b07af69729e46_Marks-and-Spencer.svg',
+    logo: logo('marks-and-spencer', 330, 201),
     client: 'M&S',
     headline: 'We have worked with Bounce from their early days.',
     body: 'They designed their platform specifically for Insights, and it has evolved and developed with the needs of Insight professionals at its heart. The platform is flexible, easy to use, and integrates excellent AI capabilities within it. Data comes through very quickly, and the platform enables analysis incredibly quickly and efficiently. The team at Bounce are hugely responsive and professional, always looking to do more to help our team at M&S.',
@@ -51,7 +61,7 @@ const quotes = [
     role: 'Consumer Insight Manager, M&S',
   },
   {
-    logo: '/assets/wf/68b1cd249509d338b6670e35_tropicana_2.svg',
+    logo: logo('tropicana', 336, 143),
     client: 'Tropicana',
     headline: 'The team’s agility and speed of actioning feedback is unparalleled.',
     body: 'The platform is constantly improving and becoming more and more user friendly. I also would like to call out the client service team for their excellent service, I have worked with a number of people on the team and they are always on hand to answer questions, take feedback and providing best in class solutions for our business issues. Looking forward to continuing our partnership!',
@@ -102,7 +112,9 @@ const quotes = [
       {quotes.map((q, i) => (
         <li class="tm__card" data-n-reveal style={`--d:${(i % 3) * 70}ms`}>
           <figure>
-            <img class="tm__logo" src={q.logo} alt={q.client} height="28" loading="lazy" decoding="async" />
+            <div class="tm__logo">
+              <img src={q.logo.src} alt={q.client} width={q.logo.width} height={q.logo.height} loading="lazy" decoding="async" />
+            </div>
             <blockquote>
               <p class="tm__headline">“{q.headline}”</p>
               <p class="tm__body">{q.body}</p>
@@ -210,11 +222,15 @@ const quotes = [
     background: #fff;
   }
   .tm__logo {
-    width: auto;
-    max-width: 7.5rem;
-    height: 1.75rem;
-    object-fit: contain;
-    object-position: left center;
+    display: flex;
+    align-items: center;
+    height: 2.5rem;
+  }
+  .tm__logo img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    opacity: 0.88;
   }
   .tm__card blockquote {
     display: grid;
