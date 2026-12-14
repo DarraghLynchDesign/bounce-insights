@@ -4,8 +4,15 @@
 // A plain reference sheet, not a site page: no nav or footer, noindex, and not in the sitemap.
 import '@fontsource/ibm-plex-mono/latin-400.css';
 import '../../styles/new/system.css';
+import { getCollection } from 'astro:content';
 import BrandMark from '../../components/new/ui/BrandMark.astro';
-import { BRAND_MARKS } from '../../lib/brand-marks';
+import { BRAND_MARKS, markForArea, markForInsight, markForQuestion } from '../../lib/brand-marks';
+
+const live = <T extends { data: { draft?: boolean } }>(e: T) => !e.data.draft;
+const areas = (await getCollection('business-areas', live)).map((e) => e.data);
+const insights = (await getCollection('insights', live)).map((e) => e.data).sort((a, b) => a.name.localeCompare(b.name));
+const questions = (await getCollection('business-questions', live)).map((e) => e.data);
+const areaName = Object.fromEntries(areas.map((a) => [a.slug, a.name]));
 
 const file = (name: string, variant: '' | '-light', ext: 'svg' | 'png') => `/assets/new/icons/${name}${variant}.${ext}`;
 ---
@@ -31,8 +38,58 @@ const file = (name: string, variant: '' | '-light', ext: 'svg' | 'png') => `/ass
         </p>
       </header>
 
+      <section class="il__set n-container" aria-labelledby="il-areas">
+        <h2 class="il__h2" id="il-areas">Business areas</h2>
+        <ul class="il__grid" role="list">
+          {areas.map((a) => (
+            <li class="il__card">
+              <div class="il__tile"><BrandMark name={markForArea(a.slug)} label={a.name} /></div>
+              <div class="il__meta">
+                <p class="il__name">{a.name} <code>{markForArea(a.slug)}</code></p>
+                <p class="il__files">
+                  <a href={file(markForArea(a.slug), '', 'svg')} download>SVG</a>
+                  <a href={file(markForArea(a.slug), '', 'png')} download>PNG</a>
+                </p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="il__set n-container" aria-labelledby="il-insights">
+        <h2 class="il__h2" id="il-insights">Business insights</h2>
+        <ul class="il__grid" role="list">
+          {insights.map((i) => (
+            <li class="il__card">
+              <div class="il__tile"><BrandMark name={markForInsight(i.slug)} label={i.name} /></div>
+              <div class="il__meta">
+                <p class="il__name">{i.name} <code>{markForInsight(i.slug)}</code></p>
+                <p class="il__use">{i.businessAreas.map((s) => areaName[s] ?? s).join(', ')}</p>
+                <p class="il__files">
+                  <a href={file(markForInsight(i.slug), '', 'svg')} download>SVG</a>
+                  <a href={file(markForInsight(i.slug), '', 'png')} download>PNG</a>
+                </p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="il__set n-container" aria-labelledby="il-questions">
+        <h2 class="il__h2" id="il-questions">Business questions use their business area's icon</h2>
+        <ul class="il__qs" role="list">
+          {questions.map((q) => (
+            <li>
+              <span class="il__q-mark"><BrandMark name={markForQuestion(q)} /></span>
+              <span>{q.name}</span>
+              <span class="il__q-area">{q.businessArea ? areaName[q.businessArea] : 'No area'}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <section class="il__set n-container" aria-labelledby="il-light">
-        <h2 class="il__h2" id="il-light">On light</h2>
+        <h2 class="il__h2" id="il-light">All icons</h2>
         <ul class="il__grid" role="list">
           {BRAND_MARKS.map((m) => (
             <li class="il__card">
@@ -109,6 +166,46 @@ const file = (name: string, variant: '' | '-light', ext: 'svg' | 'png') => `/ass
     font-weight: 400;
     color: var(--ink-3);
   }
+  .il__set + .il__set {
+    margin-top: clamp(2.5rem, 2rem + 2vw, 4rem);
+  }
+  .il__set--dark {
+    margin-top: clamp(3rem, 2rem + 3vw, 5rem) !important;
+  }
+  .il__qs {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
+    gap: 0.5rem 1rem;
+    margin: 0;
+    padding: 0;
+  }
+  .il__qs li {
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.875rem;
+    padding: 0.5rem 0.75rem 0.5rem 0.5rem;
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    font-size: var(--fs-sm);
+  }
+  .il__q-mark {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 10px;
+    background: var(--bg-soft);
+  }
+  .il__q-mark :global(svg) {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+  .il__q-area {
+    color: var(--ink-3);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+  }
   .il__grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
@@ -167,7 +264,6 @@ const file = (name: string, variant: '' | '-light', ext: 'svg' | 'png') => `/ass
   }
 
   .il__set--dark {
-    margin-top: clamp(3rem, 2rem + 3vw, 5rem);
     padding-block: clamp(2.5rem, 2rem + 2vw, 4rem);
     background: var(--ink);
   }

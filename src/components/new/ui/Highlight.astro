@@ -1,8 +1,10 @@
 ---
-// A hand-drawn highlighter swipe behind a short phrase. Two translucent pink marker passes with uneven
-// edges and chisel-cut ends; where they overlap the ink is darker, like a real highlighter that went
-// over the words twice. Drawn at build time from a fixed seed, so each build is the same and no
-// JavaScript ships. The phrase stays on one line so the swipe never breaks.
+// A hand-drawn highlighter swipe behind a phrase: two translucent pink marker passes with uneven
+// edges and chisel-cut ends, darker where they overlap, like a real highlighter that went over the
+// words twice. Drawn at build time from a fixed seed (no JavaScript ships) and used as the phrase's
+// background, so a phrase that wraps gets its own swipe on every line.
+//
+// Use it for any words picked out in pink within text; the words themselves stay ink.
 interface Props {
   /** Changes the wobble, so several highlights on one page don't look stamped */
   seed?: number;
@@ -27,44 +29,29 @@ const pass = (x0: number, x1: number, y0: number, y1: number, rise: number) => {
     top.push(`${(x0 + 9 + (x1 - x0) * t).toFixed(1)} ${(y0 - lift + wobble(1)).toFixed(1)}`);
     bottom.push(`${(x0 + (x1 - x0 - 6) * t).toFixed(1)} ${(y1 - lift + wobble(1)).toFixed(1)}`);
   }
-  return {
-    fill: `M${top.join('L')}L${[...bottom].reverse().join('L')}Z`,
-    edges: [`M${top.join('L')}`, `M${bottom.join('L')}`],
-  };
+  const edge = (pts: string[]) =>
+    `<path d='M${pts.join('L')}' fill='none' stroke='%23e14ed2' stroke-opacity='.28' stroke-width='1.6'/>`;
+  return `<path d='M${top.join('L')}L${[...bottom].reverse().join('L')}Z' fill='%23e14ed2' fill-opacity='.44'/>${edge(top)}${edge(bottom)}`;
 };
-// Two passes, the second a little lower, so the middle (where they overlap) is darkest
-const passes = [pass(0, 190, 5, 27, 3 + wobble(1)), pass(5, 196, 13, 37, 2 + wobble(1))];
+// Two passes, the second a little lower. Where they overlap is darkest, and the overlap's edges sit
+// above the x-height and just under the baseline, so they never read as a strikethrough.
+const svg =
+  `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40' preserveAspectRatio='none'>` +
+  pass(0, 190, 4, 33, 3 + wobble(1)) +
+  pass(5, 196, 10, 37, 2 + wobble(1)) +
+  `</svg>`;
+const style = `--hl-ink:url("data:image/svg+xml,${svg.replace(/</g, '%3C').replace(/>/g, '%3E')}")`;
 ---
-<mark class:list={['n-hl', className]}
-  ><svg class="n-hl__ink" viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"
-    >{passes.map((p) => (
-      <g>
-        <path d={p.fill} fill="var(--pink)" fill-opacity="0.44" />
-        {p.edges.map((d) => <path d={d} fill="none" stroke="var(--pink)" stroke-opacity="0.3" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linejoin="round" />)}
-      </g>
-    ))}</svg
-  ><slot /></mark
->
+<mark class:list={['n-hl', className]} style={style}><slot /></mark>
 
 <style>
   .n-hl {
-    position: relative;
-    isolation: isolate;
-    display: inline-block;
-    padding-inline: 0.08em;
-    background: none;
+    padding: 0 0.14em;
+    margin-inline: -0.06em;
+    background: var(--hl-ink) 0 72% / 100% 86% no-repeat;
     color: inherit;
-    white-space: nowrap;
-  }
-  .n-hl__ink {
-    position: absolute;
-    z-index: -1;
-    left: -0.12em;
-    top: 0.04em;
-    width: calc(100% + 0.3em);
-    height: 100%;
-    overflow: visible;
-    pointer-events: none;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
   }
   @media (forced-colors: active) {
     .n-hl {

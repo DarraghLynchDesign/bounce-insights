@@ -1,16 +1,21 @@
 ---
-// "The alternatives, and why use Bounce": a plain comparison table, replacing the animated alternatives
-// section, with the Insights OS promise underneath. Claims are drawn from the current site's copy.
+// "Bounce vs the rest": a plain comparison table on a square grid, Bounce (by its logo) in the first
+// column, with what you get underneath. Claims are drawn from the current site's copy.
 import Icon from '../ui/Icon.astro';
 import AvatarPill from '../ui/AvatarPill.astro';
+import Highlight from '../ui/Highlight.astro';
+
+const LOGO = '/assets/wf/661ec0e12e8cd7d447aaad95_Bounce-Insights-Logo.svg';
 
 type Mark = 'yes' | 'part' | 'no';
 const cols = [
+  { key: 'bounce', name: 'Bounce Insights' },
   { key: 'diy', name: 'DIY tools' },
   { key: 'agency', name: 'Full-service agencies' },
   { key: 'ai', name: 'AI assistants' },
-  { key: 'bounce', name: 'Bounce' },
 ] as const;
+// Cells below are written in the order DIY, agencies, AI, Bounce; shown with Bounce first.
+const ORDER = [3, 0, 1, 2];
 const rows: { label: string; cells: [Mark, string][] }[] = [
   {
     label: 'Best for',
@@ -78,12 +83,12 @@ const benefits = [
   <div class="n-container">
     <div class="n-section-head n-section-head--center">
       <AvatarPill label="Insights Operating System" />
-      <h2 class="n-h2" id="cmp-title">The alternatives, and why use Bounce</h2>
+      <h2 class="n-h2" id="cmp-title">Bounce vs the rest</h2>
       <p class="n-lead n-muted">Bounce combines the speed and cost of a tool with the expertise and flexibility of a team.</p>
     </div>
 
     <div class="cmp__tabs" role="group" aria-label="Compare Bounce with">
-      {cols.slice(0, 3).map((c, i) => (
+      {cols.slice(1).map((c, i) => (
         <button type="button" class="cmp__tab" data-col={c.key} aria-pressed={i === 0 ? 'true' : 'false'}>{c.name}</button>
       ))}
     </div>
@@ -96,7 +101,7 @@ const benefits = [
             <td class="cmp__corner"></td>
             {cols.map((c) => (
               <th scope="col" class:list={['cmp__col', `cmp__col--${c.key}`]} data-col={c.key}>
-                {c.key === 'bounce' ? <span class="cmp__brand"><span class="cmp__brand-ball"></span>Bounce</span> : c.name}
+                {c.key === 'bounce' ? <img class="cmp__logo" src={LOGO} alt={c.name} width="98" height="32" /> : c.name}
               </th>
             ))}
           </tr>
@@ -105,7 +110,7 @@ const benefits = [
           {rows.map((row) => (
             <tr>
               <th scope="row" class="cmp__row">{row.label}</th>
-              {row.cells.map(([mark, text], i) => (
+              {ORDER.map((o) => row.cells[o]).map(([mark, text], i) => (
                 <td class:list={['cmp__cell', `cmp__col--${cols[i].key}`]} data-col={cols[i].key}>
                   <span class="cmp__in">
                     <span class:list={['cmp__mark', `cmp__mark--${mark}`]}>
@@ -124,7 +129,7 @@ const benefits = [
     </div>
 
     <div class="cmp__get">
-      <p class="cmp__get-title">With Bounce, you get:</p>
+      <p class="cmp__get-title"><Highlight seed={9}>With Bounce</Highlight>, you get:</p>
       <ul class="cmp__get-list" role="list">
         {benefits.map((b) => (
           <li><span class="cmp__mark cmp__mark--yes"><Icon name="check" size={14} stroke={2} /></span>{b}</li>
@@ -147,31 +152,34 @@ const benefits = [
   .cmp__table {
     width: 100%;
     min-width: 52rem;
-    border-collapse: separate;
-    border-spacing: 0;
+    border-collapse: collapse;
     table-layout: fixed;
     font-size: var(--fs-sm);
   }
   .cmp__corner {
     width: 13rem;
   }
+  /* A square grid: every cell ruled on all sides */
   .cmp__table th,
   .cmp__table td {
     padding: 1rem 1.25rem;
-    border-bottom: 1px solid var(--line);
+    border: 1px solid var(--line);
     text-align: left;
     vertical-align: top;
     line-height: 1.45;
   }
-  .cmp__table thead th,
-  .cmp__table thead td {
-    padding-block: 1.25rem 0.875rem;
+  .cmp__table thead th {
+    height: 4.5rem;
+    padding-block: 1rem;
     color: var(--ink-3);
-    font-weight: 500;
-    vertical-align: bottom;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    font-weight: 400;
+    vertical-align: middle;
   }
-  .cmp__table tbody tr:last-child > * {
-    border-bottom: 0;
+  .cmp__table .cmp__corner {
+    border-top-color: transparent;
+    border-left-color: transparent;
   }
   .cmp__row {
     color: var(--ink);
@@ -205,38 +213,20 @@ const benefits = [
     color: var(--ink-4);
   }
 
-  /* The Bounce column: a faint pink tint, nothing more */
+  /* The Bounce column: its logo, darker text, pink ticks */
+  .cmp__logo {
+    display: block;
+    width: auto;
+    height: 1.625rem;
+  }
   .cmp__table .cmp__col--bounce {
-    background: var(--pink-soft);
-    border-bottom-color: var(--pink-line);
     color: var(--ink);
-  }
-  .cmp__table thead .cmp__col--bounce {
-    border-radius: var(--r-lg) var(--r-lg) 0 0;
-    color: var(--ink);
-  }
-  .cmp__table tbody tr:last-child .cmp__col--bounce {
-    border-radius: 0 0 var(--r-lg) var(--r-lg);
   }
   .cmp__col--bounce .cmp__mark--yes {
     color: var(--pink-text);
   }
   .cmp__col--bounce .cmp__text {
     font-weight: 500;
-  }
-  .cmp__brand {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-size: 1.0625rem;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-  }
-  .cmp__brand-ball {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--pink);
   }
 
   .cmp__get {
@@ -321,8 +311,8 @@ const benefits = [
     .cmp__table td {
       padding: 0.875rem 0.75rem;
     }
-    .cmp__brand {
-      font-size: 1rem;
+    .cmp__logo {
+      height: 1.375rem;
     }
     .cmp__get {
       grid-template-columns: 1fr;

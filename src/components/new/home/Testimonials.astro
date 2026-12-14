@@ -1,5 +1,6 @@
 ---
 import Icon from '../ui/Icon.astro';
+import Highlight from '../ui/Highlight.astro';
 import { newHref } from '../../../lib/design';
 
 interface Props { eyebrow?: string; title?: string; lead?: string }
@@ -96,7 +97,7 @@ const quotes = [
         <blockquote class="tm__feature-quote">
           <p class="tm__feature-headline">“That’s one of the reasons we really value Bounce. The agility and speed.”</p>
           <p class="tm__feature-text">
-            I put a research request into the team a couple of weeks ago <mark class="n-mark">on a Thursday and by Monday, I had the full report</mark>,
+            I put a research request into the team a couple of weeks ago <Highlight seed={5}>on a Thursday and by Monday, I had the full report</Highlight>,
             accessible on the dashboard. So I knew, on Monday, I was getting it, and I was able to carve out time in my diary to absorb it and look
             at the insights from my brand’s perspective.
           </p>

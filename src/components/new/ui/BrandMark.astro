@@ -74,6 +74,9 @@ const at = (cx: number, cy: number, r: number, deg: number) => {
 };
 /** Pencil hatching laid over a shape, as shading */
 const hatch = (o: Opts = {}) => opts({ stroke: 'none', fill: '#000', fillStyle: 'hachure', hachureGap: 4.5, hachureAngle: -45, roughness: 0.7, ...o });
+/** A five-pointed star, as in a rating */
+const star5 = (cx: number, cy: number, r: number) =>
+  `M${Array.from({ length: 10 }, (_, i) => at(cx, cy, i % 2 ? r * 0.45 : r, -90 + i * 36)).join('L')}Z`;
 /** A four-pointed sparkle */
 const star = (cx: number, cy: number, r: number) => {
   const [a, b] = [r * 0.075, r * 0.275];
@@ -378,6 +381,190 @@ if (name === 'filter') {
   add(gen.path('M120 130H142V198H120Z', hatch({ hachureGap: 3.5 })), 'hatch', 0.45);
   // The right people coming out
   add(gen.circle(120, 218, 12, opts({ fill: '#000', fillStyle: 'solid', roughness: 0.5 })), 'fine', 1);
+}
+
+// ---- Business areas ----
+
+if (name === 'megaphone') {
+  // Advertising: a megaphone, its cone in colour
+  add(gen.path(roundRect(30, 98, 30, 44, 7), opts({ roughness: 0.6 })), 'line', 0.85);
+  add(gen.path(roundRect(33, 101, 24, 38, 5), hatch({ hachureGap: 3.5 })), 'hatch', 0.45);
+  add(gen.path('M94 136L104 184Q106 192 114 190L126 186L118 146', opts({ roughness: 0.6 })), 'line', 0.85);
+  const cone = 'M60 104L158 54Q170 48 172 62V178Q170 192 158 186L60 136Z';
+  nextLayer(cone);
+  add(gen.path(cone, opts({ roughness: 0.7 })), 'line', 1);
+  add(gen.ellipse(170, 120, 22, 132, opts({ roughness: 0.6 })), 'line', 1);
+  add(gen.path('M74 112L150 74', opts({ roughness: 0.4, disableMultiStroke: true })), 'fine', 0.6);
+  // Sound going out
+  for (const [x1, y1, x2, y2] of [[194, 84, 214, 66], [198, 120, 226, 120], [194, 156, 214, 174]] as const) {
+    add(gen.line(x1, y1, x2, y2, opts({ roughness: 0.5 })), 'line', 0.8);
+  }
+}
+
+if (name === 'bottle') {
+  // Brand: a product on the shelf, its label in colour
+  const bottle = 'M104 40H136V70Q136 84 150 94Q164 106 164 126V202Q164 214 152 214H88Q76 214 76 202V126Q76 106 90 94Q104 84 104 70Z';
+  add(gen.path(bottle, opts({ roughness: 0.7 })), 'line', 0.9);
+  add(gen.path(roundRect(100, 22, 40, 20, 5), opts({ roughness: 0.6 })), 'line', 0.9);
+  add(gen.path(roundRect(103, 25, 34, 14, 3), hatch({ hachureGap: 3 })), 'hatch', 0.45);
+  add(gen.path('M144 106L158 120V204L144 206Z', hatch({ hachureGap: 4.5, hachureAngle: -60 })), 'hatch', 0.35);
+  add(gen.line(88, 116, 88, 120, opts({ roughness: 0.3, disableMultiStroke: true })), 'fine', 0.6);
+  add(gen.line(88, 192, 88, 200, opts({ roughness: 0.3, disableMultiStroke: true })), 'fine', 0.6);
+  const label = 'M76 128Q120 136 164 128V184Q120 192 76 184Z';
+  nextLayer(label);
+  add(gen.path('M76 128Q120 136 164 128', opts({ roughness: 0.5 })), 'line', 1);
+  add(gen.path('M76 184Q120 192 164 184', opts({ roughness: 0.5 })), 'line', 1);
+  add(gen.path(star(120, 152, 12), opts({ roughness: 0.5 })), 'fine', 0.9);
+  add(gen.line(104, 172, 136, 172, opts({ roughness: 0.5 })), 'fine', 0.8);
+}
+
+if (name === 'flask') {
+  // Innovation: an experiment, the mixture in colour
+  add(gen.path('M104 34V94L46 196Q40 210 56 210H184Q200 210 194 196L136 94V34', opts({ roughness: 0.7 })), 'line', 0.95);
+  add(gen.line(94, 32, 146, 32, opts({ roughness: 0.5 })), 'line', 0.95);
+  for (const y of [112, 128]) add(gen.line(106, y, 116, y, opts({ roughness: 0.3, disableMultiStroke: true })), 'fine', 0.6);
+  // Bubbles rising out of it
+  add(gen.circle(126, 76, 10, opts({ roughness: 0.4 })), 'fine', 0.8);
+  add(gen.circle(114, 52, 7, opts({ roughness: 0.4 })), 'fine', 0.7);
+  add(gen.circle(134, 14, 9, opts({ roughness: 0.4 })), 'fine', 0.6);
+  const liquid = 'M74 146Q97 152 120 146Q143 140 166 146L194 196Q200 210 184 210H56Q40 210 46 196Z';
+  nextLayer(liquid);
+  add(gen.path('M74 146Q97 152 120 146Q143 140 166 146', opts({ roughness: 0.5 })), 'line', 1);
+  add(gen.circle(100, 182, 14, opts({ roughness: 0.4 })), 'fine', 0.9);
+  add(gen.circle(134, 192, 9, opts({ roughness: 0.4 })), 'fine', 0.9);
+  add(gen.circle(120, 166, 7, opts({ roughness: 0.4 })), 'fine', 0.9);
+  add(gen.path('M150 120L190 192L172 196L140 132Z', hatch({ hachureGap: 4.5, hachureAngle: -30 })), 'hatch', 0.3);
+}
+
+if (name === 'cart') {
+  // Shopper: a trolley, the basket in colour
+  add(gen.path('M18 50H44L70 148H198', opts({ roughness: 0.7 })), 'line', 0.95);
+  add(gen.path('M70 148L62 170Q60 178 68 178H196', opts({ roughness: 0.6 })), 'line', 0.9);
+  for (const x of [88, 180]) {
+    add(gen.circle(x, 196, 26, opts({ roughness: 0.6 })), 'line', 0.95);
+    add(gen.circle(x, 196, 6, opts({ fill: '#000', fillStyle: 'solid', roughness: 0.4 })), 'fine', 1);
+  }
+  const basket = 'M50 70H214L196 136H66Z';
+  nextLayer(basket);
+  add(gen.path(basket, opts({ roughness: 0.7 })), 'line', 1);
+  for (const x of [92, 122, 152, 182]) add(gen.line(x, 72, x - 3 + (x > 150 ? -2 : 0), 134, opts({ roughness: 0.4 })), 'fine', 0.6);
+  add(gen.line(58, 103, 205, 103, opts({ roughness: 0.4 })), 'fine', 0.6);
+}
+
+// ---- Business insights ----
+
+if (name === 'billboard') {
+  // Ad tracking: an ad in market, with how it is doing drawn over it
+  add(gen.line(14, 214, 226, 214, opts({ roughness: 1.1 })), 'line', 0.55);
+  for (const x of [76, 164]) add(gen.path(`M${x - 5} 152V214M${x + 5} 152V214`, opts({ roughness: 0.5 })), 'line', 0.85);
+  add(gen.path('M71 186L169 172', opts({ roughness: 0.5 })), 'fine', 0.6);
+  const board = roundRect(26, 36, 188, 116, 6);
+  nextLayer(board);
+  add(gen.path(board, opts({ roughness: 0.7 })), 'line', 1);
+  const pts = [[48, 126], [86, 102], [114, 114], [152, 74], [192, 60]] as const;
+  add(gen.path(`M${pts.map((p) => p.join(' ')).join('L')}`, opts({ roughness: 0.5 })), 'line', 1);
+  for (const [x, y] of pts.slice(1, -1)) add(gen.circle(x, y, 9, opts({ roughness: 0.4 })), 'fine', 0.9);
+  add(gen.path('M174 58L194 59L192 78', opts({ roughness: 0.4 })), 'line', 1);
+}
+
+if (name === 'pulse') {
+  // Brand equity tracking: a finger on the pulse of the brand
+  const heart = 'M120 198C64 160 34 130 34 94C34 66 56 46 82 46C100 46 112 56 120 70C128 56 140 46 158 46C184 46 206 66 206 94C206 130 176 160 120 198Z';
+  nextLayer(heart);
+  add(gen.path(heart, opts({ roughness: 0.7 })), 'line', 1);
+  add(gen.path('M134 168C164 146 190 124 196 100L204 104C196 132 168 156 128 184Z', hatch({ hachureGap: 4 })), 'hatch', 0.4);
+  add(gen.path('M58 76q6-14 22-16', opts({ roughness: 0.4, disableMultiStroke: true })), 'fine', 0.7);
+  add(gen.path('M12 124H80L92 102L106 150L122 82L136 134L146 118H228', opts({ roughness: 0.5 })), 'line', 1);
+}
+
+if (name === 'map') {
+  // Brand positioning: where the brand sits against the others, in colour
+  add(gen.path('M120 22V218M22 120H218', opts({ roughness: 0.5 })), 'line', 0.6);
+  add(gen.path('M112 32L120 22L128 32M112 208L120 218L128 208M32 112L22 120L32 128M208 112L218 120L208 128', opts({ roughness: 0.4 })), 'line', 0.6);
+  add(gen.circle(64, 78, 20, hatch({ fillStyle: 'solid', roughness: 0.5 })), 'fine', 0.55);
+  add(gen.circle(80, 168, 22, opts({ roughness: 0.5 })), 'fine', 0.8);
+  add(gen.circle(166, 172, 18, hatch({ fillStyle: 'solid', roughness: 0.5 })), 'fine', 0.55);
+  add(gen.circle(96, 140, 14, opts({ roughness: 0.5 })), 'fine', 0.8);
+  add(gen.path('M146 152Q140 108 162 86', opts({ roughness: 0.5 })), 'fine', 0.7, '4 6');
+  nextLayer(disc(172, 66, 20));
+  add(gen.circle(172, 66, 40, opts({ roughness: 0.6 })), 'line', 1);
+  add(gen.ellipse(172, 66, 66, 62, opts({ roughness: 1.3, bowing: 2 })), 'fine', 0.75);
+}
+
+if (name === 'canvas') {
+  // Creative testing: the creative, and how people rated it
+  add(gen.path(roundRect(26, 30, 188, 136, 8), opts({ roughness: 0.7 })), 'line', 0.95);
+  add(gen.path('M42 150L94 90L124 124L150 98L198 150', opts({ roughness: 0.6 })), 'line', 0.85);
+  add(gen.path('M42 150L94 90L124 124L150 98L198 150Z', hatch({ hachureGap: 5 })), 'hatch', 0.3);
+  for (const [i, x] of [64, 92, 120, 148, 176].entries()) {
+    add(gen.path(star5(x, 198, 12), opts({ roughness: 0.4 })), 'fine', 0.85);
+    if (i < 4) add(gen.path(star5(x, 198, 10), hatch({ hachureGap: 2.5 })), 'hatch', 0.6);
+  }
+  nextLayer(disc(160, 66, 18));
+  add(gen.circle(160, 66, 36, opts({ roughness: 0.6 })), 'line', 1);
+}
+
+if (name === 'message') {
+  // Message testing: the line that lands, highlighted
+  const bubble = 'M40 34H200Q216 34 216 50V142Q216 158 200 158H98L62 192L68 158H40Q24 158 24 142V50Q24 34 40 34Z';
+  add(gen.path(bubble, opts({ roughness: 0.7 })), 'line', 0.95);
+  add(gen.line(46, 70, 192, 69, opts({ roughness: 0.6 })), 'fine', 0.5);
+  add(gen.line(46, 126, 150, 126, opts({ roughness: 0.6 })), 'fine', 0.5);
+  nextLayer('M44 90L192 86L188 110L40 114Z');
+  add(gen.line(48, 98, 182, 98, opts({ roughness: 0.6 })), 'line', 1);
+}
+
+if (name === 'box') {
+  // Packaging testing: a pack, its front in colour
+  add(gen.path('M120 40L204 82L120 124L36 82Z', opts({ roughness: 0.7 })), 'line', 0.95);
+  add(gen.path('M36 82V166L120 208V124', opts({ roughness: 0.7 })), 'line', 0.95);
+  add(gen.path('M36 82L120 124V208L36 166Z', hatch({ hachureGap: 4.5, hachureAngle: 30 })), 'hatch', 0.35);
+  add(gen.path('M70 65L154 107M86 57L170 99', opts({ roughness: 0.4 })), 'fine', 0.6);
+  const front = 'M120 124L204 82V166L120 208Z';
+  nextLayer(front);
+  add(gen.path('M120 124L204 82V166L120 208', opts({ roughness: 0.7 })), 'line', 1);
+  add(gen.path('M136 142L186 117V141L136 166Z', opts({ roughness: 0.5 })), 'fine', 0.9);
+  add(gen.line(140, 180, 180, 160, opts({ roughness: 0.4 })), 'fine', 0.8);
+}
+
+if (name === 'tag') {
+  // Price testing: a price tag, in colour
+  const [c, sn] = [Math.cos((35 * Math.PI) / 180), Math.sin((35 * Math.PI) / 180)];
+  const T = (x: number, y: number) => `${(40 + x * c - y * sn).toFixed(1)} ${(58 + x * sn + y * c).toFixed(1)}`;
+  const tagPath = `M${T(0, 0)}L${T(38, -46)}L${T(158, -46)}Q${T(172, -46)} ${T(172, -32)}L${T(172, 32)}Q${T(172, 46)} ${T(158, 46)}L${T(38, 46)}Z`;
+  add(gen.path('M66 78C48 56 40 38 20 26', opts({ roughness: 0.6 })), 'line', 0.85);
+  nextLayer(tagPath);
+  add(gen.path(tagPath, opts({ roughness: 0.7 })), 'line', 1);
+  add(gen.circle(68, 78, 20, opts({ roughness: 0.4 })), 'line', 1);
+  add(gen.line(112, 142, 142, 100, opts({ roughness: 0.4 })), 'line', 1);
+  add(gen.circle(112, 108, 14, opts({ roughness: 0.4 })), 'line', 1);
+  add(gen.circle(142, 134, 14, opts({ roughness: 0.4 })), 'line', 1);
+}
+
+if (name === 'journey') {
+  // Shopper journey: the route to the shelf, ending at a pin in colour
+  add(gen.path('M38 198C98 204 52 146 108 144C158 142 170 130 180 112', opts({ roughness: 0.5, disableMultiStroke: true })), 'fine', 0.85, '6 7');
+  add(gen.circle(38, 198, 22, opts({ roughness: 0.5 })), 'line', 0.9);
+  add(gen.circle(38, 198, 8, opts({ fill: '#000', fillStyle: 'solid', roughness: 0.4 })), 'fine', 1);
+  add(gen.circle(108, 144, 18, hatch({ fillStyle: 'solid', roughness: 0.5 })), 'fine', 0.6);
+  const pin = 'M180 110C166 90 154 76 154 56A26 26 0 1 1 206 56C206 76 194 90 180 110Z';
+  nextLayer(pin);
+  add(gen.path(pin, opts({ roughness: 0.6 })), 'line', 1);
+  add(gen.circle(180, 56, 18, opts({ roughness: 0.4 })), 'fine', 0.9);
+}
+
+if (name === 'thought') {
+  // Usage & attitudes: what people do, and what they think about it, in colour
+  add(gen.circle(84, 138, 60, opts({ roughness: 0.7 })), 'line', 0.95);
+  shade(84, 138, 30, 1, 1.1, 0.3, 5, 0.45);
+  add(gen.path('M34 220Q36 178 84 174Q132 178 134 220', opts({ roughness: 0.7 })), 'line', 0.95);
+  add(gen.circle(120, 102, 10, opts({ roughness: 0.4 })), 'fine', 0.85);
+  add(gen.circle(136, 86, 14, opts({ roughness: 0.4 })), 'fine', 0.85);
+  const cloud = 'M138 62Q128 40 150 32Q160 12 184 18Q206 8 218 28Q236 36 228 58Q236 80 212 84Q198 98 176 88Q154 96 146 80Q128 80 138 62Z';
+  nextLayer(cloud);
+  add(gen.path(cloud, opts({ roughness: 0.6 })), 'line', 1);
+  add(gen.line(162, 50, 204, 48, opts({ roughness: 0.4 })), 'fine', 0.8);
+  add(gen.line(166, 66, 192, 65, opts({ roughness: 0.4 })), 'fine', 0.8);
 }
 
 if (name === 'arrow') {

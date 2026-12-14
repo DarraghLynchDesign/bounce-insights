@@ -4,6 +4,8 @@ import { getCollection } from 'astro:content';
 import DesignSwitcher from '../../global/DesignSwitcher.astro';
 import Button from '../ui/Button.astro';
 import Icon from '../ui/Icon.astro';
+import BrandMark from '../ui/BrandMark.astro';
+import { markForArea } from '../../../lib/brand-marks';
 import { NEW_PREFIX, newHref, toCurrentPath } from '../../../lib/design';
 
 const areaOrder = ['innovation', 'advertising', 'shopper', 'brand'];
@@ -39,7 +41,7 @@ const isCurrent = (href: string) => path === href || path.startsWith(href + '/')
                 {areas.map((a) => (
                   <li>
                     <a href={newHref(`/business-questions/${a.slug}`)} class="nn__area">
-                      <span class="nn__area-icon">{a.iconSvg && <Fragment set:html={a.iconSvg} />}</span>
+                      <span class="nn__area-icon"><BrandMark name={markForArea(a.slug)} /></span>
                       <span>
                         <span class="nn__area-name">{a.name}</span>
                         <span class="nn__area-desc">{a.shortDescription}</span>
@@ -232,16 +234,18 @@ const isCurrent = (href: string) => path === href || path.startsWith(href + '/')
   .nn__area-icon {
     display: grid;
     place-items: center;
-    width: 2rem;
-    height: 2rem;
+    width: 3.25rem;
+    height: 3.25rem;
     flex: none;
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    color: var(--ink);
+    border-radius: 10px;
+    background: var(--bg-soft);
+  }
+  .nn__area:hover .nn__area-icon {
+    background: #fff;
   }
   .nn__area-icon :global(svg) {
-    width: 1.05rem;
-    height: 1.05rem;
+    width: 3rem;
+    height: 3rem;
   }
   .nn__area-name {
     display: block;

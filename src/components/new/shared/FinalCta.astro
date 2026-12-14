@@ -5,6 +5,7 @@
 import Button from '../ui/Button.astro';
 import BrandMark, { type BrandMarkName } from '../ui/BrandMark.astro';
 import GradientShape, { type GradientShapeName } from '../ui/GradientShape.astro';
+import Highlight from '../ui/Highlight.astro';
 import { getAllPeople } from '../../../lib/new-design';
 import { newHref } from '../../../lib/design';
 
@@ -72,7 +73,7 @@ const poolJson = JSON.stringify(pool).replace(/</g, '\\u003c');
 
     <div class="fc__copy">
       <h2 class="fc__title" id="fc-title">
-        {before}{after !== undefined && <span class="n-accent">{accent}</span>}{after}
+        {before}{after !== undefined && <Highlight seed={7}>{accent}</Highlight>}{after}
       </h2>
       {text && <p class="n-lead n-muted fc__text">{text}</p>}
       <div class="fc__actions">
