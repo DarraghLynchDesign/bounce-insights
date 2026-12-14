@@ -1,0 +1,107 @@
+---
+// Redesign preview of a business area hub, e.g. /business-questions/brand.
+// Content: src/content/business-areas/*.json
+import NewLayout from '../../../layouts/NewLayout.astro';
+import PageHero from '../../../components/new/page/PageHero.astro';
+import QuestionList from '../../../components/new/page/QuestionList.astro';
+import TopicCard from '../../../components/new/page/TopicCard.astro';
+import Explainer from '../../../components/new/page/Explainer.astro';
+import FinalCta from '../../../components/new/shared/FinalCta.astro';
+import { getBusinessAreas, getInsights, getBusinessQuestions } from '../../../lib/hub';
+import { markForArea, markForInsight } from '../../../lib/brand-marks';
+import { questionItems, accentLast } from '../../../lib/hub-items';
+import { newHref } from '../../../lib/design';
+import { breadcrumbLd } from '../../../lib/seo';
+
+export async function getStaticPaths() {
+  const [areas, insights, questions] = await Promise.all([getBusinessAreas(), getInsights(), getBusinessQuestions()]);
+  return areas.map((d) => ({
+    params: { slug: d.slug },
+    props: {
+      d,
+      areas,
+      insights: insights.filter((i) => i.businessAreas.includes(d.slug)),
+      questions: questions.filter((q) => q.businessArea === d.slug),
+    },
+  }));
+}
+
+const { d, areas, insights, questions } = Astro.props;
+const seo = {
+  title: `Insights for ${d.name} teams. ${d.h1}`,
+  description: d.shortDescription,
+  ogImage: d.headerImage?.url,
+  jsonLd: breadcrumbLd([{ name: 'Business Questions', path: '/business-questions' }, { name: d.name, path: `/business-questions/${d.slug}` }]),
+};
+const items = questionItems(questions, areas, { label: false, intros: [{ html: d.businessQuestionsIntroHtml, area: d.slug }] });
+const others = areas.filter((a) => a.slug !== d.slug);
+// "Insights to supercharge your Brand": the last word of the title gets the highlighter.
+const { title, accent } = accentLast(d.h1);
+---
+<NewLayout seo={seo}>
+  <PageHero
+    crumbs={[{ label: 'Business questions', href: newHref('/business-questions') }, { label: d.name }]}
+    eyebrow={`${d.name} insights`}
+    title={title}
+    accent={accent}
+    lead={d.shortDescription}
+    noteHtml={d.additionalDescriptionHtml}
+    mark={markForArea(d.slug)}
+    secondary={{ label: 'See the questions', href: '#questions' }}
+  />
+
+  <section id="questions" class="n-section" aria-labelledby="ar-questions-title">
+    <div class="n-container">
+      <div class="n-section-head">
+        <p class="n-eyebrow">I want to know...</p>
+        <h2 class="n-h2" id="ar-questions-title">What does your {d.name.toLowerCase()} team want to know?</h2>
+      </div>
+      <QuestionList items={items} />
+    </div>
+  </section>
+
+  <Explainer
+    soft
+    eyebrow={`Bounce for ${d.name.toLowerCase()} teams`}
+    title={`How Bounce helps your ${d.name.toLowerCase()} team make better decisions`}
+    html={d.explainerHtml}
+    talkTitle={d.cta.heading}
+    talkText={d.cta.support ?? undefined}
+  />
+
+  {insights.length > 0 && (
+    <section class="n-section" aria-labelledby="ar-insights-title">
+      <div class="n-container">
+        <div class="n-section-head">
+          <p class="n-eyebrow">Business insights</p>
+          <h2 class="n-h2" id="ar-insights-title">Discover {d.name.toLowerCase()} insights</h2>
+        </div>
+        <ul class="n-cards n-cards--3" role="list">
+          {insights.map((i) => (
+            <li>
+              <TopicCard href={newHref(`/insight/${i.slug}`)} mark={markForInsight(i.slug)} title={i.name} text={i.shortDescription} />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <section class="n-section n-section--soft" aria-labelledby="ar-others-title">
+    <div class="n-container">
+      <div class="n-section-head">
+        <p class="n-eyebrow">Other business areas</p>
+        <h2 class="n-h2" id="ar-others-title">Insights for every team</h2>
+      </div>
+      <ul class="n-cards n-cards--3" role="list">
+        {others.map((a) => (
+          <li>
+            <TopicCard href={newHref(`/business-questions/${a.slug}`)} mark={markForArea(a.slug)} title={a.name} text={a.shortDescription} compact />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <FinalCta />
+</NewLayout>

@@ -1,0 +1,78 @@
+---
+// Long-form explainer: the heading and a "Talk to us" card on the left (sticky on desktop), the copy on
+// the right in one readable column. Copy comes from the content files as HTML (styled by .n-prose).
+import TalkCard from './TalkCard.astro';
+
+interface Props {
+  eyebrow?: string;
+  title: string;
+  html?: string;
+  talkTitle?: string;
+  talkText?: string;
+  soft?: boolean;
+  id?: string;
+}
+const { eyebrow, title, html, talkTitle, talkText, soft = false, id } = Astro.props;
+---
+<section class:list={['n-section ex', soft && 'n-section--soft']} id={id} aria-labelledby={id ? `${id}-title` : undefined}>
+  <div class="n-container ex__inner">
+    <div class="ex__aside">
+      <div class="ex__sticky">
+        {eyebrow && <p class="n-eyebrow">{eyebrow}</p>}
+        <h2 class="n-h2 ex__title" id={id ? `${id}-title` : undefined}>{title}</h2>
+        <TalkCard title={talkTitle} text={talkText} />
+      </div>
+    </div>
+    <div class="ex__body">
+      {html && <div class="n-prose" set:html={html} />}
+      <slot />
+      <div class="ex__talk-sm"><TalkCard title={talkTitle} text={talkText} /></div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ex__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: clamp(2.5rem, 1rem + 5vw, 6rem);
+    align-items: start;
+  }
+  .ex__sticky {
+    position: sticky;
+    top: calc(var(--nav-h) + 2rem);
+    display: grid;
+    justify-items: start;
+    gap: 1.25rem;
+  }
+  .ex__sticky :global(.tk) {
+    width: 100%;
+    max-width: 24rem;
+    margin-top: 1rem;
+  }
+  .ex__title {
+    max-width: 18ch;
+  }
+  .ex__body {
+    display: grid;
+    gap: 2.5rem;
+    max-width: 40rem;
+  }
+  .ex__talk-sm {
+    display: none;
+  }
+  @media (max-width: 991px) {
+    .ex__inner {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .ex__sticky {
+      position: static;
+    }
+    .ex__sticky :global(.tk) {
+      display: none;
+    }
+    .ex__talk-sm {
+      display: block;
+    }
+  }
+</style>

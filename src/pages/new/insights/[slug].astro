@@ -1,0 +1,115 @@
+---
+// Redesign preview of an insight category hub, e.g. /insights/testing.
+// Content: src/content/insight-categories/*.json
+import NewLayout from '../../../layouts/NewLayout.astro';
+import PageHero from '../../../components/new/page/PageHero.astro';
+import TopicCard from '../../../components/new/page/TopicCard.astro';
+import QuestionList from '../../../components/new/page/QuestionList.astro';
+import Explainer from '../../../components/new/page/Explainer.astro';
+import FinalCta from '../../../components/new/shared/FinalCta.astro';
+import { getInsightCategories, getInsights, getBusinessQuestions, getBusinessAreas } from '../../../lib/hub';
+import { markForArea, markForCategory, markForInsight } from '../../../lib/brand-marks';
+import { questionItems, accentLast } from '../../../lib/hub-items';
+import { newHref } from '../../../lib/design';
+import { breadcrumbLd } from '../../../lib/seo';
+
+export async function getStaticPaths() {
+  const [cats, insights, questions] = await Promise.all([getInsightCategories(), getInsights(), getBusinessQuestions()]);
+  return cats.map((d) => ({
+    params: { slug: d.slug },
+    props: {
+      d,
+      cats,
+      insights: insights.filter((i) => i.category === d.slug),
+      questions: questions.filter((q) => q.insightCategory === d.slug),
+    },
+  }));
+}
+
+const { d, cats, insights, questions } = Astro.props;
+const areas = await getBusinessAreas();
+const seo = {
+  title: `${d.name} : ${d.h1} `,
+  description: d.shortDescription,
+  ogImage: d.headerImage?.url,
+  jsonLd: breadcrumbLd([{ name: 'Business Questions', path: '/business-questions' }, { name: d.name, path: `/insights/${d.slug}` }]),
+};
+const { title, accent } = accentLast(d.h1);
+const items = questionItems(questions, areas);
+const others = cats.filter((c) => c.slug !== d.slug);
+---
+<NewLayout seo={seo}>
+  <PageHero
+    crumbs={[{ label: 'Business questions', href: newHref('/business-questions') }, { label: d.name }]}
+    eyebrow={`${d.name} insights`}
+    title={title}
+    accent={accent}
+    lead={d.shortDescription}
+    noteHtml={d.additionalDescriptionHtml}
+    mark={markForCategory(d.slug)}
+    markTone="blush"
+    secondary={insights.length ? { label: `See ${d.name.toLowerCase()} insights`, href: '#insights' } : undefined}
+  />
+
+  {insights.length > 0 && (
+    <section id="insights" class="n-section" aria-labelledby="ic-insights-title">
+      <div class="n-container">
+        <div class="n-section-head">
+          <p class="n-eyebrow">Business insights</p>
+          <h2 class="n-h2" id="ic-insights-title">Every {d.name.toLowerCase()} insight we run</h2>
+        </div>
+        <ul class="n-cards n-cards--3" role="list">
+          {insights.map((i) => (
+            <li>
+              <TopicCard href={newHref(`/insight/${i.slug}`)} mark={markForInsight(i.slug)} title={i.name} text={i.shortDescription} />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <Explainer
+    soft
+    eyebrow={`Why ${d.name.toLowerCase()}`}
+    title={`What ${d.name.toLowerCase()} can do for your business`}
+    html={d.explainerHtml}
+    talkTitle={d.cta.heading}
+    talkText={d.cta.support ?? undefined}
+  />
+
+  {items.length > 0 && (
+    <section class="n-section" aria-labelledby="ic-questions-title">
+      <div class="n-container">
+        <div class="n-section-head">
+          <p class="n-eyebrow">I want to know...</p>
+          <h2 class="n-h2" id="ic-questions-title">What {d.name.toLowerCase()} business questions do you have?</h2>
+        </div>
+        <QuestionList items={items} />
+      </div>
+    </section>
+  )}
+
+  <section class="n-section n-section--soft" aria-labelledby="ic-more-title">
+    <div class="n-container">
+      <div class="n-section-head">
+        <p class="n-eyebrow">Keep exploring</p>
+        <h2 class="n-h2" id="ic-more-title">More ways Bounce can help</h2>
+      </div>
+      <ul class="n-cards" role="list">
+        {others.map((c) => (
+          <li>
+            <TopicCard href={newHref(`/insights/${c.slug}`)} mark={markForCategory(c.slug)} title={c.name} label="Business insights" text={c.shortDescription} tone="blush" compact />
+          </li>
+        ))}
+        {areas.map((a) => (
+          <li>
+            <TopicCard href={newHref(`/business-questions/${a.slug}`)} mark={markForArea(a.slug)} title={a.name} label="Business area" text={a.shortDescription} compact />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <FinalCta />
+</NewLayout>

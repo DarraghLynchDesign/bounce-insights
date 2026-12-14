@@ -1,12 +1,14 @@
 ---
 // Closing CTA used across the new design: a sleek grid with marks at the intersections, the real people
-// behind the insights and the new brand marks in its cells, and the headline in the clear space between.
-// The people change on every page load (see the script below); the server render is the fallback.
+// behind the insights and the pencil icons in its cells, and the headline in the clear space between.
+// The people and the icons change on every page load (see the script below); the server render is the
+// fallback. Icons load from the exported files in public/assets/new/icons (scripts/new-design/
+// export-icons.cjs), so the page doesn't carry every icon inline.
 import Button from '../ui/Button.astro';
-import BrandMark, { type BrandMarkName } from '../ui/BrandMark.astro';
 import GradientShape, { type GradientShapeName } from '../ui/GradientShape.astro';
 import Highlight from '../ui/Highlight.astro';
 import { getAllPeople } from '../../../lib/new-design';
+import { BRAND_MARKS, type BrandMarkName } from '../../../lib/brand-marks';
 import { newHref } from '../../../lib/design';
 
 interface Props {
@@ -25,7 +27,7 @@ const [before, after] = title.split('{accent}');
 // Tablets and phones: 10 x 6 cells, copy in columns 3-8, rows 2-5. Phones only see columns 3-8.
 // c/r = desktop column/row, mc/mr = tablet/phone column/row (all 1-based).
 type Place = { c: number; r: number; mc: number; mr: number };
-type Tile = Place & ({ person: true } | { mark: BrandMarkName; tone: 'blush' | 'ink' | 'pink' } | { shape: GradientShapeName });
+type Tile = Place & ({ person: true } | { mark: BrandMarkName; tone: 'blush' | 'ink' } | { shape: GradientShapeName });
 const tiles: Tile[] = [
   { c: 2, r: 1, mc: 3, mr: 1, person: true },
   { c: 1, r: 2, mc: 6, mr: 1, mark: 'bounce', tone: 'blush' },
@@ -41,6 +43,9 @@ const pool = (await getAllPeople()).map(({ photo, firstName, role }) => ({ photo
 // Server render: the first few people.
 let next = 0;
 const poolJson = JSON.stringify(pool).replace(/</g, '\\u003c');
+// Any icon can appear in the icon cells, apart from the bare arrow.
+const marks = BRAND_MARKS.map((m) => m.name).filter((n) => n !== 'arrow');
+const iconSrc = (name: string, tone: string) => `/assets/new/icons/${name}${tone === 'ink' ? '-light' : ''}.svg`;
 ---
 <section class="fc" aria-labelledby="fc-title" data-fc>
   <div class="fc__board">
@@ -66,7 +71,7 @@ const poolJson = JSON.stringify(pool).replace(/</g, '\\u003c');
       }
       return (
         <div class:list={['fc__tile fc__tile--mark', `fc__tile--${t.tone}`, edge && 'fc__tile--edge']} style={style} aria-hidden="true">
-          <BrandMark name={t.mark} tone={t.tone} />
+          <img src={iconSrc(t.mark, t.tone)} alt="" width="240" height="240" loading="lazy" decoding="async" data-fc-mark={t.tone} />
         </div>
       );
     })}
@@ -82,18 +87,28 @@ const poolJson = JSON.stringify(pool).replace(/</g, '\\u003c');
     </div>
   </div>
   <script is:inline type="application/json" data-fc-pool set:html={poolJson} />
+  <script is:inline type="application/json" data-fc-marks set:html={JSON.stringify(marks)} />
 </section>
 
 <script>
-  // A different set of the team on every load.
+  // A different set of the team, and different icons, on every load.
+  const shuffle = <T,>(list: T[]) => {
+    for (let i = list.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [list[i], list[j]] = [list[j], list[i]];
+    }
+    return list;
+  };
   document.querySelectorAll<HTMLElement>('[data-fc]').forEach((fc) => {
+    const names = shuffle(JSON.parse(fc.querySelector('[data-fc-marks]')?.textContent || '[]') as string[]);
+    fc.querySelectorAll<HTMLImageElement>('[data-fc-mark]').forEach((img, i) => {
+      const name = names[i];
+      if (name) img.src = `/assets/new/icons/${name}${img.dataset.fcMark === 'ink' ? '-light' : ''}.svg`;
+    });
+
     const raw = fc.querySelector('[data-fc-pool]')?.textContent;
     if (!raw) return;
-    const pool = JSON.parse(raw) as { photo: string; firstName: string; role: string }[];
-    for (let i = pool.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [pool[i], pool[j]] = [pool[j], pool[i]];
-    }
+    const pool = shuffle(JSON.parse(raw) as { photo: string; firstName: string; role: string }[]);
     fc.querySelectorAll<HTMLElement>('[data-fc-person]').forEach((slot, i) => {
       const p = pool[i];
       if (!p) return;
@@ -197,7 +212,7 @@ const poolJson = JSON.stringify(pool).replace(/</g, '\\u003c');
     place-items: center;
     padding: 8%;
   }
-  .fc__tile--mark :global(svg) {
+  .fc__tile--mark img {
     width: 100%;
     height: 100%;
   }
@@ -219,9 +234,6 @@ const poolJson = JSON.stringify(pool).replace(/</g, '\\u003c');
   }
   .fc__tile--ink {
     background: var(--ink);
-  }
-  .fc__tile--pink {
-    background: var(--pink);
   }
 
   .fc__copy {

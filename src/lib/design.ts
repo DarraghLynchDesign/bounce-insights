@@ -12,6 +12,10 @@ const NEW_DESIGN_PAGES: RegExp[] = [
   /^\/contact$/,
   /^\/clients$/,
   /^\/case-studies\/[^/]+$/,
+  /^\/business-questions(\/[^/]+)?$/,
+  /^\/business-question\/[^/]+$/,
+  /^\/insights\/[^/]+$/,
+  /^\/insight\/[^/]+$/,
 ];
 
 export const switcherEnabled = import.meta.env.PUBLIC_DESIGN_SWITCHER !== 'false';

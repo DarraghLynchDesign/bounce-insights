@@ -1,0 +1,176 @@
+---
+// Redesign preview of /business-questions: the hub for every business question, area and insight.
+import NewLayout from '../../../layouts/NewLayout.astro';
+import PageHero from '../../../components/new/page/PageHero.astro';
+import MarkTile from '../../../components/new/page/MarkTile.astro';
+import QuestionList from '../../../components/new/page/QuestionList.astro';
+import TopicCard from '../../../components/new/page/TopicCard.astro';
+import LogoBounce from '../../../components/new/home/LogoBounce.astro';
+import FinalCta from '../../../components/new/shared/FinalCta.astro';
+import { getBusinessAreas, getBusinessQuestions, getInsightCategories, getInsights } from '../../../lib/hub';
+import { markForArea, markForCategory, markForInsight } from '../../../lib/brand-marks';
+import { questionItems } from '../../../lib/hub-items';
+import { newHref } from '../../../lib/design';
+
+const seo = {
+  title: 'Business Questions',
+  description:
+    'We combine the power of our AI Insights Platform with the expertise of our research team to answer your most important business questions.',
+  ogTitle: 'Business Questions',
+  ogDescription:
+    'We combine the power of our AI Insights Platform with the expertise of our research team to answer your most important business questions.',
+};
+
+const [areas, questions, categories, insights] = await Promise.all([
+  getBusinessAreas(),
+  getBusinessQuestions(),
+  getInsightCategories(),
+  getInsights(),
+]);
+const items = questionItems(questions, areas, { intros: areas.map((a) => ({ html: a.businessQuestionsIntroHtml, area: a.slug })) });
+const categoryName = new Map(categories.map((c) => [c.slug, c.name]));
+const insightCount = (slug: string) => insights.filter((i) => i.category === slug).length;
+---
+<NewLayout seo={seo}>
+  <PageHero
+    eyebrow="Business questions"
+    title="Bounce delivers your business decision {accent}"
+    accent="faster"
+    lead="We combine the power of our AI Insights Platform with the expertise of our research team to answer your most important business questions."
+    secondary={{ label: 'See the questions', href: '#questions' }}
+  >
+    <ul slot="media" class="bq-areas" role="list" aria-label="Business areas">
+      {areas.map((a) => (
+        <li>
+          <a href={newHref(`/business-questions/${a.slug}`)}>
+            <MarkTile mark={markForArea(a.slug)} size="card" />
+            <span>{a.name}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </PageHero>
+
+  <LogoBounce />
+
+  <section id="questions" class="n-section" aria-labelledby="bq-questions-title">
+    <div class="n-container">
+      <div class="n-section-head n-section-head--split">
+        <div class="bq-head">
+          <p class="n-eyebrow">I want to know...</p>
+          <h2 class="n-h2" id="bq-questions-title">So tell us. What do you want to know about your brand?</h2>
+        </div>
+        <p class="n-lead n-muted">
+          Pick the question closest to yours. Our research team turns it into a study, and you get an answer you can
+          defend, in days.
+        </p>
+      </div>
+      <QuestionList items={items} />
+    </div>
+  </section>
+
+  <section class="n-section n-section--soft" aria-labelledby="bq-areas-title">
+    <div class="n-container">
+      <div class="n-section-head">
+        <p class="n-eyebrow">Business areas</p>
+        <h2 class="n-h2" id="bq-areas-title">Insights for every team</h2>
+      </div>
+      <ul class="n-cards n-cards--4" role="list">
+        {areas.map((a) => (
+          <li>
+            <TopicCard href={newHref(`/business-questions/${a.slug}`)} mark={markForArea(a.slug)} title={a.name} text={a.shortDescription} />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="n-section" aria-labelledby="bq-insights-title">
+    <div class="n-container">
+      <div class="n-section-head">
+        <p class="n-eyebrow">Business insights</p>
+        <h2 class="n-h2" id="bq-insights-title">The research behind the answers</h2>
+      </div>
+      <ul class="n-cards n-cards--3" role="list">
+        {categories.map((c) => (
+          <li>
+            <TopicCard
+              href={newHref(`/insights/${c.slug}`)}
+              mark={markForCategory(c.slug)}
+              title={c.name}
+              label={`${insightCount(c.slug)} insights`}
+              text={c.shortDescription}
+              tone="blush"
+            />
+          </li>
+        ))}
+      </ul>
+      <ul class="n-cards bq-insights" role="list">
+        {insights.map((i) => (
+          <li>
+            <TopicCard
+              href={newHref(`/insight/${i.slug}`)}
+              mark={markForInsight(i.slug)}
+              title={i.name}
+              label={i.category ? categoryName.get(i.category) : undefined}
+              text={i.shortDescription}
+              compact
+            />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <FinalCta />
+</NewLayout>
+
+<style>
+  .bq-areas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    width: 100%;
+    max-width: 30rem;
+    justify-self: end;
+  }
+  .bq-areas a {
+    display: grid;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    background: #fff;
+    color: inherit;
+    text-decoration: none;
+    transition:
+      border-color 0.25s ease,
+      box-shadow 0.3s var(--ease),
+      translate 0.3s var(--ease);
+  }
+  .bq-areas a:hover {
+    border-color: var(--line-strong);
+    box-shadow: var(--shadow);
+    translate: 0 -2px;
+  }
+  .bq-areas a > :global(.mt) {
+    aspect-ratio: 1 / 0.8;
+  }
+  .bq-areas span {
+    padding: 0.625rem 0.875rem;
+    border-top: 1px solid var(--line);
+    font-size: var(--fs-sm);
+    font-weight: 500;
+  }
+  .bq-head {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .bq-insights {
+    margin-top: clamp(1.5rem, 1rem + 1.5vw, 2.5rem);
+  }
+  @media (max-width: 991px) {
+    .bq-areas {
+      justify-self: start;
+    }
+  }
+</style>

@@ -1,0 +1,157 @@
+---
+// Redesign preview of an individual business question, e.g.
+// /business-question/how-is-my-brand-performing-versus-competitors. Content: src/content/business-questions/*.json
+import NewLayout from '../../../layouts/NewLayout.astro';
+import PageHero from '../../../components/new/page/PageHero.astro';
+import ChatCard, { type ChatMessage } from '../../../components/new/page/ChatCard.astro';
+import Explainer from '../../../components/new/page/Explainer.astro';
+import QuoteCard from '../../../components/new/page/QuoteCard.astro';
+import TopicCard from '../../../components/new/page/TopicCard.astro';
+import QuestionList from '../../../components/new/page/QuestionList.astro';
+import BrandMark from '../../../components/new/ui/BrandMark.astro';
+import FinalCta from '../../../components/new/shared/FinalCta.astro';
+import { getBusinessQuestions, getBusinessAreas, getInsights, getTestimonialById } from '../../../lib/hub';
+import { getTeam } from '../../../lib/cms';
+import { getPerson } from '../../../lib/new-design';
+import { markForArea, markForInsight } from '../../../lib/brand-marks';
+import { questionItems } from '../../../lib/hub-items';
+import { newHref } from '../../../lib/design';
+import { breadcrumbLd } from '../../../lib/seo';
+
+export async function getStaticPaths() {
+  const questions = await getBusinessQuestions();
+  return questions.map((d) => ({ params: { slug: d.slug }, props: { d, all: questions } }));
+}
+
+const { d, all } = Astro.props;
+const [areas, insights, team] = await Promise.all([getBusinessAreas(), getInsights(), getTeam()]);
+const area = areas.find((a) => a.slug === d.businessArea);
+const testimonial = await getTestimonialById(d.relatedTestimonial);
+const messages: ChatMessage[] = await Promise.all(
+  d.teamMessages.map(async (m) => {
+    const member = team.find((t) => t._id === m.person);
+    return { message: m.message, person: member ? ((await getPerson(member.slug)) ?? null) : null };
+  }),
+);
+const related = insights.filter((i) => d.businessArea && i.businessAreas.includes(d.businessArea));
+const more = questionItems(
+  all.filter((q) => q.slug !== d.slug && q.businessArea === d.businessArea),
+  areas,
+  { label: false },
+);
+
+const seo = {
+  title: d.name,
+  description: d.shortDescription,
+  ogImage: d.headerImage?.url,
+  jsonLd: breadcrumbLd([
+    { name: 'Business Questions', path: '/business-questions' },
+    ...(area ? [{ name: area.name, path: `/business-questions/${area.slug}` }] : []),
+    { name: d.name, path: `/business-question/${d.slug}` },
+  ]),
+};
+---
+<NewLayout seo={seo}>
+  <PageHero
+    crumbs={[
+      { label: 'Business questions', href: newHref('/business-questions') },
+      ...(area ? [{ label: area.name, href: newHref(`/business-questions/${area.slug}`) }] : []),
+      { label: d.name },
+    ]}
+    eyebrow={area ? `${area.name} question` : 'Business question'}
+    title={d.name}
+    lead={d.shortDescription}
+    noteHtml={d.additionalDescriptionHtml}
+    secondary={{ label: 'How we answer it', href: '#how' }}
+    size="md"
+  >
+    <div slot="media" class="bqq-media">
+      <span class="bqq-mark" aria-hidden="true"><BrandMark name={markForArea(d.businessArea)} /></span>
+      {messages.length > 0 && <ChatCard messages={messages} />}
+    </div>
+  </PageHero>
+
+  <Explainer
+    id="how"
+    eyebrow="How it works"
+    title="How Bounce answers this business question for you"
+    html={d.explainerHtml}
+    talkTitle={d.cta.heading}
+    talkText={d.cta.support ?? undefined}
+  />
+
+  {testimonial && <QuoteCard testimonial={testimonial} caseStudy={d.relatedCaseStudy} />}
+
+  {related.length > 0 && (
+    <section class="n-section n-section--soft" aria-labelledby="bqq-insights-title">
+      <div class="n-container">
+        <div class="n-section-head">
+          <p class="n-eyebrow">Business insights</p>
+          <h2 class="n-h2" id="bqq-insights-title">{area ? `Insights for ${area.name.toLowerCase()} teams` : 'Discover more insights'}</h2>
+        </div>
+        <ul class="n-cards n-cards--3" role="list">
+          {related.map((i) => (
+            <li>
+              <TopicCard href={newHref(`/insight/${i.slug}`)} mark={markForInsight(i.slug)} title={i.name} text={i.shortDescription} />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  {more.length > 0 && (
+    <section class="n-section" aria-labelledby="bqq-more-title">
+      <div class="n-container">
+        <div class="n-section-head">
+          <p class="n-eyebrow">I want to know...</p>
+          <h2 class="n-h2" id="bqq-more-title">More {area ? `${area.name.toLowerCase()} ` : ''}questions</h2>
+        </div>
+        <QuestionList items={more} />
+      </div>
+    </section>
+  )}
+
+  <FinalCta />
+</NewLayout>
+
+<style>
+  .bqq-media {
+    position: relative;
+    display: grid;
+    justify-items: end;
+    padding: 0 0 2.5rem 2.5rem;
+  }
+  .bqq-mark {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 8rem;
+    height: 8rem;
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    background: var(--bg-soft);
+    box-shadow: var(--shadow);
+    rotate: -5deg;
+  }
+  .bqq-mark :global(svg) {
+    width: 86%;
+    height: auto;
+  }
+  .bqq-media :global(.cc) {
+    position: relative;
+    z-index: 1;
+  }
+  @media (max-width: 991px) {
+    .bqq-media {
+      justify-items: start;
+      padding: 0;
+    }
+    .bqq-mark {
+      display: none;
+    }
+  }
+</style>

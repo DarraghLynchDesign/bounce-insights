@@ -1,0 +1,74 @@
+---
+// "Talk to us" card: three real researchers, a line of copy and the demo button. Sits beside long copy
+// (sticky on desktop) so the next step is always in reach.
+import Button from '../ui/Button.astro';
+import { getPeople, RESEARCH_TEAM } from '../../../lib/new-design';
+import { newHref } from '../../../lib/design';
+
+interface Props {
+  title?: string;
+  text?: string;
+  people?: string[];
+  label?: string;
+}
+const {
+  title = 'Talk to our research team',
+  text = "Tell us your question and we'll show you how Bounce answers it, in days.",
+  people = RESEARCH_TEAM.slice(0, 3),
+  label = 'Talk to us',
+} = Astro.props;
+const faces = await getPeople(people);
+---
+<div class="tk">
+  {faces.length > 0 && (
+    <div class="tk__faces">
+      {faces.map((p) => <img src={p.avatar} alt={p.name} title={`${p.name}, ${p.role}`} width="64" height="64" loading="lazy" decoding="async" />)}
+    </div>
+  )}
+  <p class="tk__title">{title}</p>
+  {text && <p class="tk__text">{text}</p>}
+  <Button href={newHref('/contact')} class="tk__btn">{label}</Button>
+</div>
+
+<style>
+  .tk {
+    display: grid;
+    justify-items: start;
+    gap: 0.75rem;
+    padding: 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    background: #fff;
+    box-shadow: var(--shadow-sm);
+  }
+  .tk__faces {
+    display: flex;
+    margin-bottom: 0.25rem;
+  }
+  .tk__faces img {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    object-fit: cover;
+    background: var(--bg-muted);
+    box-shadow: 0 0 0 2px #fff, 0 0 0 3px var(--line);
+  }
+  .tk__faces img + img {
+    margin-left: -0.625rem;
+  }
+  .tk__title {
+    font-size: var(--fs-h4);
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -0.012em;
+    text-wrap: balance;
+  }
+  .tk__text {
+    color: var(--ink-3);
+    font-size: var(--fs-sm);
+    line-height: 1.5;
+  }
+  .tk :global(.tk__btn) {
+    margin-top: 0.5rem;
+  }
+</style>

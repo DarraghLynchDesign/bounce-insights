@@ -65,3 +65,11 @@ export const markForArea = (slug?: string | null): BrandMarkName => (slug && ARE
 export const markForInsight = (slug?: string | null): BrandMarkName => (slug && INSIGHT_MARKS[slug]) || 'bounce';
 /** Business questions have no icon of their own: they use their business area's. */
 export const markForQuestion = (q: { businessArea?: string | null }): BrandMarkName => markForArea(q.businessArea);
+
+/** Insight categories (testing, tracking, usage and attitudes) borrow a general icon that says what they do. */
+export const CATEGORY_MARKS: Record<string, BrandMarkName> = {
+  testing: 'survey',
+  tracking: 'trend',
+  'usage-attitudes': 'audience',
+};
+export const markForCategory = (slug?: string | null): BrandMarkName => (slug && CATEGORY_MARKS[slug]) || 'insight';

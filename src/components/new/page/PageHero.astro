@@ -1,0 +1,150 @@
+---
+// Inner-page hero for the new design: the homepage's grid background, breadcrumbs, a mono eyebrow (or the
+// avatar pill), the title with an optional highlighted phrase, a lead and the actions. Anything passed
+// in the "media" slot (or a `mark`) sits on the right; without either the copy runs wider on its own.
+//
+// Highlight a phrase by writing {accent} in the title and passing the phrase as `accent`, as in FinalCta.
+import Grid from '../ui/Grid.astro';
+import Button from '../ui/Button.astro';
+import Highlight from '../ui/Highlight.astro';
+import AvatarPill from '../ui/AvatarPill.astro';
+import Crumbs, { type Crumb } from './Crumbs.astro';
+import MarkTile from './MarkTile.astro';
+import type { BrandMarkName } from '../ui/BrandMark.astro';
+import { newHref } from '../../../lib/design';
+
+interface Props {
+  title: string;
+  accent?: string;
+  eyebrow?: string;
+  /** Show the avatar pill with this label instead of the plain eyebrow */
+  pill?: string;
+  lead?: string;
+  crumbs?: Crumb[];
+  mark?: BrandMarkName;
+  markTone?: 'soft' | 'blush' | 'ink';
+  /** Primary action; pass false for none */
+  primary?: { label: string; href: string } | false;
+  secondary?: { label: string; href: string };
+  /** A second line of supporting copy (HTML from the content files) */
+  noteHtml?: string;
+  seed?: number;
+  size?: 'lg' | 'md';
+}
+const {
+  title,
+  accent,
+  eyebrow,
+  pill,
+  lead,
+  crumbs,
+  mark,
+  markTone = 'soft',
+  primary = { label: 'Book a demo', href: newHref('/contact') },
+  secondary,
+  noteHtml,
+  seed = 17,
+  size = 'lg',
+} = Astro.props;
+const [before, after] = title.split('{accent}');
+const hasMedia = Astro.slots.has('media') || Boolean(mark);
+---
+<section class:list={['ph n-has-grid', hasMedia && 'ph--media', `ph--${size}`]}>
+  <Grid variant="top" soft interactive />
+  <div class="n-container ph__inner">
+    <div class="ph__copy">
+      {crumbs && crumbs.length > 1 && <Crumbs items={crumbs} />}
+      {pill ? <AvatarPill label={pill} /> : eyebrow && <p class="n-eyebrow">{eyebrow}</p>}
+      <h1 class="ph__title">
+        {before}{after !== undefined && accent && <Highlight seed={seed}>{accent}</Highlight>}{after}
+      </h1>
+      {lead && <p class="n-lead ph__lead">{lead}</p>}
+      {noteHtml && <div class="ph__note" set:html={noteHtml} />}
+      <slot />
+      {(primary || secondary) && (
+        <div class="ph__actions">
+          {primary && <Button href={primary.href} size="lg">{primary.label}</Button>}
+          {secondary && <Button href={secondary.href} variant="secondary" size="lg" ball={false}>{secondary.label}</Button>}
+        </div>
+      )}
+    </div>
+    {hasMedia && (
+      <div class="ph__media">
+        {Astro.slots.has('media') ? <slot name="media" /> : mark && <MarkTile mark={mark} tone={markTone} />}
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+  .ph {
+    position: relative;
+    padding-block: clamp(2.5rem, 1.5rem + 4vw, 5rem) clamp(3.5rem, 2rem + 4vw, 6rem);
+    border-bottom: 1px solid var(--line);
+    overflow: clip;
+  }
+  .ph__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(2.5rem, 1rem + 4vw, 5rem);
+  }
+  .ph--media .ph__inner {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  }
+  .ph__copy {
+    display: grid;
+    justify-items: start;
+    align-content: center;
+    gap: 1.5rem;
+    max-width: 46rem;
+  }
+  .ph__copy > :global(.crumbs) {
+    margin-bottom: 0.5rem;
+  }
+  .ph__title {
+    max-width: 20ch;
+    font-size: var(--fs-display);
+    font-weight: 500;
+    line-height: 1.04;
+    letter-spacing: -0.038em;
+    text-wrap: balance;
+  }
+  .ph--lg .ph__title {
+    font-size: clamp(2.5rem, 1.6rem + 2.8vw, 4rem);
+    line-height: 1.02;
+  }
+  .ph__lead {
+    max-width: 38rem;
+  }
+  .ph__note {
+    max-width: 38rem;
+    color: var(--ink-3);
+    text-wrap: pretty;
+  }
+  .ph__note :global(p:empty),
+  .ph__note :global(p:has(> br:only-child)) {
+    display: none;
+  }
+  .ph__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+  }
+  .ph__media {
+    display: grid;
+    min-width: 0;
+  }
+  @media (max-width: 991px) {
+    .ph--media .ph__inner {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 479px) {
+    .ph__actions {
+      display: grid;
+      width: 100%;
+    }
+  }
+</style>
