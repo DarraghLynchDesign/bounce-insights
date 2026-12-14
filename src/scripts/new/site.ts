@@ -53,6 +53,8 @@ function initHeader() {
     sheet.addEventListener('click', (e) => (e.target as HTMLElement).closest('a') && setOpen(false));
     document.addEventListener('keydown', (e) => e.key === 'Escape' && setOpen(false));
     desktop.addEventListener('change', () => setOpen(false));
+    // Coming back with the browser's back button can restore the page as it was left: menu open, page locked.
+    window.addEventListener('pageshow', (e) => e.persisted && setOpen(false));
   }
 }
 
