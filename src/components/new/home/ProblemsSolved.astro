@@ -42,7 +42,7 @@ const problems: {
     proof: "‘I'll feed it into Bounce’ is a regular starting point for projects now. I love that it doesn't hallucinate, spots gaps in our existing research, and highlights contradictions.",
     logo: '/assets/wf/6a2947fe67111ab81379d3ad_kepak-logo.svg',
     client: 'Kepak',
-    mark: 'bars',
+    mark: 'search',
     photo: {
       ...img('6a30b8e57738e1c1c1d6672b_Kepak-Image', [400, 800, 1600]),
       alt: 'Three men watching a herd of brown cows grazing in a green field',
@@ -146,6 +146,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     letter-spacing: -0.04em;
   }
   .ps__num {
+    font-family: var(--font-mono);
     color: var(--pink-text);
     font-size: 0.8125rem;
     font-weight: 500;

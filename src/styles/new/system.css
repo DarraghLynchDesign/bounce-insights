@@ -29,6 +29,8 @@
 
   /* Type */
   --font: 'General Sans', Generalsans, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  /* Eyebrows, labels, numbers and other small meta text */
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --fs-display: clamp(2.375rem, 1.6rem + 2.3vw, 3.5rem);
   --fs-h2: clamp(1.875rem, 1.4rem + 1.5vw, 2.75rem);
   --fs-h3: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem);
@@ -170,9 +172,12 @@ ul[role='list'], ol[role='list'] { list-style: none; padding: 0; }
   align-items: center;
   gap: 0.5rem;
   color: var(--pink-text);
-  font-size: var(--fs-xs);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0.005em;
+  letter-spacing: 0.06em;
+  line-height: 1.3;
+  text-transform: uppercase;
 }
 .n-eyebrow::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--pink); flex: none; }
 .n-eyebrow--plain::before { display: none; }
@@ -190,9 +195,10 @@ ul[role='list'], ol[role='list'] { list-style: none; padding: 0; }
   color: var(--ink-3);
 }
 .n-pill__label {
+  font-family: var(--font-mono);
   font-size: 0.6875rem;
   font-weight: 500;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.06em;
   line-height: 1;
   text-transform: uppercase;
 }
@@ -276,6 +282,7 @@ ul[role='list'], ol[role='list'] { list-style: none; padding: 0; }
   border-radius: 999px;
   background: #fff;
   color: var(--ink-2);
+  font-family: var(--font-mono);
   font-size: 0.75rem;
   font-weight: 500;
   white-space: nowrap;
