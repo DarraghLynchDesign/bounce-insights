@@ -5,7 +5,7 @@ import PageHero from '../../../components/new/page/PageHero.astro';
 import Explainer from '../../../components/new/page/Explainer.astro';
 import QuoteCard from '../../../components/new/page/QuoteCard.astro';
 import TopicCard from '../../../components/new/page/TopicCard.astro';
-import FinalCta from '../../../components/new/shared/FinalCta.astro';
+import DemoForm from '../../../components/new/shared/DemoForm.astro';
 import { getInsights, getBusinessAreas, getTestimonialById } from '../../../lib/hub';
 import { markForInsight } from '../../../lib/brand-marks';
 import { accentLast } from '../../../lib/hub-items';
@@ -74,8 +74,7 @@ const { title, accent } = accentLast(d.h1);
     eyebrow="How it works"
     title={`How Bounce runs ${d.name.toLowerCase()} for you`}
     html={d.explainerHtml}
-    talkTitle={d.cta.heading}
-    talkText={d.cta.support ?? undefined}
+    talkHref="#contact-form"
   />
 
   {testimonial && <QuoteCard testimonial={testimonial} caseStudy={d.relatedCaseStudy} />}
@@ -98,7 +97,7 @@ const { title, accent } = accentLast(d.h1);
     </section>
   )}
 
-  <FinalCta />
+  <DemoForm heading={d.cta.heading} support={d.cta.support} />
 </NewLayout>
 
 <style>

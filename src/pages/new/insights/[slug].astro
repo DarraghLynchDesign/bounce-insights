@@ -6,7 +6,7 @@ import PageHero from '../../../components/new/page/PageHero.astro';
 import TopicCard from '../../../components/new/page/TopicCard.astro';
 import QuestionList from '../../../components/new/page/QuestionList.astro';
 import Explainer from '../../../components/new/page/Explainer.astro';
-import FinalCta from '../../../components/new/shared/FinalCta.astro';
+import DemoForm from '../../../components/new/shared/DemoForm.astro';
 import { getInsightCategories, getInsights, getBusinessQuestions, getBusinessAreas } from '../../../lib/hub';
 import { markForArea, markForCategory, markForInsight } from '../../../lib/brand-marks';
 import { questionItems, accentLast } from '../../../lib/hub-items';
@@ -73,8 +73,7 @@ const others = cats.filter((c) => c.slug !== d.slug);
     eyebrow={`Why ${d.name.toLowerCase()}`}
     title={`What ${d.name.toLowerCase()} can do for your business`}
     html={d.explainerHtml}
-    talkTitle={d.cta.heading}
-    talkText={d.cta.support ?? undefined}
+    talkHref="#contact-form"
   />
 
   {items.length > 0 && (
@@ -110,5 +109,5 @@ const others = cats.filter((c) => c.slug !== d.slug);
     </div>
   </section>
 
-  <FinalCta />
+  <DemoForm heading={d.cta.heading} support={d.cta.support} />
 </NewLayout>

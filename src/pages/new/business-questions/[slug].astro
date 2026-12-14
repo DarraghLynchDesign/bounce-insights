@@ -6,7 +6,7 @@ import PageHero from '../../../components/new/page/PageHero.astro';
 import QuestionList from '../../../components/new/page/QuestionList.astro';
 import TopicCard from '../../../components/new/page/TopicCard.astro';
 import Explainer from '../../../components/new/page/Explainer.astro';
-import FinalCta from '../../../components/new/shared/FinalCta.astro';
+import DemoForm from '../../../components/new/shared/DemoForm.astro';
 import { getBusinessAreas, getInsights, getBusinessQuestions } from '../../../lib/hub';
 import { markForArea, markForInsight } from '../../../lib/brand-marks';
 import { questionItems, accentLast } from '../../../lib/hub-items';
@@ -64,8 +64,7 @@ const { title, accent } = accentLast(d.h1);
     eyebrow={`Bounce for ${d.name.toLowerCase()} teams`}
     title={`How Bounce helps your ${d.name.toLowerCase()} team make better decisions`}
     html={d.explainerHtml}
-    talkTitle={d.cta.heading}
-    talkText={d.cta.support ?? undefined}
+    talkHref="#contact-form"
   />
 
   {insights.length > 0 && (
@@ -102,5 +101,5 @@ const { title, accent } = accentLast(d.h1);
     </div>
   </section>
 
-  <FinalCta />
+  <DemoForm heading={d.cta.heading} support={d.cta.support} />
 </NewLayout>

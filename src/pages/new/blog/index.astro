@@ -3,7 +3,7 @@
 import NewLayout from '../../../layouts/NewLayout.astro';
 import PageHero from '../../../components/new/page/PageHero.astro';
 import PostsIndex from '../../../components/new/posts/PostsIndex.astro';
-import FinalCta from '../../../components/new/shared/FinalCta.astro';
+import DemoForm from '../../../components/new/shared/DemoForm.astro';
 import { newHref } from '../../../lib/design';
 
 const description =
@@ -28,5 +28,5 @@ const seo = {
     secondary={{ label: 'Read our guides', href: newHref('/guides') }}
   />
   <PostsIndex type="blog" />
-  <FinalCta />
+  <DemoForm />
 </NewLayout>

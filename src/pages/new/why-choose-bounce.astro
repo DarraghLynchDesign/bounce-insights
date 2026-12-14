@@ -10,7 +10,7 @@ import TalkCard from '../../components/new/page/TalkCard.astro';
 import Icon from '../../components/new/ui/Icon.astro';
 import BrandMark, { type BrandMarkName } from '../../components/new/ui/BrandMark.astro';
 import LogoBounce from '../../components/new/home/LogoBounce.astro';
-import FinalCta from '../../components/new/shared/FinalCta.astro';
+import DemoForm from '../../components/new/shared/DemoForm.astro';
 import CaseQuotes, { type CaseQuote } from '../../components/new/why/CaseQuotes.astro';
 import { getCaseStudies, getTestimonialById } from '../../lib/cms';
 import { getPerson } from '../../lib/new-design';
@@ -180,6 +180,7 @@ for (const s of stories) {
           title="Still have questions?"
           text="To find out more about your brand, ask us a question."
           label="Talk to us"
+          href="#contact-form"
         />
       </div>
       <Faq items={faqs} />
@@ -198,7 +199,7 @@ for (const s of stories) {
     </section>
   )}
 
-  <FinalCta />
+  <DemoForm />
 </NewLayout>
 
 <style>

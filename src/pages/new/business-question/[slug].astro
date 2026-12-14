@@ -9,7 +9,7 @@ import QuoteCard from '../../../components/new/page/QuoteCard.astro';
 import TopicCard from '../../../components/new/page/TopicCard.astro';
 import QuestionList from '../../../components/new/page/QuestionList.astro';
 import BrandMark from '../../../components/new/ui/BrandMark.astro';
-import FinalCta from '../../../components/new/shared/FinalCta.astro';
+import DemoForm from '../../../components/new/shared/DemoForm.astro';
 import { getBusinessQuestions, getBusinessAreas, getInsights, getTestimonialById } from '../../../lib/hub';
 import { getTeam } from '../../../lib/cms';
 import { getPerson } from '../../../lib/new-design';
@@ -71,8 +71,7 @@ const seo = {
     eyebrow="How it works"
     title="How Bounce answers this business question for you"
     html={d.explainerHtml}
-    talkTitle={d.cta.heading}
-    talkText={d.cta.support ?? undefined}
+    talkHref="#contact-form"
   />
 
   {testimonial && <QuoteCard testimonial={testimonial} caseStudy={d.relatedCaseStudy} />}
@@ -107,7 +106,7 @@ const seo = {
     </section>
   )}
 
-  <FinalCta />
+  <DemoForm heading={d.cta.heading} support={d.cta.support} />
 </NewLayout>
 
 <style>

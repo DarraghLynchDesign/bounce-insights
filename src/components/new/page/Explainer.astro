@@ -9,10 +9,11 @@ interface Props {
   html?: string;
   talkTitle?: string;
   talkText?: string;
+  talkHref?: string;
   soft?: boolean;
   id?: string;
 }
-const { eyebrow, title, html, talkTitle, talkText, soft = false, id } = Astro.props;
+const { eyebrow, title, html, talkTitle, talkText, talkHref, soft = false, id } = Astro.props;
 ---
 <section class:list={['n-section ex', soft && 'n-section--soft']} id={id} aria-labelledby={id ? `${id}-title` : undefined}>
   <div class="n-container ex__inner">
@@ -20,13 +21,13 @@ const { eyebrow, title, html, talkTitle, talkText, soft = false, id } = Astro.pr
       <div class="ex__sticky">
         {eyebrow && <p class="n-eyebrow">{eyebrow}</p>}
         <h2 class="n-h2 ex__title" id={id ? `${id}-title` : undefined}>{title}</h2>
-        <TalkCard title={talkTitle} text={talkText} />
+        <TalkCard title={talkTitle} text={talkText} href={talkHref} />
       </div>
     </div>
     <div class="ex__body">
       {html && <div class="n-prose" set:html={html} />}
       <slot />
-      <div class="ex__talk-sm"><TalkCard title={talkTitle} text={talkText} /></div>
+      <div class="ex__talk-sm"><TalkCard title={talkTitle} text={talkText} href={talkHref} /></div>
     </div>
   </div>
 </section>

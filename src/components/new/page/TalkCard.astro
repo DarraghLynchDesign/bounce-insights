@@ -10,12 +10,15 @@ interface Props {
   text?: string;
   people?: string[];
   label?: string;
+  /** Where the button goes: the contact page, or #contact-form on pages that end with the demo form */
+  href?: string;
 }
 const {
   title = 'Talk to our research team',
   text = "Tell us your question and we'll show you how Bounce answers it, in days.",
   people = RESEARCH_TEAM.slice(0, 3),
   label = 'Talk to us',
+  href = newHref('/contact'),
 } = Astro.props;
 const faces = await getPeople(people);
 ---
@@ -27,7 +30,7 @@ const faces = await getPeople(people);
   )}
   <p class="tk__title">{title}</p>
   {text && <p class="tk__text">{text}</p>}
-  <Button href={newHref('/contact')} class="tk__btn">{label}</Button>
+  <Button href={href} class="tk__btn">{label}</Button>
 </div>
 
 <style>
