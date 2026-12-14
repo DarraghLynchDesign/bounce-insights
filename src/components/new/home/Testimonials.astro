@@ -9,7 +9,7 @@ const {
   lead = 'From global drinks brands to Ireland’s favourite grocers, teams use Bounce to get answers they can stand behind.',
 } = Astro.props;
 
-// One-colour, trimmed client logos (made by scripts/new-design/make-mono-logos.cjs).
+// Client logos in their brand colours, cropped to their visible content (made by scripts/new-design/make-card-logos.cjs).
 // Each is sized to the same visual area, so a wide wordmark and a stacked mark read at the same weight.
 // `weight` nudges the area for logos drawn with very heavy or very thin strokes.
 const LOGO_AREA = 3000; // px² at 1x
@@ -230,7 +230,6 @@ const quotes = [
     display: block;
     max-width: 100%;
     height: auto;
-    opacity: 0.88;
   }
   .tm__card blockquote {
     display: grid;

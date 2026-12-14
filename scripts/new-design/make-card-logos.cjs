@@ -1,16 +1,16 @@
-// Makes matching one-colour versions of client logos for the redesign's testimonial cards.
-// Each logo is rendered at high resolution, its empty space trimmed, and every visible pixel turned into
-// the ink colour (dark and mid tones become solid ink, white details such as outlines become clear).
+// Makes trimmed versions of client logos for the redesign's testimonial cards.
+// Each logo is rendered at high resolution in its own brand colours and cropped to its visible content,
+// so the card can size every logo by the same visual area. White parts (such as Tropicana's outline)
+// are kept but don't count towards the crop, since they disappear on the white card.
 // Output: public/assets/new/logos/<name>.png
 //
-// Usage (with the dev server running on :4321): node scripts/new-design/make-mono-logos.cjs
+// Usage (with the dev server running on :4321): node scripts/new-design/make-card-logos.cjs
 const fs = require('node:fs');
 const path = require('node:path');
 const { chromium } = require('playwright');
 
 const BASE = process.env.BASE_URL || 'http://127.0.0.1:4321';
 const OUT = path.join(__dirname, '../../public/assets/new/logos');
-const INK = [17, 17, 16];
 const SCALE = 3; // 3x the SVG size (~420px wide): sharp at 2x on cards where logos show at ~100-125px
 
 const LOGOS = {
@@ -30,7 +30,7 @@ const LOGOS = {
 
   for (const [name, src] of Object.entries(LOGOS)) {
     const result = await page.evaluate(
-      async ({ src, scale, ink }) => {
+      async ({ src, scale }) => {
         const img = new Image();
         img.src = src;
         await img.decode();
@@ -47,16 +47,9 @@ const LOGOS = {
         for (let y = 0; y < h; y++) {
           for (let x = 0; x < w; x++) {
             const i = (y * w + x) * 4;
-            const a = px[i + 3] / 255;
-            // Relative luminance; anything darker than ~0.8 is solid ink, white fades to clear.
+            // Only pixels that show on a white card count: visible and not near-white.
             const lum = (0.2126 * px[i] + 0.7152 * px[i + 1] + 0.0722 * px[i + 2]) / 255;
-            const k = Math.min(1, Math.max(0, (0.92 - lum) / 0.12));
-            const alpha = Math.round(a * k * 255);
-            px[i] = ink[0];
-            px[i + 1] = ink[1];
-            px[i + 2] = ink[2];
-            px[i + 3] = alpha;
-            if (alpha > 24) {
+            if (px[i + 3] > 24 && lum < 0.9) {
               if (x < x0) x0 = x;
               if (x > x1) x1 = x;
               if (y < y0) y0 = y;
@@ -64,7 +57,6 @@ const LOGOS = {
             }
           }
         }
-        ctx.putImageData(data, 0, 0);
         const pad = 2;
         x0 = Math.max(0, x0 - pad);
         y0 = Math.max(0, y0 - pad);
@@ -76,7 +68,7 @@ const LOGOS = {
         out.getContext('2d').drawImage(c, x0, y0, out.width, out.height, 0, 0, out.width, out.height);
         return { url: out.toDataURL('image/png'), width: out.width, height: out.height };
       },
-      { src, scale: SCALE, ink: INK },
+      { src, scale: SCALE },
     );
     const file = path.join(OUT, `${name}.png`);
     fs.writeFileSync(file, Buffer.from(result.url.split(',')[1], 'base64'));
