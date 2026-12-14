@@ -1,6 +1,5 @@
 ---
-// Inner-page hero for the new design: the homepage's grid background, breadcrumbs, a mono eyebrow (or the
-// avatar pill), the title with an optional highlighted phrase, a lead and the actions. Anything passed
+// Inner-page hero for the new design: the homepage's grid background, a mono eyebrow (or the avatar pill), the title with an optional highlighted phrase, a lead and the actions. Anything passed
 // in the "media" slot (or a `mark`) sits on the right; without either the copy runs wider on its own.
 // `align="center"` centres the copy instead, and the "below" slot runs full container width under it,
 // which suits wide photos.
@@ -10,7 +9,6 @@ import Grid from '../ui/Grid.astro';
 import Button from '../ui/Button.astro';
 import Highlight from '../ui/Highlight.astro';
 import AvatarPill from '../ui/AvatarPill.astro';
-import Crumbs, { type Crumb } from './Crumbs.astro';
 import MarkTile from './MarkTile.astro';
 import type { BrandMarkName } from '../ui/BrandMark.astro';
 import { newHref } from '../../../lib/design';
@@ -22,7 +20,6 @@ interface Props {
   /** Show the avatar pill with this label instead of the plain eyebrow */
   pill?: string;
   lead?: string;
-  crumbs?: Crumb[];
   mark?: BrandMarkName;
   markTone?: 'soft' | 'blush' | 'ink';
   /** Primary action; pass false for none */
@@ -40,7 +37,6 @@ const {
   eyebrow,
   pill,
   lead,
-  crumbs,
   mark,
   markTone = 'soft',
   primary = { label: 'Book a demo', href: newHref('/contact') },
@@ -58,7 +54,6 @@ const hasBelow = Astro.slots.has('below');
   <Grid variant="top" soft interactive />
   <div class="n-container ph__inner">
     <div class="ph__copy">
-      {crumbs && crumbs.length > 1 && <Crumbs items={crumbs} />}
       {pill ? <AvatarPill label={pill} /> : eyebrow && <p class="n-eyebrow">{eyebrow}</p>}
       <h1 class="ph__title">
         {before}{after !== undefined && accent && <Highlight seed={seed}>{accent}</Highlight>}{after}
@@ -108,9 +103,6 @@ const hasBelow = Astro.slots.has('below');
     align-content: center;
     gap: 1.5rem;
     max-width: 46rem;
-  }
-  .ph__copy > :global(.crumbs) {
-    margin-bottom: 0.5rem;
   }
   .ph__title {
     max-width: 20ch;

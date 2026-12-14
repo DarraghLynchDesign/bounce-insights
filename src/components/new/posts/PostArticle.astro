@@ -1,5 +1,5 @@
 ---
-// A blog post or guide in the new design. The header: breadcrumbs, a mono meta line (category, date,
+// A blog post or guide in the new design. The header: a mono meta line (category, date,
 // read time), the title, summary, byline and share links. The body: a sticky aside ("On this page" when
 // the post has sections, and the talk-to-us card) beside the main image and the rich text in .n-prose.
 import type { Post } from '../../../lib/types';
@@ -12,7 +12,6 @@ import { SITE } from '../../../lib/site';
 import { newHref } from '../../../lib/design';
 import Grid from '../ui/Grid.astro';
 import Icon from '../ui/Icon.astro';
-import Crumbs from '../page/Crumbs.astro';
 import TalkCard from '../page/TalkCard.astro';
 import { shortDate, readTime, stripLeadingTitle, cleanBody, outline } from './post-utils';
 
@@ -45,7 +44,6 @@ const updated = post.updatedAt && shortDate(post.updatedAt) !== shortDate(post.p
 <section class="pa-head n-has-grid">
   <Grid variant="top" soft interactive />
   <div class="n-container pa-head__inner">
-    <Crumbs items={[section, { label: post.title }]} />
     <p class="pa-head__meta">
       {post.category && <span class="pa-head__cat">{post.category.name}</span>}
       <time datetime={post.publishedAt}>{shortDate(post.publishedAt)}</time>
@@ -159,16 +157,6 @@ const updated = post.updatedAt && shortDate(post.updatedAt) !== shortDate(post.p
   }
   .pa-head__inner > :global(*) {
     max-width: 44rem;
-  }
-  .pa-head__inner > :global(.crumbs) {
-    max-width: 100%;
-    margin-bottom: clamp(1.75rem, 1.25rem + 1.5vw, 2.75rem);
-  }
-  .pa-head__inner > :global(.crumbs span[aria-current]) {
-    display: -webkit-box;
-    overflow: hidden;
-    -webkit-line-clamp: 1;
-    -webkit-box-orient: vertical;
   }
   .pa-head__meta {
     display: flex;

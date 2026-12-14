@@ -1,6 +1,6 @@
 ---
-// Redesign preview of /why-choose-bounce: how Bounce turns a question into a decision, the manifesto,
-// awards, FAQs and two client stories.
+// Redesign preview of /why-choose-bounce: how Bounce turns a question into a decision, awards, FAQs and
+// two client stories.
 import NewLayout from '../../layouts/NewLayout.astro';
 import PageHero from '../../components/new/page/PageHero.astro';
 import ChatCard from '../../components/new/page/ChatCard.astro';
@@ -40,12 +40,6 @@ const engines: { name: string; mark: BrandMarkName }[] = [
   { name: 'Survey Engine', mark: 'survey' },
   { name: 'Data Engine', mark: 'bars' },
   { name: 'Insights Engine', mark: 'insight' },
-];
-
-const manifesto: { text: string; mark: BrandMarkName }[] = [
-  { text: 'Innovative Solutions for Consumer Understanding', mark: 'spark' },
-  { text: 'Seamless Connection with Your Target Audience', mark: 'audience' },
-  { text: 'Confident Decision-Making with Data-Driven Insights', mark: 'target' },
 ];
 
 const awards = [
@@ -156,40 +150,7 @@ for (const s of stories) {
     </div>
   </section>
 
-  <section class="n-section n-section--soft" aria-labelledby="wy-manifesto-title">
-    <div class="n-container wy-manifesto">
-      <div class="wy-manifesto__cover">
-        <img
-          src="/assets/wf/66313cd3a8be8ccb1269c779_Bounce-Insights-Platform-Manifest-Cover-2024-Edition.svg"
-          alt="Cover of the Bounce Insights Platform Manifesto, 2024 edition"
-          width="497"
-          height="690"
-          loading="lazy"
-          decoding="async"
-        />
-      </div>
-      <div class="wy-manifesto__copy">
-        <p class="n-eyebrow">Our manifesto</p>
-        <h2 class="n-h2" id="wy-manifesto-title">Our insights manifesto</h2>
-        <p class="n-lead n-muted">
-          We believe in the power of consumer insights to drive strategic decision-making. Our Insight Platform
-          Manifesto outlines our philosophy and strategic approach to help you better understand your target audience
-          and make confident business decisions.
-        </p>
-        <p class="wy-manifesto__label">In our manifesto...</p>
-        <ul class="wy-manifesto__list" role="list">
-          {manifesto.map((m) => (
-            <li>
-              <span class="wy-manifesto__mark"><BrandMark name={m.mark} tone="none" /></span>
-              {m.text}
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="n-section" aria-labelledby="wy-awards-title">
+  <section class="n-section n-section--soft" aria-labelledby="wy-awards-title">
     <div class="n-container">
       <div class="n-section-head n-section-head--center">
         <p class="n-eyebrow">Recognition</p>
@@ -210,7 +171,7 @@ for (const s of stories) {
     </div>
   </section>
 
-  <section class="n-section n-section--soft" aria-labelledby="wy-faq-title">
+  <section class="n-section" aria-labelledby="wy-faq-title">
     <div class="n-container wy-faq">
       <div class="wy-faq__aside">
         <p class="n-eyebrow">FAQs</p>
@@ -226,7 +187,7 @@ for (const s of stories) {
   </section>
 
   {quotes.length > 0 && (
-    <section class="n-section" aria-labelledby="wy-quotes-title">
+    <section class="n-section n-section--soft" aria-labelledby="wy-quotes-title">
       <div class="n-container">
         <div class="n-section-head n-section-head--center">
           <p class="n-eyebrow">Client stories</p>
@@ -333,65 +294,6 @@ for (const s of stories) {
     text-wrap: balance;
   }
 
-  /* Manifesto */
-  .wy-manifesto {
-    display: grid;
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-    align-items: center;
-    gap: clamp(2.5rem, 1rem + 5vw, 6rem);
-  }
-  .wy-manifesto__cover {
-    display: grid;
-    place-items: center;
-    padding: clamp(1.5rem, 1rem + 3vw, 3.5rem);
-    border: 1px solid var(--line);
-    border-radius: var(--r-xl);
-    background: #fff;
-  }
-  .wy-manifesto__cover img {
-    width: 100%;
-    max-width: 18rem;
-    height: auto;
-    border-radius: 0.5rem;
-    box-shadow: var(--shadow-lg);
-  }
-  .wy-manifesto__copy {
-    display: grid;
-    justify-items: start;
-    gap: 1.25rem;
-  }
-  .wy-manifesto__label {
-    margin-top: 1rem;
-    color: var(--ink-3);
-    font-family: var(--font-mono);
-    font-size: var(--fs-sm);
-  }
-  .wy-manifesto__list {
-    display: grid;
-    width: 100%;
-    border-top: 1px solid var(--line-strong);
-  }
-  .wy-manifesto__list li {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    padding-block: 0.875rem;
-    border-bottom: 1px solid var(--line);
-    font-weight: 500;
-    letter-spacing: -0.01em;
-  }
-  .wy-manifesto__mark {
-    flex: none;
-    display: grid;
-    place-items: center;
-    width: 2.75rem;
-    height: 2.75rem;
-  }
-  .wy-manifesto__mark :global(svg) {
-    width: 2.5rem;
-    height: 2.5rem;
-  }
-
   /* Awards */
   .wy-awards {
     display: grid;
@@ -463,12 +365,8 @@ for (const s of stories) {
     .wy-decision :global(.wy-decision__tile) {
       aspect-ratio: 1;
     }
-    .wy-manifesto,
     .wy-faq {
       grid-template-columns: minmax(0, 1fr);
-    }
-    .wy-manifesto__cover img {
-      max-width: 14rem;
     }
     .wy-awards {
       grid-template-columns: repeat(3, minmax(0, 1fr));

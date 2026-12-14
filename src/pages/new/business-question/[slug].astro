@@ -53,11 +53,6 @@ const seo = {
 ---
 <NewLayout seo={seo}>
   <PageHero
-    crumbs={[
-      { label: 'Business questions', href: newHref('/business-questions') },
-      ...(area ? [{ label: area.name, href: newHref(`/business-questions/${area.slug}`) }] : []),
-      { label: d.name },
-    ]}
     eyebrow={area ? `${area.name} question` : 'Business question'}
     title={d.name}
     lead={d.shortDescription}
@@ -116,26 +111,27 @@ const seo = {
 </NewLayout>
 
 <style>
+  /* The area's mark tucks under the chat's bottom-right corner, which the left-aligned team bubbles leave clear. */
   .bqq-media {
     position: relative;
     display: grid;
     justify-items: end;
-    padding: 0 0 2.5rem 2.5rem;
+    padding: 0 3rem 2.5rem 0;
   }
   .bqq-mark {
     position: absolute;
+    right: 0;
     bottom: 0;
-    left: 0;
     z-index: 2;
     display: grid;
     place-items: center;
-    width: 8rem;
-    height: 8rem;
+    width: 7rem;
+    height: 7rem;
     border: 1px solid var(--line);
     border-radius: var(--r-lg);
     background: var(--bg-soft);
     box-shadow: var(--shadow);
-    rotate: -5deg;
+    rotate: 5deg;
   }
   .bqq-mark :global(svg) {
     width: 86%;
@@ -144,6 +140,12 @@ const seo = {
   .bqq-media :global(.cc) {
     position: relative;
     z-index: 1;
+  }
+  @media (max-width: 1199px) {
+    .bqq-mark {
+      width: 6rem;
+      height: 6rem;
+    }
   }
   @media (max-width: 991px) {
     .bqq-media {

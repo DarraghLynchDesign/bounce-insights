@@ -6,7 +6,7 @@ import Explainer from '../../../components/new/page/Explainer.astro';
 import QuoteCard from '../../../components/new/page/QuoteCard.astro';
 import TopicCard from '../../../components/new/page/TopicCard.astro';
 import FinalCta from '../../../components/new/shared/FinalCta.astro';
-import { getInsights, getInsightCategories, getBusinessAreas, getTestimonialById } from '../../../lib/hub';
+import { getInsights, getBusinessAreas, getTestimonialById } from '../../../lib/hub';
 import { markForInsight } from '../../../lib/brand-marks';
 import { accentLast } from '../../../lib/hub-items';
 import { newHref } from '../../../lib/design';
@@ -18,8 +18,7 @@ export async function getStaticPaths() {
 }
 
 const { d, all } = Astro.props;
-const [cats, areas] = await Promise.all([getInsightCategories(), getBusinessAreas()]);
-const category = cats.find((c) => c.slug === d.category);
+const areas = await getBusinessAreas();
 const testimonial = await getTestimonialById(d.relatedTestimonial);
 const related = all.filter((o) => o.slug !== d.slug && o.businessAreas.some((a) => d.businessAreas.includes(a)));
 const forAreas = areas.filter((a) => d.businessAreas.includes(a.slug));
@@ -34,11 +33,6 @@ const { title, accent } = accentLast(d.h1);
 ---
 <NewLayout seo={seo}>
   <PageHero
-    crumbs={[
-      { label: 'Business questions', href: newHref('/business-questions') },
-      ...(category ? [{ label: category.name, href: newHref(`/insights/${category.slug}`) }] : []),
-      { label: d.name },
-    ]}
     eyebrow={d.name}
     title={title}
     accent={accent}
