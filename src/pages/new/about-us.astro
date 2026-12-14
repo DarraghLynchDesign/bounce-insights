@@ -121,15 +121,16 @@ const story: Milestone[] = [
     lead="We are a constantly expanding team of individuals aiming to transform consumer research with Artificial Intelligence."
     primary={{ label: 'Meet the team', href: '#team' }}
     secondary={{ label: 'Careers at Bounce', href: CAREERS }}
+    align="center"
   >
-    <figure slot="media" class="ab-photo">
+    <figure slot="below" class="ab-photo">
       <img
         src={teamPhoto}
         srcset={srcset(teamPhoto)}
-        sizes="(max-width: 991px) 100vw, 40vw"
+        sizes="(min-width: 1320px) 1240px, 94vw"
         alt="The Bounce team on a company offsite in 2026"
         width="1600"
-        height="1067"
+        height="900"
         decoding="async"
         fetchpriority="high"
       />
@@ -270,17 +271,25 @@ const story: Milestone[] = [
     margin: 0;
     width: 100%;
   }
+  /* The photo is 16:9; on wide screens trim some sky so the team sits larger in the frame. */
   .ab-photo img {
     display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: 5 / 4;
+    aspect-ratio: 16 / 9;
     object-fit: cover;
+    object-position: 50% 85%;
     border-radius: var(--r-xl);
     box-shadow: var(--shadow-lg);
   }
+  @media (min-width: 992px) {
+    .ab-photo img {
+      aspect-ratio: 2 / 1;
+    }
+  }
   .ab-photo figcaption {
     margin-top: 0.875rem;
+    text-align: center;
     color: var(--ink-3);
     font-family: var(--font-mono);
     font-size: var(--fs-xs);

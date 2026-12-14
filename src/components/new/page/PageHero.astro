@@ -2,6 +2,8 @@
 // Inner-page hero for the new design: the homepage's grid background, breadcrumbs, a mono eyebrow (or the
 // avatar pill), the title with an optional highlighted phrase, a lead and the actions. Anything passed
 // in the "media" slot (or a `mark`) sits on the right; without either the copy runs wider on its own.
+// `align="center"` centres the copy instead, and the "below" slot runs full container width under it,
+// which suits wide photos.
 //
 // Highlight a phrase by writing {accent} in the title and passing the phrase as `accent`, as in FinalCta.
 import Grid from '../ui/Grid.astro';
@@ -30,6 +32,7 @@ interface Props {
   noteHtml?: string;
   seed?: number;
   size?: 'lg' | 'md';
+  align?: 'start' | 'center';
 }
 const {
   title,
@@ -45,11 +48,13 @@ const {
   noteHtml,
   seed = 17,
   size = 'lg',
+  align = 'start',
 } = Astro.props;
 const [before, after] = title.split('{accent}');
 const hasMedia = Astro.slots.has('media') || Boolean(mark);
+const hasBelow = Astro.slots.has('below');
 ---
-<section class:list={['ph n-has-grid', hasMedia && 'ph--media', `ph--${size}`]}>
+<section class:list={['ph n-has-grid', hasMedia && 'ph--media', `ph--${size}`, align === 'center' && 'ph--center']}>
   <Grid variant="top" soft interactive />
   <div class="n-container ph__inner">
     <div class="ph__copy">
@@ -74,6 +79,11 @@ const hasMedia = Astro.slots.has('media') || Boolean(mark);
       </div>
     )}
   </div>
+  {hasBelow && (
+    <div class="n-container ph__below">
+      <slot name="below" />
+    </div>
+  )}
 </section>
 
 <style>
@@ -136,14 +146,31 @@ const hasMedia = Astro.slots.has('media') || Boolean(mark);
     display: grid;
     min-width: 0;
   }
+  .ph--center .ph__copy {
+    justify-items: center;
+    margin-inline: auto;
+    text-align: center;
+  }
+  .ph--center .ph__title {
+    max-width: 22ch;
+  }
+  .ph--center .ph__actions {
+    justify-content: center;
+  }
+  .ph__below {
+    position: relative;
+    margin-top: clamp(2.5rem, 1.5rem + 3vw, 4rem);
+  }
   @media (max-width: 991px) {
     .ph--media .ph__inner {
       grid-template-columns: minmax(0, 1fr);
     }
   }
   @media (max-width: 479px) {
-    .ph__actions {
+    .ph__actions,
+    .ph--center .ph__actions {
       display: grid;
+      justify-content: stretch;
       width: 100%;
     }
   }
