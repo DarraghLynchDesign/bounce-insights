@@ -7,6 +7,7 @@ import Icon from '../../components/new/ui/Icon.astro';
 import AvatarPill from '../../components/new/ui/AvatarPill.astro';
 import LogoBounce from '../../components/new/home/LogoBounce.astro';
 import { SITE } from '../../lib/site';
+import { newHref } from '../../lib/design';
 
 const seo = {
   title: 'Contact',
@@ -111,11 +112,11 @@ const mapsHref = (lines: readonly string[]) =>
           <input type="hidden" id="current-page" data-name="Current Page" />
           <label class="ct__check">
             <input type="checkbox" name="Privacy-Policy-Checkbox" id="Privacy-Policy-Checkbox" data-name="Privacy Policy Checkbox" required />
-            <span>I accept the <a href="/legal/privacy-policy" target="_blank">privacy policy</a>.</span>
+            <span>I accept the <a href={newHref('/legal/privacy-policy')} target="_blank">privacy policy</a>.</span>
           </label>
           <div class="ct__submit">
             <button type="submit" class="n-btn n-btn--primary n-btn--lg" data-wait="Please wait...">Send message</button>
-            <p class="ct__app">Using the Bounce Insights app? <a href="/app-support">Get app support here.</a></p>
+            <p class="ct__app">Using the Bounce Insights app? <a href={newHref('/app-support')}>Get app support here.</a></p>
           </div>
         </form>
         <div class="w-form-done n-form-done ct__done" role="status">

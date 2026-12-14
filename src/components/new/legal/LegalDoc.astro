@@ -1,0 +1,214 @@
+---
+// A legal document in the new design: a small header, the Google Drive preview in a clean frame, and a
+// list of every legal document beside it. No closing CTA: these pages are for reading.
+import Grid from '../ui/Grid.astro';
+import Icon from '../ui/Icon.astro';
+import { newHref } from '../../../lib/design';
+import { LEGAL_DOCS, legalDoc, previewUrl, viewUrl } from './legal-docs';
+
+interface Props {
+  slug: string;
+}
+const doc = legalDoc(Astro.props.slug);
+const groups = ['App users', 'Clients'] as const;
+---
+<section class="lg-head n-has-grid">
+  <Grid variant="top" soft interactive={false} />
+  <div class="n-container lg-head__inner">
+    <p class="n-eyebrow">Legal</p>
+    <h1 class="lg-head__title">{doc.title}</h1>
+    <p class="lg-head__note">
+      The document opens below. If it doesn't load, <a class="lg-head__open" href={viewUrl(doc)} target="_blank" rel="noopener noreferrer">open it in Google Drive<Icon name="arrow-up-right" size={14} /></a>
+    </p>
+  </div>
+</section>
+
+<div class="n-container lg">
+  <div class="lg__doc">
+    <div class="lg__frame">
+      <p class="lg__loading" aria-hidden="true">Loading the document…</p>
+      <iframe src={previewUrl(doc)} title={doc.title} allow="autoplay" loading="lazy"></iframe>
+    </div>
+    <p class="lg__help">
+      Questions about this document? Email <a href="mailto:info@bounceinsights.com">info@bounceinsights.com</a>
+    </p>
+  </div>
+
+  <nav class="lg__nav" aria-label="Legal documents">
+    <div class="lg__sticky">
+      <p class="lg__nav-title">Legal documents</p>
+      {groups.map((g) => (
+        <div class="lg__group">
+          <p class="lg__group-name">For {g.toLowerCase()}</p>
+          <ul role="list">
+            {LEGAL_DOCS.filter((d) => d.group === g).map((d) => (
+              <li>
+                <a href={newHref(`/legal/${d.slug}`)} aria-current={d.slug === doc.slug ? 'page' : undefined}>{d.title}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </nav>
+</div>
+
+<style>
+  .lg-head {
+    position: relative;
+    padding-block: clamp(2.5rem, 1.75rem + 3vw, 4.5rem) clamp(2rem, 1.5rem + 2vw, 3rem);
+    border-bottom: 1px solid var(--line);
+    overflow: clip;
+  }
+  .lg-head__inner {
+    position: relative;
+    display: grid;
+    justify-items: start;
+    gap: 1rem;
+  }
+  .lg-head__title {
+    max-width: 22ch;
+    font-size: clamp(2rem, 1.5rem + 1.8vw, 3rem);
+    font-weight: 500;
+    line-height: 1.06;
+    letter-spacing: -0.032em;
+    text-wrap: balance;
+  }
+  .lg-head__note {
+    max-width: 40rem;
+    color: var(--ink-3);
+    font-size: var(--fs-sm);
+  }
+  .lg-head__open {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    color: var(--ink);
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: var(--pink);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.2em;
+  }
+  .lg-head__open:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .lg {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 1fr);
+    grid-template-areas: 'nav doc';
+    gap: clamp(2.5rem, 1.5rem + 3vw, 4rem);
+    padding-block: clamp(2rem, 1.5rem + 2vw, 3.5rem) clamp(4rem, 3rem + 3vw, 6rem);
+  }
+  .lg__doc {
+    grid-area: doc;
+    min-width: 0;
+  }
+  .lg__frame {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--r-xl);
+    background: var(--bg-soft);
+    box-shadow: var(--shadow-sm);
+  }
+  .lg__loading {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: var(--ink-3);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+  }
+  .lg__frame iframe {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 60rem;
+    border: 0;
+  }
+  .lg__help {
+    margin-top: 1rem;
+    color: var(--ink-3);
+    font-size: var(--fs-sm);
+  }
+  .lg__help a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--line-strong);
+    text-underline-offset: 0.2em;
+  }
+  .lg__help a:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .lg__nav {
+    grid-area: nav;
+  }
+  .lg__sticky {
+    position: sticky;
+    top: calc(var(--nav-h) + 2rem);
+    display: grid;
+    gap: 1.5rem;
+  }
+  .lg__nav-title {
+    color: var(--ink-3);
+    font-size: var(--fs-xs);
+    font-weight: 500;
+  }
+  .lg__group-name {
+    margin-bottom: 0.5rem;
+    color: var(--ink-3);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+  }
+  .lg__group ul {
+    display: grid;
+    border-left: 1px solid var(--line);
+  }
+  .lg__group a {
+    display: block;
+    margin-left: -1px;
+    padding: 0.4rem 0 0.4rem 1rem;
+    border-left: 1px solid transparent;
+    color: var(--ink-3);
+    font-size: var(--fs-sm);
+    line-height: 1.35;
+    text-decoration: none;
+    transition:
+      color 0.2s var(--ease),
+      border-color 0.2s var(--ease);
+  }
+  .lg__group a:hover {
+    color: var(--ink);
+  }
+  .lg__group a[aria-current='page'] {
+    border-left-color: var(--pink);
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  @media (max-width: 991px) {
+    .lg {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: 'doc' 'nav';
+    }
+    .lg__nav {
+      padding-top: 2rem;
+      border-top: 1px solid var(--line);
+    }
+    .lg__sticky {
+      position: static;
+    }
+  }
+  @media (max-width: 600px) {
+    .lg__frame {
+      border-radius: var(--r-lg);
+    }
+    .lg__frame iframe {
+      height: max(32rem, 75vh);
+    }
+  }
+</style>

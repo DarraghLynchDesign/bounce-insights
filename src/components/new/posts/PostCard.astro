@@ -1,0 +1,178 @@
+---
+// Blog / guide card for the new design: the post's image, a mono meta line (category and date), the
+// title and summary. `feature` makes a larger card for the featured row; `wide` lays it out sideways.
+import type { Post } from '../../../lib/types';
+import { srcset } from '../../../lib/images';
+import Icon from '../ui/Icon.astro';
+import { shortDate, postHref } from './post-utils';
+
+interface Props {
+  post: Post;
+  feature?: boolean;
+  wide?: boolean;
+  /** Load the image eagerly (first row) */
+  eager?: boolean;
+}
+const { post, feature = false, wide = false, eager = false } = Astro.props;
+const sizes = wide ? '(max-width: 767px) 100vw, 55vw' : feature ? '(max-width: 767px) 100vw, 50vw' : '(max-width: 600px) 100vw, (max-width: 991px) 50vw, 33vw';
+---
+<article class:list={['pc', feature && 'pc--feature', wide && 'pc--wide']} data-category={post.category?.slug ?? ''}>
+  <a class="pc__link" href={postHref(post)}>
+    <span class="pc__media">
+      {post.mainImage ? (
+        <img
+          src={post.mainImage.url}
+          srcset={srcset(post.mainImage.url)}
+          sizes={sizes}
+          alt=""
+          loading={eager ? 'eager' : 'lazy'}
+          decoding="async"
+        />
+      ) : (
+        <span class="pc__blank" aria-hidden="true"></span>
+      )}
+    </span>
+    <span class="pc__body">
+      <span class="pc__meta">
+        {post.category && <span>{post.category.name}</span>}
+        <time datetime={post.publishedAt}>{shortDate(post.publishedAt)}</time>
+      </span>
+      <span class="pc__title">{post.title}</span>
+      {post.summary && <span class="pc__summary">{post.summary}</span>}
+      <span class="pc__more">{post.type === 'guide' ? 'Read the guide' : 'Read the post'} <Icon name="arrow-right" size={14} /></span>
+    </span>
+  </a>
+</article>
+
+<style>
+  .pc {
+    height: 100%;
+  }
+  .pc__link {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    background: #fff;
+    color: inherit;
+    text-decoration: none;
+    transition:
+      border-color 0.25s ease,
+      box-shadow 0.3s var(--ease),
+      translate 0.3s var(--ease);
+  }
+  .pc__link:hover {
+    border-color: var(--line-strong);
+    box-shadow: var(--shadow);
+    translate: 0 -2px;
+  }
+  .pc__media {
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    border-bottom: 1px solid var(--line);
+    background: var(--bg-muted);
+  }
+  .pc__media img,
+  .pc__blank {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: scale 0.6s var(--ease);
+  }
+  .pc__link:hover .pc__media img {
+    scale: 1.03;
+  }
+  .pc__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    padding: 1.25rem 1.375rem 1.375rem;
+  }
+  .pc__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
+    color: var(--ink-3);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+  }
+  .pc__meta span {
+    color: var(--pink-text);
+  }
+  .pc__title {
+    font-size: var(--fs-h4);
+    font-weight: 500;
+    line-height: 1.28;
+    letter-spacing: -0.014em;
+    text-wrap: balance;
+  }
+  .pc__summary {
+    display: -webkit-box;
+    overflow: hidden;
+    color: var(--ink-3);
+    font-size: var(--fs-sm);
+    line-height: 1.55;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+  }
+  .pc__more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    margin-top: auto;
+    padding-top: 0.5rem;
+    font-size: var(--fs-sm);
+    font-weight: 500;
+  }
+  .pc__more :global(svg) {
+    transition: transform 0.25s var(--ease);
+  }
+  .pc__link:hover .pc__more :global(svg) {
+    transform: translateX(3px);
+  }
+
+  /* Featured: bigger type */
+  .pc--feature .pc__title {
+    font-size: var(--fs-h3);
+    line-height: 1.18;
+    letter-spacing: -0.022em;
+  }
+  .pc--feature .pc__summary {
+    font-size: var(--fs-body);
+  }
+  .pc--feature .pc__body {
+    gap: 0.75rem;
+    padding: 1.5rem 1.75rem 1.75rem;
+  }
+
+  /* Wide: image beside the copy (a lone featured post) */
+  @media (min-width: 768px) {
+    .pc--wide .pc__link {
+      grid-template-rows: none;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    }
+    .pc--wide .pc__media {
+      aspect-ratio: auto;
+      min-height: 22rem;
+      border-bottom: 0;
+      border-right: 1px solid var(--line);
+    }
+    .pc--wide .pc__body {
+      justify-content: center;
+      padding: clamp(1.75rem, 1rem + 2.5vw, 3rem);
+    }
+    .pc--wide .pc__more {
+      margin-top: 0.75rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pc__link,
+    .pc__media img {
+      transition: none;
+    }
+  }
+</style>

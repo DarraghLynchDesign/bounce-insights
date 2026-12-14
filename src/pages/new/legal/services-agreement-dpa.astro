@@ -1,0 +1,14 @@
+---
+// Redesign preview of /legal/services-agreement-dpa: the same Google Drive document as the current page.
+import NewLayout from '../../../layouts/NewLayout.astro';
+import LegalDoc from '../../../components/new/legal/LegalDoc.astro';
+
+const seo = {
+  title: 'Services Agreement DPA',
+  ogTitle: 'Services Agreement DPA',
+  canonical: 'https://www.bounceinsights.com/legal/services-agreement-dpa',
+};
+---
+<NewLayout seo={seo}>
+  <LegalDoc slug="services-agreement-dpa" />
+</NewLayout>

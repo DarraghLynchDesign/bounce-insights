@@ -1,0 +1,32 @@
+---
+// Redesign preview of /guides: featured guides, then every guide with a category filter.
+import NewLayout from '../../../layouts/NewLayout.astro';
+import PageHero from '../../../components/new/page/PageHero.astro';
+import PostsIndex from '../../../components/new/posts/PostsIndex.astro';
+import FinalCta from '../../../components/new/shared/FinalCta.astro';
+import { newHref } from '../../../lib/design';
+
+const description =
+  'We help familiarise and arm you with industry knowledge, clarify confusing topics and procedure and ultimately to give you an edge over your competition.';
+const seo = {
+  title: 'Guides',
+  description,
+  ogTitle: 'Guides',
+  ogDescription: description,
+  canonical: 'https://www.bounceinsights.com/guides',
+};
+---
+<NewLayout seo={seo}>
+  <PageHero
+    size="md"
+    eyebrow="Guides"
+    title="Guides"
+    lead={description}
+    primary={false}
+    mark="search"
+    markTone="blush"
+    secondary={{ label: 'Read the blog', href: newHref('/blog') }}
+  />
+  <PostsIndex type="guide" />
+  <FinalCta />
+</NewLayout>

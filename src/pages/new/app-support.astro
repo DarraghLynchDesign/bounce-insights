@@ -1,0 +1,337 @@
+---
+// Redesign preview of /app-support. The same support form as the current page (field names, labels and
+// "App Support Form" key), handled by src/scripts/forms.ts via data-form="support"; laid out like the
+// new contact page.
+import NewLayout from '../../layouts/NewLayout.astro';
+import Grid from '../../components/new/ui/Grid.astro';
+import Icon from '../../components/new/ui/Icon.astro';
+import { newHref } from '../../lib/design';
+
+const seo = {
+  title: 'App Support',
+  description: 'Need support for the Bounce Insights app? Contact us here with your query.',
+  ogTitle: 'App Support',
+  ogDescription: 'Need support for the Bounce Insights app? Contact us here with your query.',
+  canonical: 'https://www.bounceinsights.com/app-support',
+};
+
+const include = [
+  'The email address you use in the app.',
+  'What you were trying to do, and what happened instead.',
+  'Your device and app version, if something isn’t working.',
+];
+
+const methods = [
+  { icon: 'mail', label: 'Email us', value: 'info@bounceinsights.com', href: 'mailto:info@bounceinsights.com' },
+  { icon: 'message', label: 'Not about the app?', value: 'Talk to our research team', href: newHref('/contact') },
+] as const;
+---
+<NewLayout seo={seo}>
+  <section class="as n-has-grid">
+    <Grid variant="top" soft interactive />
+    <div class="n-container as__inner">
+      <div class="as__intro">
+        <p class="n-eyebrow">App support</p>
+        <h1 class="as__title">Need support with the Bounce Insights app?</h1>
+        <p class="n-lead">Fill out this form here and our team will be in touch very soon.</p>
+
+        <div class="as__next">
+          <p class="as__kicker">Helpful to include</p>
+          <ol class="as__steps" role="list">
+            {include.map((s, i) => (
+              <li><span class="as__num">{String(i + 1).padStart(2, '0')}</span><span>{s}</span></li>
+            ))}
+          </ol>
+        </div>
+      </div>
+
+      <div class="as__card w-form">
+        <form
+          id="wf-form-App-Support-Form"
+          name="wf-form-App-Support-Form"
+          data-name="App Support Form"
+          data-form="support"
+          method="get"
+          class="as__form"
+        >
+          <div class="n-field">
+            <label for="Name">Name</label>
+            <input class="n-input" maxlength="256" name="Name" data-name="Name" placeholder="Ada Lovelace" type="text" id="Name" autocomplete="name" required />
+          </div>
+          <div class="n-field">
+            <label for="Work-Email">Email Address</label>
+            <input class="n-input" maxlength="256" name="Work-Email" data-name="Work Email" placeholder="ada@lovelace.com" type="email" id="Work-Email" autocomplete="email" required />
+          </div>
+          <div class="n-field">
+            <label for="Message">Tell us how we can help</label>
+            <textarea id="Message" name="Message" maxlength="5000" data-name="Message" placeholder="Type your message..." class="n-textarea as__message" required></textarea>
+          </div>
+          <input type="hidden" id="current-page" data-name="Current Page" />
+          <label class="as__check">
+            <input type="checkbox" name="Privacy-Policy-Checkbox" id="Privacy-Policy-Checkbox" data-name="Privacy Policy Checkbox" required />
+            <span>I accept the <a href={newHref('/legal/privacy-policy')} target="_blank">Privacy Policy</a></span>
+          </label>
+          <div class="as__submit">
+            <button type="submit" class="n-btn n-btn--primary n-btn--lg" data-wait="Please wait...">Submit</button>
+          </div>
+        </form>
+        <div class="w-form-done n-form-done as__done" role="status">
+          <Icon name="check" size={20} class="as__done-icon" />
+          <p class="as__done-title">Thank you!</p>
+          <p>Your submission has been received and one of our 'Bouncers' will be in touch soon!</p>
+        </div>
+        <div class="w-form-fail n-form-fail" role="alert">
+          <strong>Oops...</strong> Something went wrong when submitting this form. Try again and if the error persists,
+          please email <a href="mailto:info@bounceinsights.com">info@bounceinsights.com</a>
+        </div>
+      </div>
+
+      <ul class="as__methods" role="list">
+        {methods.map((m) => (
+          <li>
+            <a class="as__method" href={m.href}>
+              <Icon name={m.icon} size={18} class="as__method-icon" />
+              <span class="as__method-copy">
+                <span class="as__method-label">{m.label}</span>
+                <span class="as__method-value">{m.value}</span>
+              </span>
+              <Icon name="arrow-right" size={16} class="as__method-go" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</NewLayout>
+
+<style>
+  .as {
+    position: relative;
+    padding-block: clamp(2.5rem, 1.5rem + 4vw, 5rem) clamp(3.5rem, 2rem + 4vw, 6rem);
+    border-bottom: 1px solid var(--line);
+    overflow: clip;
+  }
+  .as__inner {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+    grid-template-areas: 'intro card' 'methods card';
+    grid-template-rows: auto 1fr;
+    align-items: start;
+    gap: 2rem clamp(2.5rem, 1rem + 5vw, 6rem);
+  }
+  .as__intro {
+    grid-area: intro;
+    display: grid;
+    justify-items: start;
+    gap: 1.25rem;
+    padding-top: 0.5rem;
+  }
+  .as__card {
+    grid-area: card;
+  }
+  .as__methods {
+    grid-area: methods;
+  }
+  .as__title {
+    max-width: 16ch;
+    font-size: clamp(2.25rem, 1.6rem + 2.2vw, 3.5rem);
+    font-weight: 500;
+    line-height: 1.04;
+    letter-spacing: -0.036em;
+    text-wrap: balance;
+  }
+
+  .as__next {
+    width: 100%;
+    margin-top: 1rem;
+  }
+  .as__kicker {
+    margin-bottom: 0.75rem;
+    color: var(--ink-3);
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    font-weight: 400;
+  }
+  .as__steps {
+    display: grid;
+    border-top: 1px solid var(--line);
+  }
+  .as__steps li {
+    display: grid;
+    grid-template-columns: 2.25rem minmax(0, 1fr);
+    gap: 0.5rem;
+    padding-block: 0.875rem;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink-2);
+    font-size: var(--fs-sm);
+  }
+  .as__num {
+    color: var(--pink-text);
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .as__methods {
+    display: grid;
+    gap: 0.625rem;
+  }
+  .as__method {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    padding: 0.875rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(6px);
+    text-decoration: none;
+    transition:
+      border-color 0.2s,
+      background 0.2s;
+  }
+  .as__method:hover {
+    border-color: var(--line-strong);
+    background: #fff;
+  }
+  .as__method :global(.as__method-icon) {
+    flex: none;
+    color: var(--ink-3);
+  }
+  .as__method-copy {
+    display: grid;
+    flex: 1;
+    min-width: 0;
+  }
+  .as__method-label {
+    color: var(--ink-3);
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    font-weight: 400;
+  }
+  .as__method-value {
+    color: var(--ink);
+    font-size: var(--fs-sm);
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+  .as__method :global(.as__method-go) {
+    flex: none;
+    color: var(--ink-4);
+    transition:
+      transform 0.25s var(--ease),
+      color 0.2s;
+  }
+  .as__method:hover :global(.as__method-go) {
+    color: var(--ink);
+    transform: translateX(2px);
+  }
+
+  .as__card {
+    padding: clamp(1.25rem, 0.75rem + 2vw, 2.25rem);
+    border: 1px solid var(--line);
+    border-radius: var(--r-xl);
+    background: #fff;
+    box-shadow: var(--shadow-lg);
+  }
+  .as__form {
+    display: grid;
+    gap: 1.125rem;
+  }
+  .as__message {
+    min-height: 10rem;
+  }
+  .as__check {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.625rem;
+    color: var(--ink-2);
+    font-size: var(--fs-sm);
+    cursor: pointer;
+  }
+  .as__check input {
+    display: grid;
+    flex: none;
+    place-content: center;
+    width: 1.125rem;
+    height: 1.125rem;
+    margin-top: 0.125rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 5px;
+    background: #fff;
+    cursor: pointer;
+    appearance: none;
+    transition:
+      background 0.15s,
+      border-color 0.15s;
+  }
+  .as__check input::after {
+    content: '';
+    width: 0.625rem;
+    height: 0.625rem;
+    background: #fff;
+    clip-path: polygon(14% 52%, 0 66%, 38% 100%, 100% 22%, 86% 8%, 38% 72%);
+    transform: scale(0);
+    transition: transform 0.15s var(--ease);
+  }
+  .as__check input:checked {
+    border-color: var(--ink);
+    background: var(--ink);
+  }
+  .as__check input:checked::after {
+    transform: scale(1);
+  }
+  .as__check input:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+  .as__check a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .as__submit {
+    margin-top: 0.25rem;
+  }
+
+  .as__done {
+    padding: 2rem 1.5rem;
+    border: 0;
+    background: var(--bg-soft);
+    text-align: center;
+  }
+  .as__done :global(.as__done-icon) {
+    display: block;
+    width: 2.5rem;
+    height: 2.5rem;
+    margin: 0 auto 0.875rem;
+    padding: 0.625rem;
+    border-radius: 50%;
+    background: var(--ink);
+    color: #fff;
+  }
+  .as__done-title {
+    margin-bottom: 0.25rem;
+    font-size: var(--fs-h4);
+    font-weight: 500;
+  }
+
+  @media (max-width: 991px) {
+    .as__inner {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: 'intro' 'card' 'methods';
+      grid-template-rows: auto;
+    }
+    .as__next {
+      display: none;
+    }
+    .as__methods {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 599px) {
+    .as__methods {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

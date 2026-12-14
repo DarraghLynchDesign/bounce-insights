@@ -1,0 +1,56 @@
+---
+// "Keep reading": the three latest other posts of the same type, below a post.
+import type { Post } from '../../../lib/types';
+import { getPosts } from '../../../lib/cms';
+import { newHref } from '../../../lib/design';
+import Icon from '../ui/Icon.astro';
+import PostCard from './PostCard.astro';
+
+interface Props {
+  post: Post;
+}
+const { post } = Astro.props;
+const isGuide = post.type === 'guide';
+const all = await getPosts(post.type);
+// Same category first, then the latest.
+const others = all.filter((p) => p.slug !== post.slug);
+const same = others.filter((p) => post.category && p.category?.slug === post.category.slug);
+const picks = [...same, ...others.filter((p) => !same.includes(p))].slice(0, 3);
+---
+{picks.length > 0 && (
+  <section class="n-section n-section--soft" aria-labelledby="more-posts-title">
+    <div class="n-container">
+      <div class="n-section-head mp__head">
+        <div>
+          <p class="n-eyebrow">Keep reading</p>
+          <h2 class="n-h2" id="more-posts-title">{isGuide ? 'More guides' : 'More from the blog'}</h2>
+        </div>
+        <a class="n-link" href={newHref(isGuide ? '/guides' : '/blog')}>
+          {isGuide ? 'All guides' : 'All posts'} <Icon name="arrow-right" size={14} />
+        </a>
+      </div>
+      <ul class="n-cards n-cards--3" role="list">
+        {picks.map((p) => <li><PostCard post={p} /></li>)}
+      </ul>
+    </div>
+  </section>
+)}
+
+<style>
+  .mp__head {
+    max-width: none;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+  }
+  .mp__head > div {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .mp__head .n-link {
+    font-size: var(--fs-sm);
+    font-weight: 500;
+  }
+</style>

@@ -1,0 +1,32 @@
+---
+// Redesign preview of /blog: featured posts, then every post with a category filter.
+import NewLayout from '../../../layouts/NewLayout.astro';
+import PageHero from '../../../components/new/page/PageHero.astro';
+import PostsIndex from '../../../components/new/posts/PostsIndex.astro';
+import FinalCta from '../../../components/new/shared/FinalCta.astro';
+import { newHref } from '../../../lib/design';
+
+const description =
+  'We explore the current state of the market research industry, the problems we believe need solving and how we’re planning on doing this.';
+const seo = {
+  title: 'Blog',
+  description,
+  ogTitle: 'Blog',
+  ogDescription: description,
+  canonical: 'https://www.bounceinsights.com/blog',
+};
+---
+<NewLayout seo={seo}>
+  <PageHero
+    size="md"
+    eyebrow="Blog"
+    title="The Bounce Insights blog"
+    lead={description}
+    primary={false}
+    mark="quote"
+    markTone="blush"
+    secondary={{ label: 'Read our guides', href: newHref('/guides') }}
+  />
+  <PostsIndex type="blog" />
+  <FinalCta />
+</NewLayout>
