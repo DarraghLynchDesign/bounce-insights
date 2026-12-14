@@ -1,0 +1,515 @@
+---
+// Redesign preview of /about-us: the people behind Bounce, how they work and the story so far.
+import NewLayout from '../../layouts/NewLayout.astro';
+import PageHero from '../../components/new/page/PageHero.astro';
+import MarkTile from '../../components/new/page/MarkTile.astro';
+import Icon from '../../components/new/ui/Icon.astro';
+import Button from '../../components/new/ui/Button.astro';
+import FinalCta from '../../components/new/shared/FinalCta.astro';
+import TeamCard from '../../components/new/about/TeamCard.astro';
+import LeaderRow from '../../components/new/about/LeaderRow.astro';
+import { getTeam } from '../../lib/cms';
+import { getAllPeople } from '../../lib/new-design';
+import { newHref } from '../../lib/design';
+import { srcset } from '../../lib/images';
+
+const seo = {
+  title: 'The humans behind AI powered business insights',
+  description:
+    'We are a constantly expanding team of individuals aiming to transform consumer research with Artificial Intelligence.',
+  ogTitle: 'The humans behind AI powered business insights',
+  ogDescription:
+    'We are a constantly expanding team of individuals aiming to transform consumer research with Artificial Intelligence.',
+};
+
+const CAREERS = 'https://careers.bounceinsights.com/jobs';
+const teamPhoto = '/assets/img/6a9fd298983dc258ee8d4b7b_bounce-team-sep-2026-1600w.webp';
+
+const [team, people] = await Promise.all([getTeam(), getAllPeople()]);
+const board = team.filter((m) => m.onBoard);
+const executive = team.filter((m) => m.onExecutiveTeam);
+const faces = people.slice(0, 6);
+
+const values = [
+  {
+    title: 'Be Sound',
+    text: 'We do everything with kindness and compassion. We hire people that our team and clients love. Most importantly soundness equals reliability.',
+  },
+  {
+    title: 'Build Trust',
+    text: 'This is the foundation of the insights industry. This is an active behaviour and together with clients we consistently enhance our reputation every day.',
+  },
+  {
+    title: 'Be Relentless',
+    text: 'We move forward no matter what and identify solutions. There is a joyful intensity to how we work, because we care deeply.',
+  },
+  {
+    title: 'Be Bold',
+    text: 'We give ourselves permission to be ambitious and to thrive in a disruptive environment that rewards calculated risk taking.',
+  },
+];
+
+interface Milestone {
+  year: string;
+  title: string;
+  text: string[];
+  image: string;
+  alt: string;
+  /** Logos and graphics sit inside the frame; photos fill it */
+  fit?: 'contain';
+  link?: { label: string; href: string; external?: boolean };
+}
+const story: Milestone[] = [
+  {
+    year: '2019',
+    title: 'Bounce begins...',
+    text: [
+      'While testing another concept for product fit & financing, our founding team discovered just how difficult it was to capture feedback you could trust.',
+      'After months of iterating on different solutions, Bounce Insights launched as a technology platform that would provide a direct link between brands and any consumer they needed to speak to by maintaining a community of active, engaged respondents via a native mobile app.',
+    ],
+    image: '/assets/img/66431c807eb05ef12b76e077_Bounce-Insights-logo-1600w.webp',
+    alt: 'The Bounce Insights logo',
+    fit: 'contain',
+  },
+  {
+    year: '2022',
+    title: 'Leading angel investors back consumer research platform Bounce Insights',
+    text: ['Company raises €1.1 million from well-known backers for its market research platform.'],
+    image: '/assets/img/663bba48766720c3d18011da_Charlie-and-Ronan-at-Bounce-Insights-1600w.webp',
+    alt: 'Charlie Butler and Rónan Dowling-Cullen, co-founders of Bounce Insights',
+    link: {
+      label: 'Article on the Business Post',
+      href: 'https://www.businesspost.ie/tech/leading-angel-investors-back-consumer-research-platform-bounce-insights/',
+      external: true,
+    },
+  },
+  {
+    year: '2024',
+    title: 'Bounce expands with first international office in London',
+    text: [
+      'Bounce announces the opening of its first international office located in London, UK. This strategic expansion will allow the company to better serve its growing base of customers across Europe and establish a strengthened presence globally.',
+    ],
+    image: '/assets/img/663be09b94cd903ecff9fca2_Bounce-Opens-London-Office-with-Michael-McGrath-1600w.webp',
+    alt: 'Opening the Bounce office in London',
+  },
+  {
+    year: '2024',
+    title: 'Bounce selected as finalist for IIEX North America Insights Innovation Competition',
+    text: [
+      'Bounce selected as finalist for the IIEX Insights Innovation Competition, hosted by Greenbook in Austin, Texas. Our AI Engines product which bring brands “end-to-end” from business problem to business decision was selected from entries across the globe to compete for the most disruptive innovations in the world of insights.',
+    ],
+    image: '/assets/img/6647c89dbd8aa744dde31925_Screenshot-2024-05-17-at-22.10.22-1090w.webp',
+    alt: 'Bounce Insights, finalist in the 2024 Insight Innovation Competition',
+    link: { label: 'Greenbook on LinkedIn', href: 'https://www.linkedin.com/company/greenbook/', external: true },
+  },
+  {
+    year: '2024',
+    title: 'Bounce raises $4.5m funding round to accelerate US expansion.',
+    text: [],
+    image: '/assets/img/67500ac84b2d082f0781750c_6745f22feeb7151d06d1ff31_BounceInsights_111124_5_COMPRESSED-p-1600-1600w.webp',
+    alt: 'The Bounce team in Dublin',
+    link: { label: 'Read more here', href: newHref('/blog/bounce-insights-raises-4-5m-to-accelerate-us-growth') },
+  },
+];
+---
+<NewLayout seo={seo}>
+  <PageHero
+    eyebrow="About us"
+    title="The {accent} behind AI powered business insights"
+    accent="humans"
+    seed={23}
+    lead="We are a constantly expanding team of individuals aiming to transform consumer research with Artificial Intelligence."
+    primary={{ label: 'Meet the team', href: '#team' }}
+    secondary={{ label: 'Careers at Bounce', href: CAREERS }}
+  >
+    <figure slot="media" class="ab-photo">
+      <img
+        src={teamPhoto}
+        srcset={srcset(teamPhoto)}
+        sizes="(max-width: 991px) 100vw, 40vw"
+        alt="The Bounce team on a company offsite in 2026"
+        width="1600"
+        height="1067"
+        decoding="async"
+        fetchpriority="high"
+      />
+      <figcaption>The Bounce team, 2026</figcaption>
+    </figure>
+  </PageHero>
+
+  <section id="team" class="n-section" aria-labelledby="ab-team-title">
+    <div class="n-container">
+      <div class="n-section-head">
+        <p class="n-eyebrow">Our team</p>
+        <h2 class="n-h2" id="ab-team-title">Get to know the team at Bounce</h2>
+      </div>
+      <ul class="ab-team" role="list">
+        {team.map((m) => (
+          <li><TeamCard member={m} /></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="n-section n-section--soft" aria-labelledby="ab-lead-title">
+    <div class="n-container">
+      <div class="n-section-head">
+        <p class="n-eyebrow">Leadership</p>
+        <h2 class="n-h2" id="ab-lead-title">The people steering Bounce</h2>
+      </div>
+      <div class="ab-leaders">
+        <div>
+          <h3 class="ab-leaders__title">Board of directors</h3>
+          <ul class="ab-leaders__list" role="list">
+            {board.map((m) => <li><LeaderRow member={m} /></li>)}
+          </ul>
+        </div>
+        <div>
+          <h3 class="ab-leaders__title">Executive team</h3>
+          <ul class="ab-leaders__list" role="list">
+            {executive.map((m) => <li><LeaderRow member={m} /></li>)}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="n-section" aria-labelledby="ab-values-title">
+    <div class="n-container">
+      <div class="n-section-head">
+        <p class="n-eyebrow">Our values</p>
+        <h2 class="n-h2 ab-values__title" id="ab-values-title">Be sound. Build trust. Be relentless. Be bold.</h2>
+      </div>
+      <ol class="ab-values" role="list">
+        {values.map((v, i) => (
+          <li>
+            <span class="ab-values__num">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{v.title}</h3>
+            <p>{v.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="n-section n-section--soft" aria-labelledby="ab-story-title">
+    <div class="n-container">
+      <div class="n-section-head n-section-head--split">
+        <div class="ab-head">
+          <p class="n-eyebrow">Our story</p>
+          <h2 class="n-h2" id="ab-story-title">Our story so far...</h2>
+        </div>
+        <p class="n-lead n-muted">
+          Traditional research solutions were slow, expensive and disconnected from real consumers. So we started Bounce.
+        </p>
+      </div>
+      <ol class="ab-story" role="list">
+        {story.map((s) => (
+          <li class="ab-story__item">
+            <p class="ab-story__year">{s.year}</p>
+            <div class="ab-story__copy">
+              <h3>{s.title}</h3>
+              {s.text.map((t) => <p>{t}</p>)}
+              {s.link && (
+                <a
+                  class="n-link ab-story__link"
+                  href={s.link.href}
+                  {...(s.link.external ? { target: '_blank', rel: 'noopener' } : {})}
+                >
+                  {s.link.label} <Icon name={s.link.external ? 'arrow-up-right' : 'arrow-right'} size={16} />
+                </a>
+              )}
+            </div>
+            <div class:list={['ab-story__media', s.fit === 'contain' && 'ab-story__media--contain']}>
+              <img src={s.image} srcset={srcset(s.image)} sizes="(max-width: 767px) 100vw, 30vw" alt={s.alt} loading="lazy" decoding="async" />
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="n-section" aria-labelledby="ab-future-title">
+    <div class="n-container">
+      <div class="n-section-head n-section-head--center">
+        <p class="n-eyebrow">Join us</p>
+        <h2 class="n-h2" id="ab-future-title">Become a part of our future</h2>
+        <p class="n-lead n-muted">We are on the lookout for top talent.</p>
+      </div>
+      <div class="ab-future">
+        <article class="ab-card ab-card--careers">
+          <div class="ab-card__faces" aria-hidden="true">
+            {faces.map((p) => <img src={p.avatar} alt="" width="64" height="64" loading="lazy" decoding="async" />)}
+          </div>
+          <div class="ab-card__body">
+            <h3>Careers at Bounce</h3>
+            <p>Join our growing team at Bounce. Check out our open positions to be considered for future roles.</p>
+          </div>
+          <Button href={CAREERS} target="_blank" rel="noopener" class="ab-card__btn">See open positions</Button>
+        </article>
+        <article class="ab-card">
+          <MarkTile mark="trend" size="card" tone="blush" class="ab-card__mark" />
+          <div class="ab-card__body">
+            <h3>Investor relations</h3>
+            <p>For Investor Relations, please contact:</p>
+          </div>
+          <a class="n-link ab-card__mail" href="mailto:ronan@bounceinsights.com?subject=Investment%20in%20Bounce%20Insights">
+            <Icon name="mail" size={18} /> ronan@bounceinsights.com
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <FinalCta />
+</NewLayout>
+
+<style>
+  .ab-photo {
+    position: relative;
+    margin: 0;
+    width: 100%;
+  }
+  .ab-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 5 / 4;
+    object-fit: cover;
+    border-radius: var(--r-xl);
+    box-shadow: var(--shadow-lg);
+  }
+  .ab-photo figcaption {
+    margin-top: 0.875rem;
+    color: var(--ink-3);
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+  }
+  .ab-head {
+    display: grid;
+    gap: 1rem;
+  }
+
+  /* Team */
+  .ab-team {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1.75rem, 1rem + 1.5vw, 2.5rem) clamp(1rem, 0.5rem + 1vw, 1.5rem);
+  }
+  @media (min-width: 640px) {
+    .ab-team { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (min-width: 992px) {
+    .ab-team { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1280px) {
+    .ab-team { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  }
+
+  /* Leadership */
+  .ab-leaders {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(2.5rem, 1rem + 4vw, 5rem);
+  }
+  .ab-leaders__title {
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--line-strong);
+    color: var(--ink-3);
+    font-family: var(--font-mono);
+    font-size: var(--fs-sm);
+    font-weight: 400;
+  }
+  .ab-leaders__list > li {
+    border-bottom: 1px solid var(--line);
+  }
+
+  /* Values */
+  .ab-values__title {
+    max-width: 22ch;
+  }
+  .ab-values {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(1.5rem, 1rem + 1.5vw, 2.5rem);
+  }
+  .ab-values li {
+    display: grid;
+    align-content: start;
+    gap: 0.75rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line-strong);
+  }
+  .ab-values__num {
+    color: var(--pink-text);
+    font-family: var(--font-mono);
+    font-size: var(--fs-sm);
+    font-variant-numeric: tabular-nums;
+  }
+  .ab-values h3 {
+    margin-top: 0.75rem;
+    font-size: var(--fs-h4);
+    font-weight: 500;
+    letter-spacing: -0.015em;
+  }
+  .ab-values p {
+    color: var(--ink-2);
+    font-size: var(--fs-sm);
+    text-wrap: pretty;
+  }
+
+  /* Story */
+  .ab-story {
+    border-top: 1px solid var(--line-strong);
+  }
+  .ab-story__item {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr) minmax(0, 0.62fr);
+    gap: clamp(1.5rem, 1rem + 2vw, 3.5rem);
+    align-items: start;
+    padding-block: clamp(2rem, 1.5rem + 1.5vw, 3rem);
+    border-bottom: 1px solid var(--line);
+  }
+  .ab-story__year {
+    color: var(--pink-text);
+    font-family: var(--font-mono);
+    font-size: var(--fs-sm);
+    font-variant-numeric: tabular-nums;
+    padding-top: 0.25rem;
+  }
+  .ab-story__copy {
+    display: grid;
+    gap: 0.875rem;
+    max-width: 36rem;
+  }
+  .ab-story__copy h3 {
+    font-size: var(--fs-h4);
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  .ab-story__copy p {
+    color: var(--ink-2);
+    text-wrap: pretty;
+  }
+  .ab-story__link {
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    margin-top: 0.25rem;
+  }
+  .ab-story__media {
+    overflow: hidden;
+    aspect-ratio: 3 / 2;
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    background: #fff;
+  }
+  .ab-story__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .ab-story__media--contain img {
+    object-fit: contain;
+    padding: 12%;
+  }
+
+  /* Join us */
+  .ab-future {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: clamp(1rem, 0.5rem + 1vw, 1.5rem);
+    max-width: 64rem;
+    margin-inline: auto;
+  }
+  .ab-card {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    align-content: start;
+    gap: 1.5rem;
+    padding: clamp(1.5rem, 1rem + 1.5vw, 2.5rem);
+    border: 1px solid var(--line);
+    border-radius: var(--r-xl);
+    background: #fff;
+  }
+  .ab-card--careers {
+    background: var(--bg-soft);
+  }
+  .ab-card__faces {
+    display: flex;
+  }
+  .ab-card__faces img {
+    width: 3.25rem;
+    height: 3.25rem;
+    border: 2px solid var(--bg-soft);
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  .ab-card__faces img + img {
+    margin-left: -0.75rem;
+  }
+  .ab-card :global(.ab-card__mark) {
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 0.875rem;
+  }
+  .ab-card__body {
+    display: grid;
+    align-content: start;
+    gap: 0.625rem;
+  }
+  .ab-card__body h3 {
+    font-size: var(--fs-h4);
+    font-weight: 500;
+    letter-spacing: -0.015em;
+  }
+  .ab-card__body p {
+    max-width: 32rem;
+    color: var(--ink-2);
+    text-wrap: pretty;
+  }
+  .ab-card :global(.ab-card__btn) {
+    justify-self: start;
+  }
+  .ab-card__mail {
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  @media (max-width: 991px) {
+    .ab-values {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: 2.5rem;
+    }
+    .ab-story__item {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+    }
+    .ab-story__year {
+      grid-column: 1 / -1;
+      padding-top: 0;
+    }
+  }
+  @media (max-width: 767px) {
+    .ab-leaders,
+    .ab-future {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .ab-story__item {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1rem;
+    }
+    .ab-story__media {
+      order: 3;
+    }
+  }
+  @media (max-width: 479px) {
+    .ab-values {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

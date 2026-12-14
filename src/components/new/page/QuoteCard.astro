@@ -4,6 +4,7 @@
 import Icon from '../ui/Icon.astro';
 import type { Testimonial } from '../../../lib/types';
 import { newHref } from '../../../lib/design';
+import { clientLogo, cleanQuote, quoteRole } from '../../../lib/client-logos';
 
 interface Props {
   testimonial: Testimonial;
@@ -12,24 +13,10 @@ interface Props {
 }
 const { testimonial: t, caseStudy, eyebrow = 'Client story' } = Astro.props;
 
-// The cropped brand-colour logos the homepage testimonials use (scripts/new-design/make-card-logos.cjs),
-// keyed by client slug. Clients without one show their name instead.
-const CARD_LOGOS: Record<string, string> = {
-  'coca-cola-hbc': 'coca-cola',
-  diageo: 'diageo',
-  kerry: 'kerry',
-  'kerry-group': 'kerry',
-  'pernod-ricard': 'pernod-ricard',
-  'marks-and-spencer': 'marks-and-spencer',
-  'marks-spencer': 'marks-and-spencer',
-  tropicana: 'tropicana',
-};
-const logo = t.client?.slug && CARD_LOGOS[t.client.slug] ? `/assets/new/logos/${CARD_LOGOS[t.client.slug]}.png` : null;
-const quote = t.quote.trim().replace(/^["“]|["”]$/g, '');
-// Don't repeat the company when the role already names it ("Head of Product, Coca-Cola").
-const clientWords = (t.client?.name ?? '').toLowerCase().split(/\W+/).filter((w) => w.length > 2);
-const roleNamesClient = clientWords.some((w) => t.role.toLowerCase().includes(w));
-const role = t.client && !roleNamesClient ? `${t.role}, ${t.client.name}` : t.role;
+// Clients without a card logo show their name instead.
+const logo = clientLogo(t.client?.slug);
+const quote = cleanQuote(t.quote);
+const role = quoteRole(t.role, t.client?.name);
 ---
 <section class="n-section qc-wrap" aria-label={eyebrow}>
   <div class="n-container">

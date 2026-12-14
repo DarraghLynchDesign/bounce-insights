@@ -12,6 +12,8 @@ const NEW_DESIGN_PAGES: RegExp[] = [
   /^\/contact$/,
   /^\/clients$/,
   /^\/case-studies\/[^/]+$/,
+  /^\/about-us$/,
+  /^\/why-choose-bounce$/,
   /^\/business-questions(\/[^/]+)?$/,
   /^\/business-question\/[^/]+$/,
   /^\/insights\/[^/]+$/,

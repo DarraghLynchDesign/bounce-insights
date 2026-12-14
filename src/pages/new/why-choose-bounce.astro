@@ -1,0 +1,482 @@
+---
+// Redesign preview of /why-choose-bounce: how Bounce turns a question into a decision, the manifesto,
+// awards, FAQs and two client stories.
+import NewLayout from '../../layouts/NewLayout.astro';
+import PageHero from '../../components/new/page/PageHero.astro';
+import ChatCard from '../../components/new/page/ChatCard.astro';
+import MarkTile from '../../components/new/page/MarkTile.astro';
+import Faq from '../../components/new/page/Faq.astro';
+import TalkCard from '../../components/new/page/TalkCard.astro';
+import Icon from '../../components/new/ui/Icon.astro';
+import BrandMark, { type BrandMarkName } from '../../components/new/ui/BrandMark.astro';
+import LogoBounce from '../../components/new/home/LogoBounce.astro';
+import FinalCta from '../../components/new/shared/FinalCta.astro';
+import CaseQuotes, { type CaseQuote } from '../../components/new/why/CaseQuotes.astro';
+import { getCaseStudies, getTestimonialById } from '../../lib/cms';
+import { getPerson } from '../../lib/new-design';
+
+const seo = {
+  title: 'Why Choose Bounce',
+  description:
+    'We are the insights platform for progressive brand leaders, combining deep expert consultancy with advanced technology.',
+  ogTitle: 'Why Choose Bounce',
+  ogDescription:
+    'We are the insights platform for progressive brand leaders, combining deep expert consultancy with advanced technology.',
+};
+
+const [liz, maire, studies] = await Promise.all([getPerson('liz-corcoran'), getPerson('maire-mccarron'), getCaseStudies()]);
+const messages = [
+  { message: 'Hey team, your insights are ready!', person: liz ?? null },
+  {
+    message:
+      'You can test the following marketing strategy based on our insights: Create Valuable Content. Produce high-quality content that provides value to your audience and showcases...',
+    person: maire ?? null,
+  },
+];
+
+const questions = ['How do I...', 'What can I...', 'How is my brand...', 'What market gaps...'];
+const engines: { name: string; mark: BrandMarkName }[] = [
+  { name: 'Retrieval Engine', mark: 'search' },
+  { name: 'Survey Engine', mark: 'survey' },
+  { name: 'Data Engine', mark: 'bars' },
+  { name: 'Insights Engine', mark: 'insight' },
+];
+
+const manifesto: { text: string; mark: BrandMarkName }[] = [
+  { text: 'Innovative Solutions for Consumer Understanding', mark: 'spark' },
+  { text: 'Seamless Connection with Your Target Audience', mark: 'audience' },
+  { text: 'Confident Decision-Making with Data-Driven Insights', mark: 'target' },
+];
+
+const awards = [
+  { label: 'Greenbook Insights', src: '/assets/img/6631678dae88354aed583f6d_Logo_vertical_with_Tagline-380w.webp' },
+  { label: 'Significant Insights', src: '/assets/img/66316772f691f5a820e1ebf6_Screenshot-2023-12-06-at-14.47.54-274w.webp' },
+  { label: 'MRS Partner', src: '/assets/img/66316769663aed4df72dfe48_MRS-300w.webp' },
+  { label: 'IIEX Finalist 2024', src: '/assets/img/6631679371bb332f56d7ebb7_IIEX-380w.webp' },
+  { label: 'Insight 250 Member', src: '/assets/img/66316c3e0b9e05dbfee80525_Insight-250-Logo-800w.webp' },
+  { label: 'ISO 27001 Certified', src: '/assets/wf/6a2952717fedb3cd8e4aa370_trust-iso.svg' },
+];
+
+const faqs = [
+  {
+    q: 'What is Bounce Insights?',
+    a: "<p>We are the insight platform for progressive brand leaders, driven by people and powered by AI. Need the accessibility of self-service research tools and the credibility of traditional consultancy? You've found your superpower! Our respondent-first approach ensures high-quality engagement, tailoring data collection to meet consumers' needs, and delivering real-time insights to empower decision-makers. Whether you have a specific business question or a research project, we're your trusted partner for success.</p>",
+  },
+  {
+    q: 'How is Bounce different from a self-service platform?',
+    a: "<p>We provide insights, not data. We guarantee the credibility and depth needed for strategic decision-making. With us, you'll receive fast insights to answer your core business questions. Plus, our expert team is available to assist you with any research needs, saving you time and effort. Don't worry about figuring it out alone; we are here to support you every step of the way.</p>",
+  },
+  {
+    q: 'Does Bounce offer full service?',
+    a: '<p>Our in-house research team will guide you through every stage, from your initial business question to the answers you need. We are experts in research design, survey scripting, project management, and deliver results through the Bounce platform. We are there to help you access and leverage insights from your results dashboard, ensuring you get the most out of your research.</p>',
+  },
+  {
+    q: 'What can Bounce do for my brand?',
+    a: '<p>We can help you get to your answers quickly, effectively, and on budget. No need to compromise. From ad tracking, to package testing and shopper insights - you name it! We can work with you on any aspect of your research.</p>',
+  },
+  {
+    q: 'Is Bounce AI market research trained?',
+    a: '<p>You might be thinking “Why can’t I just ask ChatGPT?” Our AI has been developed and trained with a dedicated purpose: to truly understand the market research industry, and support our clients like no other AI tool. On top of that, you also get an expert team of research consultants, who are here to help whenever you need a human brain.</p>',
+  },
+];
+
+// The two stories the current page shows, with the shorter quotes it uses.
+const studySlugs = new Set(studies.map((s) => s.slug));
+const stories = [
+  {
+    id: 'testimonial-coca-cola-sergio-salazzari',
+    caseStudy: 'coca-cola-hbc',
+    quote:
+      'Bounce is any Insights Manager’s dream come true – Agility, speed and great support from the team. They pair technological and consultancy expertise in an excellent end to end service.',
+  },
+  {
+    id: 'testimonial-stuart-byrne-pernod-ricard',
+    caseStudy: 'pernod-ricard',
+    quote:
+      'The platform allows us to put the consumer at the heart of everything we do. The agility and speed of results coupled with the user-friendly interface make it easy for our teams to get the answers to strategic questions and continue to enhance our product offerings.',
+  },
+];
+const quotes: CaseQuote[] = [];
+for (const s of stories) {
+  const testimonial = await getTestimonialById(s.id);
+  if (testimonial) quotes.push({ testimonial, quote: s.quote, caseStudy: studySlugs.has(s.caseStudy) ? s.caseStudy : null });
+}
+---
+<NewLayout seo={seo}>
+  <PageHero
+    eyebrow="Why Bounce"
+    title="Your Insights {accent}"
+    accent="Operating System"
+    seed={31}
+    lead="Bounce helps brands act on what they already know, run new research to fill in the gaps, and make decisions with clarity and confidence."
+    secondary={{ label: 'How it works', href: '#how' }}
+  >
+    <ChatCard slot="media" messages={messages} reply="Awesome! Thanks." />
+  </PageHero>
+
+  <LogoBounce />
+
+  <section id="how" class="n-section" aria-labelledby="wy-how-title">
+    <div class="n-container">
+      <div class="n-section-head n-section-head--center">
+        <p class="n-eyebrow">How it works</p>
+        <h2 class="n-h2" id="wy-how-title">We are transforming the insights industry</h2>
+      </div>
+
+      <ol class="wy-flow" role="list">
+        <li class="wy-step">
+          <p class="wy-step__label"><span>01</span> Your questions</p>
+          <ul class="wy-questions" role="list">
+            {questions.map((q) => (
+              <li><Icon name="search" size={16} /> {q}</li>
+            ))}
+          </ul>
+        </li>
+        <li class="wy-arrow" aria-hidden="true"><Icon name="arrow-right" size={20} /></li>
+        <li class="wy-step">
+          <p class="wy-step__label"><span>02</span> The Bounce engines</p>
+          <ul class="wy-engines" role="list">
+            {engines.map((e) => (
+              <li>
+                <span class="wy-engines__mark"><BrandMark name={e.mark} tone="soft" /></span>
+                {e.name}
+              </li>
+            ))}
+          </ul>
+        </li>
+        <li class="wy-arrow" aria-hidden="true"><Icon name="arrow-right" size={20} /></li>
+        <li class="wy-step wy-step--out">
+          <p class="wy-step__label"><span>03</span> Your decision</p>
+          <div class="wy-decision">
+            <MarkTile mark="target" size="card" tone="blush" class="wy-decision__tile" />
+            <p>Make decisions with clarity and confidence</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="n-section n-section--soft" aria-labelledby="wy-manifesto-title">
+    <div class="n-container wy-manifesto">
+      <div class="wy-manifesto__cover">
+        <img
+          src="/assets/wf/66313cd3a8be8ccb1269c779_Bounce-Insights-Platform-Manifest-Cover-2024-Edition.svg"
+          alt="Cover of the Bounce Insights Platform Manifesto, 2024 edition"
+          width="497"
+          height="690"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <div class="wy-manifesto__copy">
+        <p class="n-eyebrow">Our manifesto</p>
+        <h2 class="n-h2" id="wy-manifesto-title">Our insights manifesto</h2>
+        <p class="n-lead n-muted">
+          We believe in the power of consumer insights to drive strategic decision-making. Our Insight Platform
+          Manifesto outlines our philosophy and strategic approach to help you better understand your target audience
+          and make confident business decisions.
+        </p>
+        <p class="wy-manifesto__label">In our manifesto...</p>
+        <ul class="wy-manifesto__list" role="list">
+          {manifesto.map((m) => (
+            <li>
+              <span class="wy-manifesto__mark"><BrandMark name={m.mark} tone="none" /></span>
+              {m.text}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="n-section" aria-labelledby="wy-awards-title">
+    <div class="n-container">
+      <div class="n-section-head n-section-head--center">
+        <p class="n-eyebrow">Recognition</p>
+        <h2 class="n-h2" id="wy-awards-title">Award winning insights</h2>
+        <p class="n-lead n-muted">
+          It’s not just us that say it… with a track record of excellence, we empower brand leaders to make informed
+          strategic decisions with confidence.
+        </p>
+      </div>
+      <ul class="wy-awards" role="list">
+        {awards.map((a) => (
+          <li>
+            <span class="wy-awards__logo"><img src={a.src} alt="" loading="lazy" decoding="async" /></span>
+            <span class="wy-awards__label">{a.label}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="n-section n-section--soft" aria-labelledby="wy-faq-title">
+    <div class="n-container wy-faq">
+      <div class="wy-faq__aside">
+        <p class="n-eyebrow">FAQs</p>
+        <h2 class="n-h2" id="wy-faq-title">About us, not you!</h2>
+        <TalkCard
+          title="Still have questions?"
+          text="To find out more about your brand, ask us a question."
+          label="Talk to us"
+        />
+      </div>
+      <Faq items={faqs} />
+    </div>
+  </section>
+
+  {quotes.length > 0 && (
+    <section class="n-section" aria-labelledby="wy-quotes-title">
+      <div class="n-container">
+        <div class="n-section-head n-section-head--center">
+          <p class="n-eyebrow">Client stories</p>
+          <h2 class="n-h2" id="wy-quotes-title">Trusted by data-driven companies</h2>
+        </div>
+        <CaseQuotes items={quotes} />
+      </div>
+    </section>
+  )}
+
+  <FinalCta />
+</NewLayout>
+
+<style>
+  /* How it works */
+  .wy-flow {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: stretch;
+    gap: 1rem;
+  }
+  .wy-step {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    gap: 1.5rem;
+    padding: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+    border: 1px solid var(--line);
+    border-radius: var(--r-xl);
+    background: var(--bg-soft);
+  }
+  .wy-step__label {
+    display: flex;
+    align-items: baseline;
+    gap: 0.625rem;
+    color: var(--ink-2);
+    font-family: var(--font-mono);
+    font-size: var(--fs-sm);
+  }
+  .wy-step__label span {
+    color: var(--pink-text);
+    font-variant-numeric: tabular-nums;
+  }
+  .wy-arrow {
+    display: grid;
+    place-items: center;
+    color: var(--ink-4);
+  }
+  .wy-questions,
+  .wy-engines {
+    display: grid;
+    align-content: start;
+    gap: 0.5rem;
+  }
+  .wy-questions li,
+  .wy-engines li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 3.25rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    background: #fff;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .wy-questions li :global(svg) {
+    flex: none;
+    color: var(--ink-3);
+  }
+  .wy-engines li {
+    padding-left: 0.5rem;
+  }
+  .wy-engines__mark {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.625rem;
+    background: var(--bg-soft);
+  }
+  .wy-engines__mark :global(svg) {
+    width: 2rem;
+    height: 2rem;
+  }
+  .wy-step--out {
+    background: #fff;
+  }
+  .wy-decision {
+    display: grid;
+    align-content: start;
+    gap: 1.25rem;
+  }
+  .wy-decision :global(.wy-decision__tile) {
+    aspect-ratio: 16 / 10;
+    border-radius: var(--r-lg);
+  }
+  .wy-decision p {
+    font-size: var(--fs-h4);
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  /* Manifesto */
+  .wy-manifesto {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    align-items: center;
+    gap: clamp(2.5rem, 1rem + 5vw, 6rem);
+  }
+  .wy-manifesto__cover {
+    display: grid;
+    place-items: center;
+    padding: clamp(1.5rem, 1rem + 3vw, 3.5rem);
+    border: 1px solid var(--line);
+    border-radius: var(--r-xl);
+    background: #fff;
+  }
+  .wy-manifesto__cover img {
+    width: 100%;
+    max-width: 18rem;
+    height: auto;
+    border-radius: 0.5rem;
+    box-shadow: var(--shadow-lg);
+  }
+  .wy-manifesto__copy {
+    display: grid;
+    justify-items: start;
+    gap: 1.25rem;
+  }
+  .wy-manifesto__label {
+    margin-top: 1rem;
+    color: var(--ink-3);
+    font-family: var(--font-mono);
+    font-size: var(--fs-sm);
+  }
+  .wy-manifesto__list {
+    display: grid;
+    width: 100%;
+    border-top: 1px solid var(--line-strong);
+  }
+  .wy-manifesto__list li {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-block: 0.875rem;
+    border-bottom: 1px solid var(--line);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .wy-manifesto__mark {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+  .wy-manifesto__mark :global(svg) {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  /* Awards */
+  .wy-awards {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: clamp(0.75rem, 0.5rem + 0.5vw, 1rem);
+  }
+  .wy-awards li {
+    display: grid;
+    gap: 0.875rem;
+    min-width: 0;
+    justify-items: center;
+    text-align: center;
+  }
+  .wy-awards__logo {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    background: #fff;
+  }
+  .wy-awards__logo img {
+    position: absolute;
+    inset: 18%;
+    width: 64%;
+    height: 64%;
+    object-fit: contain;
+  }
+  .wy-awards__label {
+    color: var(--ink-3);
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+  }
+
+  /* FAQ */
+  .wy-faq {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    align-items: start;
+    gap: clamp(2.5rem, 1rem + 5vw, 6rem);
+  }
+  .wy-faq__aside {
+    display: grid;
+    justify-items: start;
+    gap: 1.25rem;
+  }
+  .wy-faq__aside :global(.tk) {
+    margin-top: 1rem;
+  }
+  @media (min-width: 992px) {
+    .wy-faq__aside {
+      position: sticky;
+      top: calc(var(--nav-h, 4.5rem) + 2rem);
+    }
+  }
+
+  @media (max-width: 991px) {
+    .wy-flow {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .wy-arrow {
+      rotate: 90deg;
+      padding-block: 0.25rem;
+    }
+    .wy-decision {
+      grid-template-columns: 6rem minmax(0, 1fr);
+      align-items: center;
+    }
+    .wy-decision :global(.wy-decision__tile) {
+      aspect-ratio: 1;
+    }
+    .wy-manifesto,
+    .wy-faq {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .wy-manifesto__cover img {
+      max-width: 14rem;
+    }
+    .wy-awards {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 479px) {
+    .wy-awards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>
