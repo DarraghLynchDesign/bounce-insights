@@ -1,8 +1,9 @@
 ---
-// Problems we solve: per frustration, one tile names it (Time, Retrieval, Expertise), says what it is in
-// plain words and how Bounce solves it, with a pencil sketch; the tile beside it is proof from one client.
-// No generic labels: the content says what each part is.
+// Problems we solve: per frustration, one tile names it (Time, Retrieval, Expertise) with a pencil sketch,
+// then one short text that runs from the frustration to how Bounce solves it, joined by a hand-drawn
+// "With Bounce" highlight. The tile beside it is proof from one client. No generic labels.
 import BrandMark, { type BrandMarkName } from '../ui/BrandMark.astro';
+import Highlight from '../ui/Highlight.astro';
 
 const img = (base: string, sizes: number[]) => ({
   src: `/assets/img/${base}-${sizes[1]}w.webp`,
@@ -12,8 +13,8 @@ const img = (base: string, sizes: number[]) => ({
 const problems: {
   name: string;
   problem: string;
-  solve: string;
-  text: string;
+  /** Follows "With Bounce" */
+  solution: string;
   proof: string;
   logo: string;
   client: string;
@@ -22,9 +23,8 @@ const problems: {
 }[] = [
   {
     name: 'Time',
-    problem: 'Custom research takes two to three weeks, minimum. Your stakeholders can’t wait that long.',
-    solve: 'Run custom research in days, not weeks',
-    text: 'Under the growing pressure to do more with less, weeks no longer cut it for most requests. Get consumer insights at the speed your business needs.',
+    problem: 'Custom research takes two to three weeks, minimum, and your stakeholders can’t wait that long.',
+    solution: ', you run custom research in days, not weeks, and get consumer insights at the speed your business needs.',
     proof: 'Data comes through very quickly, and the platform enables analysis incredibly quickly and efficiently.',
     logo: '/assets/new/logos/marks-and-spencer.png', // trimmed, so it isn't tiny next to the others
     client: 'M&S',
@@ -37,8 +37,7 @@ const problems: {
   {
     name: 'Retrieval',
     problem: 'The insight you need probably already exists somewhere in the company, but no one knows where to find it.',
-    solve: 'Retrieve answers from existing research instantly',
-    text: 'Save time and money running duplicative research by chatting with your existing data to find out if you already have the answer you need.',
+    solution: ', you chat with the research you already have and get the answer instantly, instead of paying to run the same study twice.',
     proof: "‘I'll feed it into Bounce’ is a regular starting point for projects now. I love that it doesn't hallucinate, spots gaps in our existing research, and highlights contradictions.",
     logo: '/assets/wf/6a2947fe67111ab81379d3ad_kepak-logo.svg',
     client: 'Kepak',
@@ -51,8 +50,7 @@ const problems: {
   {
     name: 'Expertise',
     problem: 'Quick-turnaround platforms are fast, but they leave the research expertise to you.',
-    solve: 'Lean on your dedicated research team for guidance and context',
-    text: "Unlike other platforms, you'll have a team of experienced researchers on-hand to make sure you get exactly what you need.",
+    solution: ', you keep the speed and get a dedicated team of experienced researchers for guidance and context, so you get exactly what you need.',
     proof: 'I needed a research partner that could combine agile speed and flexibility with full-service project management, without the DIY trade-off or premium price tag.',
     logo: '/assets/wf/662781ecec67cf4047763594_Mondelez.svg',
     client: 'Mondelez',
@@ -63,7 +61,6 @@ const problems: {
     },
   },
 ];
-const pad = (n: number) => String(n).padStart(2, '0');
 ---
 <section class="ps n-section" aria-labelledby="ps-title">
   <div class="n-container">
@@ -80,18 +77,13 @@ const pad = (n: number) => String(n).padStart(2, '0');
         <article class="ps__block" data-n-reveal aria-labelledby={`ps-${i}`}>
           <div class="ps__main">
             <div class="ps__top">
-              <h3 class="ps__name" id={`ps-${i}`}>
-                <span class="ps__num">{pad(i + 1)}</span>
-                {p.name}
-              </h3>
+              <h3 class="ps__name" id={`ps-${i}`}>{p.name}</h3>
               <BrandMark name={p.mark} tone="soft" class="ps__sketch" />
             </div>
-            <div class="ps__body">
-              <p class="ps__problem">{p.problem}</p>
-              <BrandMark name="arrow" tone="soft" class="ps__arrow" />
-              <p class="ps__solve">{p.solve}</p>
-              <p class="ps__text">{p.text}</p>
-            </div>
+            <p class="ps__story">
+              <span class="ps__problem">{p.problem}</span>{' '}
+              <Highlight seed={i + 3}>With Bounce</Highlight><span class="ps__solution">{p.solution}</span>
+            </p>
           </div>
 
           <figure class="ps__proof">
@@ -138,19 +130,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
     gap: 1rem;
   }
   .ps__name {
-    display: grid;
-    gap: 0.75rem;
-    font-size: clamp(2.25rem, 1.6rem + 2vw, 3.5rem);
+    font-size: clamp(1.75rem, 1.4rem + 1.1vw, 2.5rem);
     font-weight: 500;
-    line-height: 1;
-    letter-spacing: -0.04em;
-  }
-  .ps__num {
-    font-family: var(--font-mono);
-    color: var(--pink-text);
-    font-size: 0.8125rem;
-    font-weight: 400;
-    font-variant-numeric: tabular-nums;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
   }
   .ps__top :global(.ps__sketch) {
     flex: none;
@@ -158,39 +141,22 @@ const pad = (n: number) => String(n).padStart(2, '0');
     height: auto;
     margin: -0.75rem -0.5rem 0 0;
   }
-  .ps__body {
-    display: grid;
-    align-content: end;
-    justify-items: start;
-    margin-top: clamp(1.5rem, 1rem + 2vw, 3rem);
-  }
-  .ps__problem {
-    max-width: 34rem;
-    color: var(--ink-3);
-    font-size: clamp(1.0625rem, 0.95rem + 0.4vw, 1.25rem);
+  /* One text: the frustration (muted), the highlight, then the fix */
+  .ps__story {
+    align-self: end;
+    max-width: 36rem;
+    margin-top: clamp(1.75rem, 1rem + 2.5vw, 3.5rem);
+    color: var(--ink);
+    font-size: clamp(1.1875rem, 1rem + 0.6vw, 1.5rem);
     line-height: 1.45;
+    letter-spacing: -0.012em;
     text-wrap: pretty;
   }
-  .ps__body :global(.ps__arrow) {
-    width: 3.25rem;
-    height: 3.25rem;
-    margin: 0.375rem 0 0.25rem 0.5rem;
+  .ps__problem {
+    color: var(--ink-3);
   }
-  .ps__solve {
-    max-width: 24ch;
-    color: var(--ink);
-    font-size: clamp(1.5rem, 1.2rem + 1vw, 2.125rem);
+  .ps__story :global(.n-hl) {
     font-weight: 500;
-    line-height: 1.15;
-    letter-spacing: -0.025em;
-    text-wrap: balance;
-  }
-  .ps__text {
-    max-width: 34rem;
-    margin-top: 0.875rem;
-    color: var(--ink-2);
-    font-size: 1.0625rem;
-    line-height: 1.6;
   }
 
   /* Proof from one client */

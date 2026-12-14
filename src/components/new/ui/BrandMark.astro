@@ -2,18 +2,16 @@
 // Bounce brand marks, drawn as pencil sketches: graphite line work over one flat colour shape that sits
 // slightly off-register, like a print. Human, but sparse enough to sit in the clean modern layout.
 //
-//   bounce  a ball gaining height with every bounce, its path dotted behind it (the core mark)
-//   search  a magnifying glass over past reports (finding what you already know)
-//   bars    survey results, with the answer that stands out circled by hand
-//   chat    the research team writing back
-//   arrow   a hand-drawn arrow, curving down then across (for leading from one line to the next)
+// The full set, with a note on what each is for, is in src/lib/brand-marks.ts and on the icon library
+// page (/new/icons). scripts/new-design/export-icons.cjs exports them as SVG and PNG files.
 //
 // The lines are generated at build time with Rough.js. Fixed seeds mean every build draws the same
 // marks, and a small SVG filter adds graphite grain. No JavaScript ships to the browser.
 import rough from 'roughjs';
 import { uid } from '../../../lib/uid';
+import type { BrandMarkName as Name } from '../../../lib/brand-marks';
 
-export type BrandMarkName = 'bounce' | 'search' | 'bars' | 'chat' | 'arrow';
+export type BrandMarkName = Name;
 interface Props {
   name: BrandMarkName;
   /** Tile background the mark sits on (colours adapt) */
@@ -68,6 +66,19 @@ const shade = (cx: number, cy: number, r: number, dx: number, dy: number, from =
 const roundRect = (x: number, y: number, w: number, h: number, r: number) =>
   `M${x + r} ${y}H${x + w - r}Q${x + w} ${y} ${x + w} ${y + r}V${y + h - r}Q${x + w} ${y + h} ${x + w - r} ${y + h}H${x + r}Q${x} ${y + h} ${x} ${y + h - r}V${y + r}Q${x} ${y} ${x + r} ${y}Z`;
 const OFF = 'translate(5 4)'; // how far the colour sits off-register
+const disc = (cx: number, cy: number, r: number) => `M${cx - r} ${cy}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`;
+/** Point on a circle, angle in degrees (0 = right, 90 = down) */
+const at = (cx: number, cy: number, r: number, deg: number) => {
+  const a = (deg * Math.PI) / 180;
+  return `${(cx + r * Math.cos(a)).toFixed(1)} ${(cy + r * Math.sin(a)).toFixed(1)}`;
+};
+/** Pencil hatching laid over a shape, as shading */
+const hatch = (o: Opts = {}) => opts({ stroke: 'none', fill: '#000', fillStyle: 'hachure', hachureGap: 4.5, hachureAngle: -45, roughness: 0.7, ...o });
+/** A four-pointed sparkle */
+const star = (cx: number, cy: number, r: number) => {
+  const [a, b] = [r * 0.075, r * 0.275];
+  return `M${cx} ${cy - r}C${cx + a} ${cy - b} ${cx + b} ${cy - a} ${cx + r} ${cy}C${cx + b} ${cy + a} ${cx + a} ${cy + b} ${cx} ${cy + r}C${cx - a} ${cy + b} ${cx - b} ${cy + a} ${cx - r} ${cy}C${cx - b} ${cy - a} ${cx - a} ${cy - b} ${cx} ${cy - r}Z`;
+};
 
 if (name === 'bounce') {
   // Ground, in two strokes
@@ -138,6 +149,237 @@ if (name === 'chat') {
   add(gen.path(reply, opts({ roughness: 0.9 })), 'line', 1);
   for (const x of [122, 148, 174]) add(gen.circle(x, 155, 10, opts({ fill: '#000', fillStyle: 'solid', roughness: 0.6 })), 'fine', 1);
 }
+if (name === 'survey') {
+  // The clipboard, and its clip in shade
+  add(gen.path(roundRect(48, 40, 144, 178, 12), opts()), 'line', 0.85);
+  add(gen.path(roundRect(90, 26, 60, 26, 8), opts()), 'line', 0.9);
+  add(gen.path(roundRect(93, 29, 54, 20, 6), hatch({ hachureGap: 3.5 })), 'hatch', 0.5);
+  // Three questions, each a box and a line of text
+  const rows = [
+    { y: 88, w: [64, 40] },
+    { y: 132, w: [56, 34] },
+    { y: 176, w: [60, 28] },
+  ];
+  for (const [i, r] of rows.entries()) {
+    if (i === 1) nextLayer(roundRect(62, r.y - 19, 116, 38, 12)); // the chosen answer, highlighted in colour
+    add(gen.path(roundRect(70, r.y - 11, 22, 22, 5), opts({ roughness: 0.7 })), 'line', i === 1 ? 1 : 0.7);
+    add(gen.line(106, r.y - 4, 106 + r.w[0], r.y - 5, opts({ roughness: 0.6 })), 'fine', i === 1 ? 0.8 : 0.5);
+    add(gen.line(106, r.y + 7, 106 + r.w[1], r.y + 7, opts({ roughness: 0.6 })), 'fine', i === 1 ? 0.6 : 0.35);
+    if (i === 1) add(gen.path('M64 126L79 141L106 102', opts({ roughness: 0.5 })), 'line', 1);
+  }
+  nextLayer();
+}
+
+if (name === 'audience') {
+  // Two people behind, lightly shaded
+  for (const x of [58, 182]) {
+    add(gen.circle(x, 98, 38, opts()), 'line', 0.6);
+    const body = `M${x - 36} 190Q${x - 34} 140 ${x} 138Q${x + 34} 140 ${x + 36} 190`;
+    add(gen.path(body, opts()), 'line', 0.6);
+    add(gen.path(`${body}Z`, hatch({ hachureGap: 5 })), 'hatch', 0.28);
+  }
+  // The one in front, in colour
+  nextLayer('M70 214Q72 148 120 144Q168 148 170 214Z');
+  add(gen.path('M70 214Q72 148 120 144Q168 148 170 214', opts()), 'line', 1);
+  add(gen.circle(120, 96, 54, opts({ roughness: 0.8 })), 'line', 1);
+  shade(120, 96, 27, 1, 1.1, 0.3, 5, 0.45);
+  add(gen.path('M104 84q5-10 15-13', opts({ roughness: 0.4, disableMultiStroke: true })), 'fine', 0.7);
+}
+
+if (name === 'video') {
+  // The clip: someone talking to camera
+  add(gen.path(roundRect(24, 36, 192, 136, 14), opts()), 'line', 0.85);
+  add(gen.circle(82, 96, 40, opts()), 'line', 0.55);
+  const body = 'M46 172Q48 128 82 124Q116 128 118 172';
+  add(gen.path(body, opts()), 'line', 0.55);
+  add(gen.path(`${body}Z`, hatch({ hachureGap: 5 })), 'hatch', 0.3);
+  // Where it is up to
+  add(gen.line(24, 202, 216, 202, opts({ roughness: 0.6 })), 'fine', 0.35);
+  add(gen.line(24, 202, 104, 202, opts({ roughness: 0.6 })), 'line', 0.9);
+  add(gen.circle(104, 202, 14, opts({ fill: '#000', fillStyle: 'solid', roughness: 0.5 })), 'fine', 1);
+  // Play, in colour
+  nextLayer(disc(160, 104, 32));
+  add(gen.circle(160, 104, 64, opts({ roughness: 0.8 })), 'line', 1);
+  add(gen.path('M150 89L174 104L150 119Z', opts({ roughness: 0.6 })), 'line', 1);
+}
+
+if (name === 'insight') {
+  // Rays
+  for (const deg of [-162, -126, -90, -54, -18]) {
+    add(gen.path(`M${at(120, 100, 66, deg)}L${at(120, 100, 84, deg)}`, opts({ roughness: 0.6 })), 'line', 0.75);
+  }
+  // The glass, in colour
+  const bulb = 'M98 160C98 140 66 132 66 100A54 54 0 1 1 174 100C174 132 142 140 142 160Z';
+  nextLayer(bulb);
+  add(gen.path(bulb, opts({ roughness: 0.8 })), 'line', 1);
+  add(gen.path('M108 160V132L114 122L120 132L126 122L132 132V160', opts({ roughness: 0.5, disableMultiStroke: true })), 'fine', 0.75);
+  add(gen.path('M86 86q6-16 22-22', opts({ roughness: 0.4, disableMultiStroke: true })), 'fine', 0.7);
+  // The base, shaded
+  for (const [x, y, w] of [[96, 166, 48], [99, 182, 42]] as const) {
+    add(gen.path(roundRect(x, y, w, 12, 5), opts({ roughness: 0.7 })), 'line', 0.9);
+    add(gen.path(roundRect(x + 2, y + 2, w - 4, 8, 3), hatch({ hachureGap: 3 })), 'hatch', 0.45);
+  }
+  add(gen.path('M106 198Q120 214 134 198', opts({ roughness: 0.6 })), 'line', 0.9);
+}
+
+if (name === 'spark') {
+  // Small sparkles around it
+  add(gen.path(star(186, 54, 26), opts({ roughness: 0.7 })), 'line', 0.85);
+  add(gen.path(star(186, 54, 22), hatch({ hachureGap: 3.5 })), 'hatch', 0.35);
+  add(gen.path(star(194, 182, 13), opts({ roughness: 0.6 })), 'fine', 0.75);
+  add(gen.circle(52, 60, 10, opts({ fill: '#000', fillStyle: 'solid', roughness: 0.5 })), 'fine', 0.8);
+  // The main one, in colour, shaded on one side
+  nextLayer(star(108, 130, 80));
+  add(gen.path(star(108, 130, 80), opts({ roughness: 0.8 })), 'line', 1);
+  add(gen.path('M108 130H186C130 136 114 152 108 208Z', hatch({ hachureGap: 5 })), 'hatch', 0.4);
+}
+
+if (name === 'trend') {
+  add(gen.path('M34 26V206H218', opts({ roughness: 0.7 })), 'line', 0.55);
+  for (const y of [70, 114, 158]) add(gen.line(42, y, 212, y, opts({ roughness: 0.4, disableMultiStroke: true })), 'fine', 0.22, '3 8');
+  // The area under the line, in colour
+  const pts = [[44, 176], [82, 146], [118, 162], [158, 106], [200, 62]] as const;
+  const line = `M${pts.map((p) => p.join(' ')).join('L')}`;
+  nextLayer(`${line}L200 206L44 206Z`);
+  add(gen.path(line, opts({ roughness: 0.6 })), 'line', 1);
+  add(gen.path('M180 58L202 60L200 82', opts({ roughness: 0.5 })), 'line', 1);
+  for (const [x, y] of pts.slice(1, -1)) add(gen.circle(x, y, 11, opts({ roughness: 0.5 })), 'fine', 0.9);
+}
+
+if (name === 'pie') {
+  const [cx, cy, r] = [112, 130, 78];
+  add(gen.path(`M${cx} ${cy}L${at(cx, cy, r, -20)}A${r} ${r} 0 1 1 ${at(cx, cy, r, -90)}Z`, opts()), 'line', 0.85);
+  add(gen.path(`M${cx} ${cy}L${at(cx, cy, r, 130)}`, opts({ roughness: 0.6 })), 'line', 0.85);
+  // One slice shaded
+  add(gen.path(`M${cx} ${cy}L${at(cx, cy, r - 4, -20)}A${r - 4} ${r - 4} 0 0 1 ${at(cx, cy, r - 4, 130)}Z`, hatch({ hachureGap: 5 })), 'hatch', 0.32);
+  // The slice that matters, pulled out, in colour
+  const [ox, oy] = [cx + 9, cy - 12];
+  const slice = `M${ox} ${oy}L${at(ox, oy, r, -90)}A${r} ${r} 0 0 1 ${at(ox, oy, r, -20)}Z`;
+  nextLayer(slice);
+  add(gen.path(slice, opts({ roughness: 0.8 })), 'line', 1);
+}
+
+if (name === 'compare') {
+  // Concept A
+  add(gen.path(roundRect(12, 66, 80, 112, 10), opts()), 'line', 0.7);
+  add(gen.path(roundRect(21, 75, 62, 44, 6), opts({ roughness: 0.6 })), 'fine', 0.5);
+  add(gen.path(roundRect(23, 77, 58, 40, 5), hatch({ hachureGap: 5 })), 'hatch', 0.3);
+  add(gen.line(23, 138, 80, 138, opts({ roughness: 0.6 })), 'fine', 0.4);
+  add(gen.line(23, 155, 64, 155, opts({ roughness: 0.6 })), 'fine', 0.4);
+  // Concept B, the winner, in colour, circled by hand
+  nextLayer(roundRect(124, 56, 80, 112, 10));
+  add(gen.path(roundRect(124, 56, 80, 112, 10), opts()), 'line', 1);
+  add(gen.path(roundRect(133, 65, 62, 44, 6), opts({ roughness: 0.6 })), 'fine', 0.8);
+  add(gen.line(135, 128, 192, 128, opts({ roughness: 0.6 })), 'fine', 0.6);
+  add(gen.line(135, 145, 176, 145, opts({ roughness: 0.6 })), 'fine', 0.6);
+  add(gen.ellipse(164, 112, 138, 172, opts({ roughness: 1.4, bowing: 2.5 })), 'fine', 0.85);
+}
+
+if (name === 'globe') {
+  const [cx, cy, r] = [108, 134, 78];
+  add(gen.circle(cx, cy, r * 2, opts({ roughness: 0.8 })), 'line', 0.85);
+  add(gen.ellipse(cx, cy, 72, r * 2, opts({ roughness: 0.6 })), 'fine', 0.5);
+  add(gen.line(cx, cy - r, cx, cy + r, opts({ roughness: 0.5 })), 'fine', 0.5);
+  add(gen.line(cx - r, cy, cx + r, cy, opts({ roughness: 0.5 })), 'fine', 0.5);
+  add(gen.path(`M${cx - 67} ${cy - 40}Q${cx} ${cy - 32} ${cx + 67} ${cy - 40}`, opts({ roughness: 0.5 })), 'fine', 0.5);
+  add(gen.path(`M${cx - 67} ${cy + 40}Q${cx} ${cy + 48} ${cx + 67} ${cy + 40}`, opts({ roughness: 0.5 })), 'fine', 0.5);
+  shade(cx, cy, r, 1, 1.1, 0.5, 6, 0.35);
+  // A pin dropped on one market, in colour
+  const pin = 'M170 124C156 104 144 90 144 68A26 26 0 1 1 196 68C196 90 184 104 170 124Z';
+  nextLayer(pin);
+  add(gen.path(pin, opts({ roughness: 0.7 })), 'line', 1);
+  add(gen.circle(170, 68, 18, opts({ roughness: 0.5 })), 'fine', 0.9);
+}
+
+if (name === 'clock') {
+  const [cx, cy, r] = [120, 136, 76];
+  // Crown and side button
+  add(gen.path(roundRect(104, 26, 32, 16, 5), opts({ roughness: 0.6 })), 'line', 0.9);
+  add(gen.path(roundRect(106, 28, 28, 12, 4), hatch({ hachureGap: 3 })), 'hatch', 0.45);
+  add(gen.path(roundRect(113, 42, 14, 18, 2), opts({ roughness: 0.6 })), 'line', 0.85);
+  add(gen.path(`M${at(cx, cy, r - 1, -49)}L${at(cx, cy, r + 10, -49)}L${at(cx, cy, r + 10, -41)}L${at(cx, cy, r - 1, -41)}`, opts({ roughness: 0.4 })), 'line', 0.85);
+  add(gen.path(`M${at(cx, cy, r + 10, -53)}L${at(cx, cy, r + 18, -52)}L${at(cx, cy, r + 18, -38)}L${at(cx, cy, r + 10, -37)}Z`, opts({ roughness: 0.4 })), 'line', 0.9);
+  add(gen.circle(cx, cy, r * 2, opts({ roughness: 0.8 })), 'line', 1);
+  // The time gone, in colour
+  nextLayer(`M${cx} ${cy}L${cx} ${cy - 62}A62 62 0 0 1 ${at(cx, cy, 62, 30)}Z`);
+  for (let i = 0; i < 12; i++) {
+    const deg = i * 30 - 90;
+    const major = i % 3 === 0;
+    add(gen.path(`M${at(cx, cy, major ? 56 : 62, deg)}L${at(cx, cy, 68, deg)}`, opts({ roughness: 0.4, disableMultiStroke: true })), major ? 'line' : 'fine', major ? 0.9 : 0.5);
+  }
+  add(gen.path(`M${cx} ${cy}L${at(cx, cy, 54, 30)}`, opts({ roughness: 0.5 })), 'line', 1);
+  add(gen.circle(cx, cy, 10, opts({ fill: '#000', fillStyle: 'solid', roughness: 0.4 })), 'fine', 1);
+  add(gen.path(`M${cx - 52} ${cy - 22}q8-24 30-34`, opts({ roughness: 0.4, disableMultiStroke: true })), 'fine', 0.6);
+}
+
+if (name === 'quote') {
+  // Two quote marks, in colour, shaded in their bowls
+  const s = 1.3;
+  const glyph = (x: number, y: number) => {
+    const p = (a: number, b: number) => `${(x + a * s).toFixed(1)} ${(y + b * s).toFixed(1)}`;
+    return `M${p(-20.7, -7.5)}C${p(-18, -38)} ${p(0, -54)} ${p(22, -58)}C${p(6, -48)} ${p(-2, -36)} ${p(-2, -22)}A${22 * s} ${22 * s} 0 1 1 ${p(-20.7, -7.5)}Z`;
+  };
+  const marks = [[80, 124], [158, 124]] as const;
+  nextLayer(marks.map(([x, y]) => glyph(x, y)).join(''));
+  for (const [x, y] of marks) {
+    add(gen.path(glyph(x, y), opts({ roughness: 0.6 })), 'line', 1);
+    shade(x, y, 22 * s, 1, 1, 0.2, 4.5, 0.45);
+  }
+  // What they said
+  add(gen.line(46, 184, 196, 183, opts({ roughness: 0.6 })), 'fine', 0.5);
+  add(gen.line(46, 204, 150, 204, opts({ roughness: 0.6 })), 'fine', 0.5);
+}
+
+if (name === 'stack') {
+  // Layers of past studies, each with a shaded edge; the newest on top, in colour
+  const [l, m, rx, hh, t] = [36, 120, 204, 40, 14];
+  const edge = (y: number) => `M${l} ${y}L${m} ${y + hh}L${rx} ${y}L${rx} ${y + t}L${m} ${y + hh + t}L${l} ${y + t}Z`;
+  for (const y of [150, 116]) {
+    // Only the parts not hidden by the layer above
+    const k = (34 - t) / 80;
+    add(gen.path(`M${l + 84 * k} ${y - hh * k}L${l} ${y}L${m} ${y + hh}L${rx} ${y}L${rx - 84 * k} ${y - hh * k}`, opts({ roughness: 0.7 })), 'line', 0.7);
+    add(gen.path(`M${l} ${y}V${y + t}L${m} ${y + hh + t}L${rx} ${y + t}V${y}`, opts({ roughness: 0.6 })), 'line', 0.7);
+    add(gen.path(edge(y), hatch({ hachureGap: 3.5, hachureAngle: 20 })), 'hatch', 0.35);
+  }
+  const top = `M${l} 82L${m} 42L${rx} 82L${m} 122Z`;
+  nextLayer(top);
+  add(gen.path(top, opts({ roughness: 0.8 })), 'line', 1);
+  add(gen.path(`M${l} 82V96L${m} 136L${rx} 96V82`, opts({ roughness: 0.6 })), 'line', 1);
+  add(gen.path(edge(82), hatch({ hachureGap: 3.5, hachureAngle: 20 })), 'hatch', 0.45);
+}
+
+if (name === 'target') {
+  const [cx, cy] = [108, 134];
+  add(gen.circle(cx, cy, 168, opts({ roughness: 0.8 })), 'line', 0.85);
+  add(gen.circle(cx, cy, 114, opts({ roughness: 0.7 })), 'line', 0.7);
+  shade(cx, cy, 84, 1, 1.1, 0.72, 5, 0.3);
+  // The bullseye, in colour, with the arrow in it
+  nextLayer(disc(cx, cy, 30));
+  add(gen.circle(cx, cy, 60, opts({ roughness: 0.7 })), 'line', 1);
+  add(gen.line(cx + 2, cy - 2, 204, 38, opts({ roughness: 0.5 })), 'line', 1);
+  for (const s of [8, 20]) {
+    const [x, y] = [204 - s * 0.7, 38 + s * 0.7];
+    add(gen.line(x, y, x + 14, y, opts({ roughness: 0.4, disableMultiStroke: true })), 'line', 0.9);
+    add(gen.line(x, y, x, y - 14, opts({ roughness: 0.4, disableMultiStroke: true })), 'line', 0.9);
+  }
+}
+
+if (name === 'filter') {
+  // People going in
+  add(gen.circle(70, 26, 16, opts({ fill: '#000', fillStyle: 'solid', roughness: 0.5 })), 'fine', 0.8);
+  add(gen.circle(102, 18, 16, opts({ roughness: 0.5 })), 'fine', 0.8);
+  add(gen.circle(136, 28, 16, opts({ fill: '#000', fillStyle: 'solid', roughness: 0.5 })), 'fine', 0.8);
+  add(gen.circle(168, 18, 16, opts({ roughness: 0.5 })), 'fine', 0.8);
+  // The funnel, in colour, with its far rim and shaded spout
+  const funnel = 'M34 56A86 10 0 0 0 206 56L142 130V198H98V130Z';
+  nextLayer(funnel);
+  add(gen.ellipse(120, 56, 172, 20, opts({ roughness: 0.7 })), 'line', 1);
+  add(gen.path('M34 56L98 130V198H142V130L206 56', opts({ roughness: 0.7 })), 'line', 1);
+  add(gen.path('M120 130H142V198H120Z', hatch({ hachureGap: 3.5 })), 'hatch', 0.45);
+  // The right people coming out
+  add(gen.circle(120, 218, 12, opts({ fill: '#000', fillStyle: 'solid', roughness: 0.5 })), 'fine', 1);
+}
+
 if (name === 'arrow') {
   add(gen.path('M58 20C50 104 70 168 188 190', opts({ roughness: 0.7, bowing: 1 })), 'line', 0.9);
   add(gen.path('M154 158L190 190L150 214', opts({ roughness: 0.6 })), 'line', 0.9);

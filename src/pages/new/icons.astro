@@ -1,0 +1,201 @@
+---
+// Icon library: every pencil-sketch icon in the new design, on light and dark, with download links for
+// the exported files (public/assets/new/icons, made by scripts/new-design/export-icons.cjs).
+// A plain reference sheet, not a site page: no nav or footer, noindex, and not in the sitemap.
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import '../../styles/new/system.css';
+import BrandMark from '../../components/new/ui/BrandMark.astro';
+import { BRAND_MARKS } from '../../lib/brand-marks';
+
+const file = (name: string, variant: '' | '-light', ext: 'svg' | 'png') => `/assets/new/icons/${name}${variant}.${ext}`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Icon library | Bounce Insights</title>
+    <link rel="icon" href="/favicon.png" />
+  </head>
+  <body>
+    <main class="il">
+      <header class="il__head n-container">
+        <a class="il__back" href="/new">Back to the new design</a>
+        <p class="n-eyebrow">Icon library</p>
+        <h1 class="il__title">Pencil icons</h1>
+        <p class="il__lead">
+          Hand-drawn graphite line work with one flat shape in Bounce pink, set slightly off-register like a
+          print. Each icon comes as an SVG for the web and a transparent PNG for slides and documents, in a
+          dark-line version for light backgrounds and a light-line version for dark ones.
+        </p>
+      </header>
+
+      <section class="il__set n-container" aria-labelledby="il-light">
+        <h2 class="il__h2" id="il-light">On light</h2>
+        <ul class="il__grid" role="list">
+          {BRAND_MARKS.map((m) => (
+            <li class="il__card">
+              <div class="il__tile" data-icon={m.name} data-variant="">
+                <BrandMark name={m.name} label={m.title} />
+              </div>
+              <div class="il__meta">
+                <p class="il__name">{m.title} <code>{m.name}</code></p>
+                <p class="il__use">{m.use}</p>
+                <p class="il__files">
+                  <a href={file(m.name, '', 'svg')} download>SVG</a>
+                  <a href={file(m.name, '', 'png')} download>PNG</a>
+                </p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="il__set il__set--dark" aria-labelledby="il-dark">
+        <div class="n-container">
+          <h2 class="il__h2" id="il-dark">On dark</h2>
+          <ul class="il__grid il__grid--dark" role="list">
+            {BRAND_MARKS.map((m) => (
+              <li class="il__card il__card--dark">
+                <div class="il__tile" data-icon={m.name} data-variant="-light">
+                  <BrandMark name={m.name} tone="ink" label={m.title} />
+                </div>
+                <p class="il__files">
+                  <span>{m.title}</span>
+                  <a href={file(m.name, '-light', 'svg')} download>SVG</a>
+                  <a href={file(m.name, '-light', 'png')} download>PNG</a>
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
+
+<style>
+  .il {
+    padding-block: clamp(2rem, 1.5rem + 2vw, 4rem) 0;
+  }
+  .il__head {
+    display: grid;
+    justify-items: start;
+    gap: 1rem;
+    margin-bottom: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+  }
+  .il__back {
+    margin-bottom: 1rem;
+    color: var(--ink-3);
+    font-size: var(--fs-sm);
+  }
+  .il__title {
+    font-size: clamp(2.25rem, 1.75rem + 2vw, 3.5rem);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+  .il__lead {
+    max-width: 40rem;
+    color: var(--ink-3);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  .il__h2 {
+    margin-bottom: 1.25rem;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    font-weight: 400;
+    color: var(--ink-3);
+  }
+  .il__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+  }
+  .il__card {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    border: 1px solid var(--line);
+    border-radius: var(--r-xl);
+    background: #fff;
+    overflow: hidden;
+  }
+  .il__tile {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 4 / 3;
+    background: var(--bg-soft);
+    border-bottom: 1px solid var(--line);
+  }
+  .il__tile :global(svg) {
+    width: 62%;
+    height: auto;
+  }
+  .il__meta {
+    display: grid;
+    align-content: start;
+    gap: 0.375rem;
+    padding: 1rem 1.125rem 1.125rem;
+  }
+  .il__name {
+    font-weight: 500;
+  }
+  .il__name code {
+    margin-left: 0.25rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--ink-4);
+  }
+  .il__use {
+    color: var(--ink-3);
+    font-size: var(--fs-sm);
+    line-height: 1.45;
+  }
+  .il__files {
+    display: flex;
+    gap: 0.875rem;
+    margin-top: 0.375rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+  }
+  .il__files a {
+    color: var(--pink-text);
+  }
+
+  .il__set--dark {
+    margin-top: clamp(3rem, 2rem + 3vw, 5rem);
+    padding-block: clamp(2.5rem, 2rem + 2vw, 4rem);
+    background: var(--ink);
+  }
+  .il__set--dark .il__h2 {
+    color: #a3a29c;
+  }
+  .il__grid--dark {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr));
+  }
+  .il__card--dark {
+    border-color: #2c2c2a;
+    background: #1a1a19;
+  }
+  .il__card--dark .il__tile {
+    background: none;
+    border-color: #2c2c2a;
+  }
+  .il__card--dark .il__files {
+    margin: 0;
+    padding: 0.75rem 1rem;
+  }
+  .il__card--dark .il__files span {
+    margin-right: auto;
+    color: #d8d7d2;
+    font-family: var(--font);
+    font-size: var(--fs-sm);
+  }
+  .il__card--dark .il__files a {
+    color: #f4a6ea;
+  }
+</style>
