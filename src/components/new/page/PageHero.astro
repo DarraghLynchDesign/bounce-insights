@@ -1,6 +1,7 @@
 ---
-// Inner-page hero for the new design: the homepage's grid background, a mono eyebrow (or the avatar pill), the title with an optional highlighted phrase, a lead and the actions. Anything passed
-// in the "media" slot (or a `mark`) sits on the right; without either the copy runs wider on its own.
+// Inner-page hero for the new design: the homepage's grid background, a mono eyebrow (or the avatar pill),
+// the title with an optional highlighted phrase, one intro paragraph and the actions. Anything passed in the
+// "media" slot (or a `mark`) sits on the right; without either the copy runs wider on its own.
 // `align="center"` centres the copy instead, and the "below" slot runs full container width under it,
 // which suits wide photos.
 //
@@ -25,7 +26,7 @@ interface Props {
   /** Primary action; pass false for none */
   primary?: { label: string; href: string } | false;
   secondary?: { label: string; href: string };
-  /** A second line of supporting copy (HTML from the content files) */
+  /** More intro copy (HTML from the content files), run on after the lead as one paragraph */
   noteHtml?: string;
   seed?: number;
   size?: 'lg' | 'md';
@@ -49,6 +50,14 @@ const {
 const [before, after] = title.split('{accent}');
 const hasMedia = Astro.slots.has('media') || Boolean(mark);
 const hasBelow = Astro.slots.has('below');
+// The content files split the intro into a short lead and a second paragraph; show them as one, in one style.
+const leadText = lead?.trim();
+const noteInline = noteHtml
+  ?.replace(/<br\s*\/?>/gi, ' ')
+  .replace(/<\/?p\b[^>]*>/gi, ' ')
+  .replace(/\s+/g, ' ')
+  .trim();
+const joiner = leadText && noteInline ? (/[.!?…]$/.test(leadText) ? ' ' : '. ') : '';
 ---
 <section class:list={['ph n-has-grid', hasMedia && 'ph--media', `ph--${size}`, align === 'center' && 'ph--center']}>
   <Grid variant="top" soft interactive />
@@ -58,8 +67,11 @@ const hasBelow = Astro.slots.has('below');
       <h1 class="ph__title">
         {before}{after !== undefined && accent && <Highlight seed={seed}>{accent}</Highlight>}{after}
       </h1>
-      {lead && <p class="n-lead ph__lead">{lead}</p>}
-      {noteHtml && <div class="ph__note" set:html={noteHtml} />}
+      {(leadText || noteInline) && (
+        <p class="n-lead ph__lead">
+          {leadText}{joiner}{noteInline && <Fragment set:html={noteInline} />}
+        </p>
+      )}
       <slot />
       {(primary || secondary) && (
         <div class="ph__actions">
@@ -118,15 +130,6 @@ const hasBelow = Astro.slots.has('below');
   }
   .ph__lead {
     max-width: 38rem;
-  }
-  .ph__note {
-    max-width: 38rem;
-    color: var(--ink-3);
-    text-wrap: pretty;
-  }
-  .ph__note :global(p:empty),
-  .ph__note :global(p:has(> br:only-child)) {
-    display: none;
   }
   .ph__actions {
     display: flex;
