@@ -1,0 +1,86 @@
+---
+// The team's headshots for the spiral animation (src/scripts/new/team-spiral.ts): a zero-size anchor at
+// the spiral's centre holding every face, the name label shown on hover, and anything slotted in (a
+// ring drawn round the centre, say). The faces are decorative and hidden from assistive tech.
+// Photos load only when the animation asks for them.
+import { getAllPeople } from '../../../lib/new-design';
+
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+const people = await getAllPeople();
+---
+<div class:list={['tsp', className]} data-spiral-anchor aria-hidden="true">
+  <slot />
+  {people.map((p) => (
+    <span class="tsp__face" data-spiral-face data-name={p.name} data-role={p.role}>
+      <img data-src={p.photo} alt="" width="480" height="480" decoding="async" />
+    </span>
+  ))}
+  <p class="tsp__label" data-spiral-label hidden>
+    <strong data-spiral-label-name></strong>
+    <span data-spiral-label-role></span>
+  </p>
+</div>
+
+<style>
+  .tsp {
+    --spiral-base: 120px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    z-index: 0;
+  }
+  .tsp__face {
+    position: absolute;
+    top: calc(var(--spiral-base) / -2);
+    left: calc(var(--spiral-base) / -2);
+    width: var(--spiral-base);
+    height: var(--spiral-base);
+    overflow: hidden;
+    border-radius: 50%;
+    background: var(--bg-muted);
+    /* Sized in the face's own px, so the white edge and shadow scale with it */
+    box-shadow:
+      0 0 0 calc(var(--spiral-base) * 0.022) #fff,
+      0 calc(var(--spiral-base) * 0.05) calc(var(--spiral-base) * 0.14) calc(var(--spiral-base) * -0.03) rgba(17, 17, 16, 0.22);
+    opacity: 0;
+    pointer-events: none;
+    transform-origin: 50% 50%;
+    will-change: transform, opacity;
+  }
+  .tsp__face img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .tsp__label {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: grid;
+    gap: 0.125rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--r);
+    background: var(--ink);
+    box-shadow: var(--shadow);
+    color: rgba(255, 255, 255, 0.72);
+    font-size: var(--fs-xs);
+    line-height: 1.3;
+    text-align: center;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .tsp__label[hidden] {
+    display: none;
+  }
+  .tsp__label strong {
+    color: #fff;
+    font-size: var(--fs-sm);
+    font-weight: 500;
+  }
+</style>

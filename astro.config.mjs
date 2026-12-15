@@ -18,9 +18,8 @@ export default defineConfig({
   redirects,
   integrations: [
     sitemap({
-      // /new/* is the redesign preview and /labs/* holds prototypes (both noindex)
-      filter: (page) =>
-        !/\/(404|thank-you)$/.test(page) && !/^\/(new|labs)(\/|$)/.test(new URL(page).pathname),
+      // /new/* is the redesign preview (noindex, compared via the header switcher)
+      filter: (page) => !/\/(404|thank-you)$/.test(page) && !/\/new(\/|$)/.test(new URL(page).pathname),
     }),
   ],
   prefetch: {

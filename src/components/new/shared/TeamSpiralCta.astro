@@ -1,0 +1,152 @@
+---
+// Closing CTA, spiral version (the homepage only, to compare with FinalCta): the headline sits in a
+// ring and the real people behind the insights spin off it along a logarithmic spiral, growing as they
+// come towards you. Scrolling winds the spiral on; it also drifts slowly by itself. Hovering a face
+// shows who it is. Animation: src/scripts/new/team-spiral.ts. Without JS, just the headline and button.
+import Button from '../ui/Button.astro';
+import Grid from '../ui/Grid.astro';
+import Highlight from '../ui/Highlight.astro';
+import TeamSpiral from '../ui/TeamSpiral.astro';
+import { newHref } from '../../../lib/design';
+
+interface Props {
+  title?: string;
+  accent?: string;
+  text?: string;
+}
+const {
+  title = 'Start {accent} insights back to your stakeholders now',
+  accent = 'bouncing',
+  text,
+} = Astro.props;
+const [before, after] = title.split('{accent}');
+---
+<section class="tsc" aria-labelledby="tsc-title" data-team-spiral data-turns="3" data-size="0.2">
+  <Grid soft />
+  <div class="tsc__stage">
+    <TeamSpiral>
+      <span class="tsc__ring"></span>
+      <span class="tsc__orbit" data-spiral-turn>
+        <span class="tsc__trail"></span>
+        <span class="tsc__ball"></span>
+      </span>
+    </TeamSpiral>
+  </div>
+
+  <div class="tsc__copy" data-spiral-centre>
+    <h2 class="tsc__title" id="tsc-title">
+      {before}{after !== undefined && <Highlight seed={7}>{accent}</Highlight>}{after}
+    </h2>
+    {text && <p class="n-lead n-muted tsc__text">{text}</p>}
+    <div class="tsc__actions">
+      <Button href={newHref('/contact')} size="lg">Book a demo</Button>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { mountSpiral } from '../../../scripts/new/team-spiral';
+  document.querySelectorAll<HTMLElement>('[data-team-spiral]').forEach(mountSpiral);
+</script>
+
+<style>
+  .tsc {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    /* Fills the screen below the sticky header, up to 1600px tall (like FinalCta) */
+    min-height: min(calc(100vh - var(--nav-h)), 1600px);
+    min-height: min(calc(100svh - var(--nav-h)), 1600px);
+    overflow: clip;
+    padding: clamp(2.5rem, 1.5rem + 2.5vw, 4rem) var(--gutter);
+  }
+  /* The faces, faded out towards the sections above and below */
+  .tsc__stage {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+  }
+
+  /* A white disc with a hairline edge behind the headline (sized by the script), and a pink ball
+     circling it with a fading tail, turning with the faces */
+  .tsc__ring,
+  .tsc__orbit {
+    position: absolute;
+    top: calc(var(--spiral-ring, 0px) / -2);
+    left: calc(var(--spiral-ring, 0px) / -2);
+    width: var(--spiral-ring, 0px);
+    height: var(--spiral-ring, 0px);
+    border-radius: 50%;
+  }
+  .tsc__ring {
+    border: 1px solid var(--line-strong);
+    background: #fff;
+  }
+  .tsc__trail {
+    position: absolute;
+    inset: -1.5px;
+    border-radius: 50%;
+    background: conic-gradient(
+      from 250deg,
+      rgba(225, 78, 210, 0) 0deg,
+      rgba(225, 78, 210, 0.08) 38deg,
+      rgba(225, 78, 210, 0.9) 110deg,
+      transparent 110deg
+    );
+    -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px));
+    mask: radial-gradient(closest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px));
+  }
+  .tsc__ball {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 12px;
+    height: 12px;
+    margin: -6px 0 0 -6px;
+    border-radius: 50%;
+    background: var(--pink);
+    box-shadow:
+      inset -2px -2px 3px rgba(0, 0, 0, 0.12),
+      0 0 12px 2px rgba(225, 78, 210, 0.45);
+  }
+
+  .tsc__copy {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    justify-items: center;
+    gap: 1.25rem;
+    width: max-content;
+    max-width: 100%;
+    text-align: center;
+  }
+  .tsc__title {
+    max-width: 16ch;
+    font-size: clamp(2.25rem, 1.3rem + 1.9vw, 3.25rem);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+  .tsc__text {
+    max-width: 26rem;
+  }
+  .tsc__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+  }
+
+  @media (max-width: 767px) {
+    .tsc__copy {
+      gap: 1rem;
+    }
+    .tsc__title {
+      font-size: 1.75rem;
+    }
+  }
+</style>
