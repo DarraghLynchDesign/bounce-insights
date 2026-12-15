@@ -515,9 +515,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
   const TRAIL = 110;
   const GLOW_BEFORE = 14;
   const GLOW_AFTER = 75;
-  // Team spiral: idle drift (slots per second) and slots wound on per unit of scroll
-  const SPIRAL_DRIFT = 0.45;
-  const SPIRAL_SCROLL = 3;
+  // Team spiral: faces shown, idle drift (slots per second) and slots wound on per unit of scroll
+  const SPIRAL_FACES = 10;
+  const SPIRAL_DRIFT = 0.15;
+  const SPIRAL_SCROLL = 0.6;
 
   function targetAt(u: number) {
     const k = Math.floor(clamp(u, 0, 3.999));
@@ -543,7 +544,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     const centre = root.querySelector<HTMLElement>('.hw__centre')!;
     const skip = root.querySelector<HTMLElement>('.hw__skip')!;
     const spiralEl = root.querySelector<HTMLElement>('.hw__spiral');
-    const spiral = spiralEl && createSpiral(spiralEl, { turns: 2.5, size: 0.2 });
+    const spiral = spiralEl && createSpiral(spiralEl, { count: SPIRAL_FACES, turns: 2, size: 0.2 });
     let spiralFit = '';
     let spiralDrift = 0;
 

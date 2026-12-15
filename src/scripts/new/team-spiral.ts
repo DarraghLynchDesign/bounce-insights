@@ -17,7 +17,7 @@ const SHARPEN = 2.6; // slots after birth over which it comes into focus
 const BLUR = 0.1; // blur at birth, as a fraction of the face's diameter
 const FADE_OUT = 0.6; // slots before rebirth over which it fades out (by then it is out of frame)
 const MAX_BASE = 360; // cap on the faces' layout size, px
-const EASE = 3.5; // how quickly the spiral catches up with its target, 1/s
+const EASE = 2.2; // how quickly the spiral catches up with its target, 1/s
 const INTRO = 0.7; // seconds for each face's entrance
 const STILL_PHASE = 0.45; // resting position with reduced motion
 
@@ -45,6 +45,8 @@ export interface SpiralOptions {
   outer?: number;
   /** Where faces are born, in radians (0 = 3 o'clock, -PI/2 = 12 o'clock) */
   birth?: number;
+  /** Show only this many faces, a different set on every load (default: everyone) */
+  count?: number;
 }
 
 export interface DrawOptions {
@@ -59,7 +61,15 @@ export interface DrawOptions {
 }
 
 export function createSpiral(anchor: HTMLElement, opts: SpiralOptions = {}) {
-  const faces = [...anchor.querySelectorAll<HTMLElement>('[data-spiral-face]')];
+  let faces = [...anchor.querySelectorAll<HTMLElement>('[data-spiral-face]')];
+  if (opts.count && opts.count < faces.length) {
+    for (let i = faces.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [faces[i], faces[j]] = [faces[j], faces[i]];
+    }
+    faces.slice(opts.count).forEach((f) => f.remove());
+    faces = faces.slice(0, opts.count);
+  }
   const label = anchor.querySelector<HTMLElement>('[data-spiral-label]');
   const N = faces.length;
   const TURNS = opts.turns ?? 3;
@@ -210,9 +220,9 @@ export function createSpiral(anchor: HTMLElement, opts: SpiralOptions = {}) {
 }
 
 /** A self-contained spiral round [data-spiral-centre], inside an element with data-team-spiral.
- *  Settings on that element: data-turns, data-size, data-outer, data-drift (idle drift, slots per
- *  second), data-scroll (slots advanced while it scrolls through the viewport), data-gap (px between
- *  the centre's corners and the ring). [data-spiral-turn] is turned with the faces. */
+ *  Settings on that element: data-count, data-turns, data-size, data-outer, data-drift (idle drift,
+ *  slots per second), data-scroll (slots advanced while it scrolls through the viewport), data-gap
+ *  (px between the centre's corners and the ring). [data-spiral-turn] is turned with the faces. */
 export function mountSpiral(root: HTMLElement) {
   const anchor = root.querySelector<HTMLElement>('[data-spiral-anchor]');
   const centre = root.querySelector<HTMLElement>('[data-spiral-centre]');
@@ -223,10 +233,15 @@ export function mountSpiral(root: HTMLElement) {
     const v = parseFloat(root.dataset[key] ?? '');
     return Number.isFinite(v) ? v : fallback;
   };
-  const DRIFT = setting('drift', 0.45);
-  const SCROLL = setting('scroll', 6);
+  const DRIFT = setting('drift', 0.18);
+  const SCROLL = setting('scroll', 1.2);
   const GAP = setting('gap', 32);
-  const spiral = createSpiral(anchor, { turns: setting('turns', 3), size: setting('size', 0.2), outer: setting('outer', 1.2) });
+  const spiral = createSpiral(anchor, {
+    count: setting('count', 0),
+    turns: setting('turns', 2),
+    size: setting('size', 0.2),
+    outer: setting('outer', 1.2),
+  });
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   let drift = 0;
