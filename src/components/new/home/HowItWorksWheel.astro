@@ -3,10 +3,19 @@
 // at a time. After step 4 the wheel keeps turning back to step 1 and zooms out to show the whole loop;
 // each step in that overview takes you back to it in full. In the overview a pink ball circles the
 // steps, trailing a fading tail, and each step lights up as the ball passes it.
+// With `spiral`, the team also spin off the ring in the overview, along a logarithmic spiral that
+// winds on as you scroll (src/scripts/new/team-spiral.ts); hovering a face shows who it is.
 // Without JS, or with reduced motion, the steps are a plain list of cards.
 import StepUI from './StepUI.astro';
 import AvatarPill from '../ui/AvatarPill.astro';
 import Highlight from '../ui/Highlight.astro';
+import TeamSpiral from '../ui/TeamSpiral.astro';
+
+interface Props {
+  /** Team faces spinning off the ring in the overview */
+  spiral?: boolean;
+}
+const { spiral = false } = Astro.props;
 
 const steps = [
   {
@@ -46,6 +55,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
   <div class="hw__track">
     <div class="hw__stage">
+      {spiral && <TeamSpiral class="hw__spiral" />}
       <svg class="hw__svg" aria-hidden="true" focusable="false">
         <circle class="hw__ring" cx="0" cy="0" r="1"></circle>
         <circle class="hw__progress" cx="0" cy="0" r="1" pathLength="360"></circle>
@@ -159,6 +169,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     border-radius: var(--r-lg);
     background: var(--bg-soft);
   }
+  .hw :global(.hw__spiral),
   .hw__svg,
   .hw__trail,
   .hw__nodes,
@@ -219,6 +230,13 @@ const pad = (n: number) => String(n).padStart(2, '0');
     .hw--live .hw__card-ui {
       display: none;
     }
+  }
+
+  /* Placed by the script at the ring's centre */
+  .hw--live :global(.hw__spiral) {
+    display: block;
+    top: 0;
+    left: 0;
   }
 
   .hw--live .hw__svg {
@@ -478,6 +496,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
 </style>
 
 <script>
+  import { createSpiral } from '../../../scripts/new/team-spiral';
+
   const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
   const smooth = (t: number) => {
@@ -495,6 +515,9 @@ const pad = (n: number) => String(n).padStart(2, '0');
   const TRAIL = 110;
   const GLOW_BEFORE = 14;
   const GLOW_AFTER = 75;
+  // Team spiral: idle drift (slots per second) and slots wound on per unit of scroll
+  const SPIRAL_DRIFT = 0.45;
+  const SPIRAL_SCROLL = 3;
 
   function targetAt(u: number) {
     const k = Math.floor(clamp(u, 0, 3.999));
@@ -519,6 +542,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
     const trail = root.querySelector<HTMLElement>('.hw__trail')!;
     const centre = root.querySelector<HTMLElement>('.hw__centre')!;
     const skip = root.querySelector<HTMLElement>('.hw__skip')!;
+    const spiralEl = root.querySelector<HTMLElement>('.hw__spiral');
+    const spiral = spiralEl && createSpiral(spiralEl, { turns: 2.5, size: 0.2 });
+    let spiralFit = '';
+    let spiralDrift = 0;
 
     root.classList.add('hw--live');
 
@@ -672,6 +699,20 @@ const pad = (n: number) => String(n).padStart(2, '0');
         chip.style.setProperty('--glow', g.toFixed(3));
       });
 
+      // The team spin off the ring as it settles into the overview; the picture zooms with the ring.
+      if (spiral && spiralEl) {
+        const fit = `${W}x${H}x${Ro.toFixed(1)}`;
+        if (fit !== spiralFit) {
+          spiralFit = fit;
+          spiral.layout(Ro, { minX: -W / 2, maxX: W / 2, minY: -H / 2, maxY: H / 2 });
+        }
+        const sec = dt / 1000;
+        if (!spiral.hovered) spiralDrift += SPIRAL_DRIFT * sec;
+        spiral.advance(sec, spiralDrift + scrollU() * SPIRAL_SCROLL);
+        spiralEl.style.transform = `translate3d(${cx.toFixed(2)}px, ${cy.toFixed(2)}px, 0)`;
+        spiral.draw(sec, { scale: ringR / Ro, alpha: band(e, 0.5, 1) });
+      }
+
       const centreO = band(e, 0.55, 1);
       centre.style.opacity = centreO.toFixed(3);
       centre.style.transform = `translate3d(${(cx - centreW / 2).toFixed(2)}px, ${(cy - centreH / 2).toFixed(2)}px, 0)`;
@@ -695,6 +736,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
     function start() {
       if (running) return;
+      spiral?.load();
       running = true;
       last = 0;
       requestAnimationFrame(frame);
