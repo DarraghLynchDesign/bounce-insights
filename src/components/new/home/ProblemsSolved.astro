@@ -1,0 +1,213 @@
+---
+// Problems we solve: per frustration, one tile names it (Time, Retrieval, Expertise) with a pencil sketch,
+// then one short text that runs from the frustration to how Bounce solves it, joined by a hand-drawn
+// "With Bounce" highlight. The tile beside it is proof from one client. No generic labels.
+import BrandMark, { type BrandMarkName } from '../ui/BrandMark.astro';
+import Highlight from '../ui/Highlight.astro';
+
+const img = (base: string, sizes: number[]) => ({
+  src: `/assets/img/${base}-${sizes[1]}w.webp`,
+  srcset: sizes.map((w) => `/assets/img/${base}-${w}w.webp ${w}w`).join(', '),
+});
+
+const problems: {
+  name: string;
+  problem: string;
+  /** Follows "With Bounce" */
+  solution: string;
+  proof: string;
+  logo: string;
+  client: string;
+  mark: BrandMarkName;
+  photo: { src: string; srcset: string; alt: string };
+}[] = [
+  {
+    name: 'Time',
+    problem: 'Custom research takes two to three weeks, minimum, and your stakeholders can’t wait that long.',
+    solution: ', you run custom research in days, not weeks, and get consumer insights at the speed your business needs.',
+    proof: 'Data comes through very quickly, and the platform enables analysis incredibly quickly and efficiently.',
+    logo: '/assets/new/logos/marks-and-spencer.png', // trimmed, so it isn't tiny next to the others
+    client: 'M&S',
+    mark: 'bounce',
+    photo: {
+      ...img('6a3225f5114d28cb50e2f967_marks-and-spencer-idage', [400, 800, 1536]),
+      alt: 'Illuminated M&S sign on a modern building at night',
+    },
+  },
+  {
+    name: 'Retrieval',
+    problem: 'The insight you need probably already exists somewhere in the company, but no one knows where to find it.',
+    solution: ', you chat with the research you already have and get the answer instantly, instead of paying to run the same study twice.',
+    proof: "‘I'll feed it into Bounce’ is a regular starting point for projects now. I love that it doesn't hallucinate, spots gaps in our existing research, and highlights contradictions.",
+    logo: '/assets/wf/6a2947fe67111ab81379d3ad_kepak-logo.svg',
+    client: 'Kepak',
+    mark: 'search',
+    photo: {
+      ...img('6a30b8e57738e1c1c1d6672b_Kepak-Image', [400, 800, 1600]),
+      alt: 'Three men watching a herd of brown cows grazing in a green field',
+    },
+  },
+  {
+    name: 'Expertise',
+    problem: 'Quick-turnaround platforms are fast, but they leave the research expertise to you.',
+    solution: ', you keep the speed and get a dedicated team of experienced researchers for guidance and context, so you get exactly what you need.',
+    proof: 'I needed a research partner that could combine agile speed and flexibility with full-service project management, without the DIY trade-off or premium price tag.',
+    logo: '/assets/wf/662781ecec67cf4047763594_Mondelez.svg',
+    client: 'Mondelez',
+    mark: 'chat',
+    photo: {
+      ...img('6a9fcb0a508d0d71d88f01b4_pexels-safwanck-5272847', [400, 800, 1600]),
+      alt: 'Toblerone bars stacked on a table',
+    },
+  },
+];
+---
+<section class="ps n-section" aria-labelledby="ps-title">
+  <div class="n-container">
+    <div class="n-section-head n-section-head--split">
+      <div class="ps__head">
+        <p class="n-eyebrow">Problems we solve</p>
+        <h2 class="n-h2" id="ps-title">Three frustrations we hear, and how Bounce solves them</h2>
+      </div>
+      <p class="n-lead n-muted">Time, retrieval and expertise: what insight teams tell us slows them down, how Bounce fixes each one, and a client who made the switch.</p>
+    </div>
+
+    <div class="ps__list">
+      {problems.map((p, i) => (
+        <article class="ps__block" data-n-reveal aria-labelledby={`ps-${i}`}>
+          <div class="ps__main">
+            <div class="ps__top">
+              <h3 class="ps__name" id={`ps-${i}`}>{p.name}</h3>
+              <BrandMark name={p.mark} tone="soft" class="ps__sketch" />
+            </div>
+            <p class="ps__story">
+              <span class="ps__problem">{p.problem}</span>{' '}
+              <Highlight seed={i + 3}>With Bounce</Highlight><span class="ps__solution">{p.solution}</span>
+            </p>
+          </div>
+
+          <figure class="ps__proof">
+            <img class="ps__photo" src={p.photo.src} srcset={p.photo.srcset} sizes="(max-width: 860px) 92vw, 38vw" alt={p.photo.alt} width="800" height="500" loading="lazy" decoding="async" />
+            <blockquote class="ps__quote"><p>“{p.proof}”</p></blockquote>
+            <figcaption class="ps__client">
+              <img class="ps__logo" src={p.logo} alt={p.client} height="28" loading="lazy" decoding="async" />
+            </figcaption>
+          </figure>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .ps__head {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .ps__list {
+    display: grid;
+    gap: clamp(1.25rem, 0.75rem + 1.5vw, 2rem);
+  }
+  .ps__block {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 1rem;
+  }
+
+  /* The frustration, and how Bounce solves it */
+  .ps__main {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    padding: clamp(1.5rem, 1rem + 1.75vw, 2.5rem);
+    border: 1px solid var(--line);
+    border-radius: var(--r-xl);
+    background: var(--bg-soft);
+  }
+  .ps__top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .ps__name {
+    font-size: clamp(1.75rem, 1.4rem + 1.1vw, 2.5rem);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+  }
+  .ps__top :global(.ps__sketch) {
+    flex: none;
+    width: clamp(6.5rem, 4.5rem + 6vw, 10.5rem);
+    height: auto;
+    margin: -0.75rem -0.5rem 0 0;
+  }
+  /* One text: the frustration (muted), the highlight, then the fix */
+  .ps__story {
+    align-self: end;
+    max-width: 36rem;
+    margin-top: clamp(1.75rem, 1rem + 2.5vw, 3.5rem);
+    color: var(--ink);
+    font-size: clamp(1.1875rem, 1rem + 0.6vw, 1.5rem);
+    line-height: 1.45;
+    letter-spacing: -0.012em;
+    text-wrap: pretty;
+  }
+  .ps__problem {
+    color: var(--ink-3);
+  }
+  .ps__story :global(.n-hl) {
+    font-weight: 500;
+  }
+
+  /* Proof from one client */
+  .ps__proof {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin: 0;
+    padding: clamp(1rem, 0.75rem + 0.75vw, 1.5rem);
+    border: 1px solid var(--line);
+    border-radius: var(--r-xl);
+    background: #fff;
+  }
+  .ps__photo {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border-radius: var(--r-lg);
+    object-fit: cover;
+    background: var(--bg-muted);
+  }
+  .ps__quote {
+    margin: 0;
+    padding-inline: 0.25rem;
+  }
+  .ps__quote p {
+    color: var(--ink-2);
+    font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+  .ps__client {
+    margin-top: auto;
+    padding: 1rem 0.25rem 0.25rem;
+    border-top: 1px solid var(--line);
+  }
+  .ps__logo {
+    display: block;
+    width: auto;
+    height: 1.75rem;
+    max-width: 7rem;
+    object-fit: contain;
+    object-position: left center;
+  }
+
+  @media (max-width: 860px) {
+    .ps__block {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.75rem;
+    }
+    .ps__list {
+      gap: 2.5rem;
+    }
+  }
+</style>

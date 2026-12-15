@@ -1,0 +1,31 @@
+---
+// Redesign preview of /blog/[slug]: same data, SEO and structured data as src/pages/blog/[slug].astro.
+import NewLayout from '../../../layouts/NewLayout.astro';
+import PostArticle from '../../../components/new/posts/PostArticle.astro';
+import MorePosts from '../../../components/new/posts/MorePosts.astro';
+import DemoForm from '../../../components/new/shared/DemoForm.astro';
+import { getPosts } from '../../../lib/cms';
+import { absolute, articleLd, breadcrumbLd } from '../../../lib/seo';
+import type { Post } from '../../../lib/types';
+
+export async function getStaticPaths() {
+  const posts = await getPosts('blog');
+  return posts.map((post) => ({ params: { slug: post.slug }, props: { post } }));
+}
+
+const { post } = Astro.props as { post: Post };
+const url = absolute(`/blog/${post.slug}`);
+const seo = {
+  title: post.seo?.title || post.title,
+  description: post.seo?.description || post.summary,
+  ogImage: post.seo?.ogImage?.url || post.mainImage?.url,
+  canonical: url,
+  noindex: post.seo?.noindex,
+  jsonLd: [articleLd(post), breadcrumbLd([{ name: 'Blog', path: '/blog' }, { name: post.title, path: `/blog/${post.slug}` }])],
+};
+---
+<NewLayout seo={seo}>
+  <PostArticle post={post} />
+  <MorePosts post={post} />
+  <DemoForm />
+</NewLayout>

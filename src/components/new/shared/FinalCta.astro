@@ -1,0 +1,308 @@
+---
+// Closing CTA used across the new design: a sleek grid with marks at the intersections, the real people
+// behind the insights and the pencil icons in its cells, and the headline in the clear space between.
+// The people and the icons change on every page load (see the script below); the server render is the
+// fallback. Icons load from the exported files in public/assets/new/icons (scripts/new-design/
+// export-icons.cjs), so the page doesn't carry every icon inline.
+import Button from '../ui/Button.astro';
+import GradientShape, { type GradientShapeName } from '../ui/GradientShape.astro';
+import Highlight from '../ui/Highlight.astro';
+import { getAllPeople } from '../../../lib/new-design';
+import { BRAND_MARKS, type BrandMarkName } from '../../../lib/brand-marks';
+import { newHref } from '../../../lib/design';
+
+interface Props {
+  title?: string;
+  accent?: string;
+  text?: string;
+}
+const {
+  title = 'Start {accent} insights back to your stakeholders now',
+  accent = 'bouncing',
+  text,
+} = Astro.props;
+const [before, after] = title.split('{accent}');
+
+// Desktop (1024px+): 12 x 3 cells, the middle six columns left clear for the copy.
+// Tablets and phones: 10 x 6 cells, copy in columns 3-8, rows 2-5. Phones only see columns 3-8.
+// c/r = desktop column/row, mc/mr = tablet/phone column/row (all 1-based).
+type Place = { c: number; r: number; mc: number; mr: number };
+type Tile = Place & ({ person: true } | { mark: BrandMarkName; tone: 'blush' | 'ink' } | { shape: GradientShapeName });
+const tiles: Tile[] = [
+  { c: 2, r: 1, mc: 3, mr: 1, person: true },
+  { c: 1, r: 2, mc: 6, mr: 1, mark: 'bounce', tone: 'blush' },
+  { c: 3, r: 3, mc: 4, mr: 6, person: true },
+  { c: 10, r: 1, mc: 1, mr: 3, mark: 'bars', tone: 'ink' },
+  { c: 12, r: 1, mc: 10, mr: 2, person: true },
+  { c: 11, r: 2, mc: 7, mr: 6, shape: 'ring' },
+  { c: 12, r: 3, mc: 10, mr: 5, person: true },
+];
+
+// Everyone on the team can appear; the script reshuffles on load.
+const pool = (await getAllPeople()).map(({ photo, firstName, role }) => ({ photo, firstName, role }));
+// Server render: the first few people.
+let next = 0;
+const poolJson = JSON.stringify(pool).replace(/</g, '\\u003c');
+// Any icon can appear in the icon cells, apart from the bare arrow.
+const marks = BRAND_MARKS.map((m) => m.name).filter((n) => n !== 'arrow');
+const iconSrc = (name: string, tone: string) => `/assets/new/icons/${name}${tone === 'ink' ? '-light' : ''}.svg`;
+---
+<section class="fc" aria-labelledby="fc-title" data-fc>
+  <div class="fc__board">
+    {tiles.map((t) => {
+      const style = `--c:${t.c};--r:${t.r};--mc:${t.mc};--mr:${t.mr};`;
+      const edge = t.mc <= 2 || t.mc >= 9; // outside the columns phones can see
+      if ('person' in t) {
+        const p = pool[next++];
+        if (!p) return null;
+        return (
+          <figure class:list={['fc__tile fc__tile--person', edge && 'fc__tile--edge']} style={style} data-fc-person>
+            <img src={p.photo} alt="" width="240" height="240" loading="lazy" decoding="async" />
+            <figcaption><strong>{p.firstName}</strong> <span data-fc-role>{p.role}</span></figcaption>
+          </figure>
+        );
+      }
+      if ('shape' in t) {
+        return (
+          <div class:list={['fc__tile fc__tile--shape', edge && 'fc__tile--edge']} style={style} aria-hidden="true">
+            <GradientShape name={t.shape} sizes="12rem" />
+          </div>
+        );
+      }
+      return (
+        <div class:list={['fc__tile fc__tile--mark', `fc__tile--${t.tone}`, edge && 'fc__tile--edge']} style={style} aria-hidden="true">
+          <img src={iconSrc(t.mark, t.tone)} alt="" width="240" height="240" loading="lazy" decoding="async" data-fc-mark={t.tone} />
+        </div>
+      );
+    })}
+
+    <div class="fc__copy">
+      <h2 class="fc__title" id="fc-title">
+        {before}{after !== undefined && <Highlight seed={7}>{accent}</Highlight>}{after}
+      </h2>
+      {text && <p class="n-lead n-muted fc__text">{text}</p>}
+      <div class="fc__actions">
+        <Button href={newHref('/contact')} size="lg">Book a demo</Button>
+      </div>
+    </div>
+  </div>
+  <script is:inline type="application/json" data-fc-pool set:html={poolJson} />
+  <script is:inline type="application/json" data-fc-marks set:html={JSON.stringify(marks)} />
+</section>
+
+<script>
+  // A different set of the team, and different icons, on every load.
+  const shuffle = <T,>(list: T[]) => {
+    for (let i = list.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [list[i], list[j]] = [list[j], list[i]];
+    }
+    return list;
+  };
+  document.querySelectorAll<HTMLElement>('[data-fc]').forEach((fc) => {
+    const names = shuffle(JSON.parse(fc.querySelector('[data-fc-marks]')?.textContent || '[]') as string[]);
+    fc.querySelectorAll<HTMLImageElement>('[data-fc-mark]').forEach((img, i) => {
+      const name = names[i];
+      if (name) img.src = `/assets/new/icons/${name}${img.dataset.fcMark === 'ink' ? '-light' : ''}.svg`;
+    });
+
+    const raw = fc.querySelector('[data-fc-pool]')?.textContent;
+    if (!raw) return;
+    const pool = shuffle(JSON.parse(raw) as { photo: string; firstName: string; role: string }[]);
+    fc.querySelectorAll<HTMLElement>('[data-fc-person]').forEach((slot, i) => {
+      const p = pool[i];
+      if (!p) return;
+      slot.querySelector('img')!.src = p.photo;
+      slot.querySelector('strong')!.textContent = p.firstName;
+      slot.querySelector('[data-fc-role]')!.textContent = p.role;
+    });
+  });
+</script>
+
+<style>
+  .fc {
+    --cols: 12;
+    --rows: 3;
+    --cell: clamp(5.25rem, calc((100vw - 3rem) / 12), 6.5rem);
+    /* Grid-line offsets so the background lines up with the board's cells: half a cell when the board
+       has an even number of columns/rows (its centre then sits on a line), none when odd. */
+    --gx: calc(var(--cell) / 2);
+    --gy: 0px;
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    /* Fills the screen below the sticky header, up to 1600px tall. */
+    min-height: min(calc(100vh - var(--nav-h)), 1600px);
+    min-height: min(calc(100svh - var(--nav-h)), 1600px);
+    overflow: clip;
+    padding-block: clamp(2.5rem, 1.5rem + 2.5vw, 4rem);
+  }
+  /* Hairline grid with a small mark at every intersection across the whole section, fading out at
+     the edges. */
+  .fc::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle, var(--ink-4) 1.5px, transparent 2px),
+      linear-gradient(to right, var(--line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+    background-size: var(--cell) var(--cell);
+    background-position:
+      calc(50% + var(--gx) - var(--cell) / 2) calc(50% + var(--gy) - var(--cell) / 2),
+      calc(50% + var(--gx)) calc(50% + var(--gy)),
+      calc(50% + var(--gx)) calc(50% + var(--gy));
+    -webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent 100%);
+    mask-image: radial-gradient(closest-side, #000 55%, transparent 100%);
+    pointer-events: none;
+  }
+  .fc__board {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(var(--cols), var(--cell));
+    grid-template-rows: repeat(var(--rows), var(--cell));
+    width: calc(var(--cols) * var(--cell));
+    left: 50%;
+    translate: -50% 0;
+  }
+  .fc__tile {
+    position: relative;
+    grid-column: var(--c);
+    grid-row: var(--r);
+    margin: 0;
+    overflow: hidden;
+    border-radius: 2px;
+  }
+  .fc__tile--person img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: scale 0.6s var(--ease);
+  }
+  .fc__tile--person:hover img {
+    scale: 1.04;
+  }
+  .fc__tile--person figcaption {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 1.5rem 0.5rem 0.4rem;
+    background: linear-gradient(transparent, rgba(17, 17, 16, 0.72));
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.625rem;
+    line-height: 1.25;
+    opacity: 0;
+    translate: 0 4px;
+    transition:
+      opacity 0.3s var(--ease),
+      translate 0.3s var(--ease);
+  }
+  .fc__tile--person figcaption strong {
+    display: block;
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+  .fc__tile--person:hover figcaption {
+    opacity: 1;
+    translate: 0 0;
+  }
+  .fc__tile--mark {
+    display: grid;
+    place-items: center;
+    padding: 8%;
+  }
+  .fc__tile--mark img {
+    width: 100%;
+    height: 100%;
+  }
+  /* The one 2024 gradient shape in this section: no tile behind it, a little bigger than its cell */
+  .fc__tile--shape {
+    display: grid;
+    place-items: center;
+    overflow: visible;
+    background: none;
+  }
+  .fc__tile--shape :global(img) {
+    width: 118%;
+    max-width: none;
+    height: auto;
+    rotate: -18deg;
+  }
+  .fc__tile--blush {
+    background: var(--pink-wash);
+  }
+  .fc__tile--ink {
+    background: var(--ink);
+  }
+
+  .fc__copy {
+    grid-column: 4 / 10;
+    grid-row: 1 / 4;
+    position: relative;
+    z-index: 1;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 1.25rem;
+    padding: 0.5rem 1rem;
+    background: radial-gradient(closest-side, #fff 72%, rgba(255, 255, 255, 0));
+    text-align: center;
+  }
+  .fc__title {
+    max-width: 16ch;
+    font-size: clamp(2.25rem, 1.3rem + 1.9vw, 3.25rem);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+  .fc__text {
+    max-width: 32rem;
+  }
+  .fc__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+  }
+
+  /* Tablets and phones: taller 10 x 6 board, copy in the middle */
+  @media (max-width: 1023px) {
+    .fc {
+      --cols: 10;
+      --rows: 6;
+      --gy: calc(var(--cell) / 2);
+      --cell: 5rem;
+    }
+    .fc__tile {
+      grid-column: var(--mc);
+      grid-row: var(--mr);
+    }
+    .fc__copy {
+      grid-column: 3 / 9;
+      grid-row: 2 / 6;
+    }
+    .fc__title {
+      font-size: clamp(2rem, 1.2rem + 2.6vw, 2.75rem);
+    }
+  }
+  @media (max-width: 767px) {
+    .fc {
+      --cell: 4rem;
+    }
+    .fc__tile--mark {
+      padding: 16%;
+    }
+    .fc__tile--edge {
+      display: none;
+    }
+    .fc__copy {
+      gap: 1.125rem;
+      padding: 0.5rem 0;
+    }
+    .fc__title {
+      font-size: 2.125rem;
+    }
+  }
+</style>

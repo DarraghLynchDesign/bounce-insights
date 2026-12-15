@@ -1,0 +1,101 @@
+---
+// Redesign preview of /contact: the demo form (shared with the pages that end with it), the three offices
+// with their country outlines as on the current page, and the client logos.
+import NewLayout from '../../layouts/NewLayout.astro';
+import Icon from '../../components/new/ui/Icon.astro';
+import DemoForm from '../../components/new/shared/DemoForm.astro';
+import LogoBounce from '../../components/new/home/LogoBounce.astro';
+import { SITE } from '../../lib/site';
+
+const seo = {
+  title: 'Contact',
+  description: 'Get in touch. Our team at Bounce would love to hear from you.',
+  ogTitle: 'Contact',
+  ogDescription: 'Get in touch. Our team at Bounce would love to hear from you.',
+};
+
+// The current page's country outlines (solid grey silhouettes), keyed by office.
+const outlines: Record<string, { src: string; width: number }> = {
+  Dublin: { src: '/assets/wf/662af50f7b3077382ff6b87e_Ireland-Outline.svg', width: 97 },
+  London: { src: '/assets/wf/6643726515dbdfe52465ece1_United-Kingdom-Outline.svg', width: 69 },
+  'New York': { src: '/assets/wf/662af9f55b1a50ed7d5ad0dc_United-States-of-America-Outline.svg', width: 195 },
+};
+const maps: Record<string, string> = {
+  Dublin: 'https://maps.app.goo.gl/dmn9jynzvioLgjE98',
+};
+const mapsHref = (lines: readonly string[]) =>
+  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(lines.join(' ').replace(/,\s*/g, ', '))}`;
+---
+<NewLayout seo={seo}>
+  <DemoForm asH1 />
+
+  <section class="n-section ct-offices" aria-labelledby="offices-title">
+    <div class="n-container">
+      <div class="n-section-head n-section-head--center">
+        <p class="n-eyebrow">Our offices</p>
+        <h2 class="n-h2" id="offices-title">Dublin, London and New York</h2>
+      </div>
+      <ul class="ct-offices__list" role="list">
+        {SITE.offices.map((o) => {
+          const outline = outlines[o.city];
+          return (
+            <li class="ct-office">
+              {outline && <img class="ct-office__map" src={outline.src} alt="" width={outline.width} height="120" loading="lazy" decoding="async" />}
+              <h3>{o.city}</h3>
+              <address>{o.lines.map((l) => <span>{l.replace(/,$/, '').replace(/\.$/, '')}</span>)}</address>
+              <a class="n-link" href={maps[o.city] ?? mapsHref(o.lines)} target="_blank" rel="noopener">
+                Get directions <Icon name="arrow-up-right" size={14} />
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </section>
+
+  <LogoBounce />
+</NewLayout>
+
+<style>
+  .ct-offices__list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.5rem clamp(1.5rem, 1rem + 2vw, 3rem);
+  }
+  /* Address takes the slack so the directions links line up across the row. */
+  .ct-office {
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+    justify-items: center;
+    gap: 0.75rem;
+    text-align: center;
+  }
+  .ct-office__map {
+    width: auto;
+    height: clamp(5.5rem, 4.5rem + 2vw, 7.5rem);
+    margin-bottom: 1rem;
+  }
+  .ct-office h3 {
+    font-size: var(--fs-h4);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .ct-office address {
+    display: grid;
+    align-content: start;
+    color: var(--ink-3);
+    font-size: var(--fs-sm);
+    font-style: normal;
+    line-height: 1.55;
+  }
+  .ct-office .n-link {
+    margin-top: 0.25rem;
+    font-size: var(--fs-sm);
+  }
+  @media (max-width: 767px) {
+    .ct-offices__list {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 3rem;
+    }
+  }
+</style>

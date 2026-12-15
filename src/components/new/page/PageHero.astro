@@ -1,0 +1,172 @@
+---
+// Inner-page hero for the new design: the homepage's grid background, a mono eyebrow (or the avatar pill),
+// the title with an optional highlighted phrase, one intro paragraph and the actions. Anything passed in the
+// "media" slot (or a `mark`) sits on the right; without either the copy runs wider on its own.
+// `align="center"` centres the copy instead, and the "below" slot runs full container width under it,
+// which suits wide photos.
+//
+// Highlight a phrase by writing {accent} in the title and passing the phrase as `accent`, as in FinalCta.
+import Grid from '../ui/Grid.astro';
+import Button from '../ui/Button.astro';
+import Highlight from '../ui/Highlight.astro';
+import AvatarPill from '../ui/AvatarPill.astro';
+import MarkTile from './MarkTile.astro';
+import type { BrandMarkName } from '../ui/BrandMark.astro';
+import { newHref } from '../../../lib/design';
+
+interface Props {
+  title: string;
+  accent?: string;
+  eyebrow?: string;
+  /** Show the avatar pill with this label instead of the plain eyebrow */
+  pill?: string;
+  lead?: string;
+  mark?: BrandMarkName;
+  markTone?: 'soft' | 'blush' | 'ink';
+  /** Primary action; pass false for none */
+  primary?: { label: string; href: string } | false;
+  secondary?: { label: string; href: string };
+  /** More intro copy (HTML from the content files), run on after the lead as one paragraph */
+  noteHtml?: string;
+  seed?: number;
+  size?: 'lg' | 'md';
+  align?: 'start' | 'center';
+}
+const {
+  title,
+  accent,
+  eyebrow,
+  pill,
+  lead,
+  mark,
+  markTone = 'soft',
+  primary = { label: 'Book a demo', href: newHref('/contact') },
+  secondary,
+  noteHtml,
+  seed = 17,
+  size = 'lg',
+  align = 'start',
+} = Astro.props;
+const [before, after] = title.split('{accent}');
+const hasMedia = Astro.slots.has('media') || Boolean(mark);
+const hasBelow = Astro.slots.has('below');
+// The content files split the intro into a short lead and a second paragraph; show them as one, in one style.
+const leadText = lead?.trim();
+const noteInline = noteHtml
+  ?.replace(/<br\s*\/?>/gi, ' ')
+  .replace(/<\/?p\b[^>]*>/gi, ' ')
+  .replace(/\s+/g, ' ')
+  .trim();
+const joiner = leadText && noteInline ? (/[.!?…]$/.test(leadText) ? ' ' : '. ') : '';
+---
+<section class:list={['ph n-has-grid', hasMedia && 'ph--media', `ph--${size}`, align === 'center' && 'ph--center']}>
+  <Grid variant="top" soft interactive />
+  <div class="n-container ph__inner">
+    <div class="ph__copy">
+      {pill ? <AvatarPill label={pill} /> : eyebrow && <p class="n-eyebrow">{eyebrow}</p>}
+      <h1 class="ph__title">
+        {before}{after !== undefined && accent && <Highlight seed={seed}>{accent}</Highlight>}{after}
+      </h1>
+      {(leadText || noteInline) && (
+        <p class="n-lead ph__lead">
+          {leadText}{joiner}{noteInline && <Fragment set:html={noteInline} />}
+        </p>
+      )}
+      <slot />
+      {(primary || secondary) && (
+        <div class="ph__actions">
+          {primary && <Button href={primary.href} size="lg">{primary.label}</Button>}
+          {secondary && <Button href={secondary.href} variant="secondary" size="lg" ball={false}>{secondary.label}</Button>}
+        </div>
+      )}
+    </div>
+    {hasMedia && (
+      <div class="ph__media">
+        {Astro.slots.has('media') ? <slot name="media" /> : mark && <MarkTile mark={mark} tone={markTone} />}
+      </div>
+    )}
+  </div>
+  {hasBelow && (
+    <div class="n-container ph__below">
+      <slot name="below" />
+    </div>
+  )}
+</section>
+
+<style>
+  .ph {
+    position: relative;
+    padding-block: clamp(2.5rem, 1.5rem + 4vw, 5rem) clamp(3.5rem, 2rem + 4vw, 6rem);
+    border-bottom: 1px solid var(--line);
+    overflow: clip;
+  }
+  .ph__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(2.5rem, 1rem + 4vw, 5rem);
+  }
+  .ph--media .ph__inner {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  }
+  .ph__copy {
+    display: grid;
+    justify-items: start;
+    align-content: center;
+    gap: 1.5rem;
+    max-width: 46rem;
+  }
+  .ph__title {
+    max-width: 20ch;
+    font-size: var(--fs-display);
+    font-weight: 500;
+    line-height: 1.04;
+    letter-spacing: -0.038em;
+    text-wrap: balance;
+  }
+  .ph--lg .ph__title {
+    font-size: clamp(2.5rem, 1.6rem + 2.8vw, 4rem);
+    line-height: 1.02;
+  }
+  .ph__lead {
+    max-width: 38rem;
+  }
+  .ph__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+  }
+  .ph__media {
+    display: grid;
+    min-width: 0;
+  }
+  .ph--center .ph__copy {
+    justify-items: center;
+    margin-inline: auto;
+    text-align: center;
+  }
+  .ph--center .ph__title {
+    max-width: 22ch;
+  }
+  .ph--center .ph__actions {
+    justify-content: center;
+  }
+  .ph__below {
+    position: relative;
+    margin-top: clamp(2.5rem, 1.5rem + 3vw, 4rem);
+  }
+  @media (max-width: 991px) {
+    .ph--media .ph__inner {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 479px) {
+    .ph__actions,
+    .ph--center .ph__actions {
+      display: grid;
+      justify-content: stretch;
+      width: 100%;
+    }
+  }
+</style>

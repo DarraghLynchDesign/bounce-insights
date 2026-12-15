@@ -1,0 +1,72 @@
+---
+// A compact row for the leadership lists: face, name, role and LinkedIn.
+import Icon from '../ui/Icon.astro';
+import { getPerson } from '../../../lib/new-design';
+import type { TeamMember } from '../../../lib/types';
+
+interface Props {
+  member: TeamMember;
+}
+const { member: m } = Astro.props;
+const person = await getPerson(m.slug);
+const face = person?.avatar ?? m.headshot?.url ?? null;
+---
+<div class="lr">
+  {face ? <img class="lr__face" src={face} alt="" width="64" height="64" loading="lazy" decoding="async" /> : <span class="lr__face" />}
+  <span class="lr__text">
+    <span class="lr__name">{m.name}</span>
+    <span class="lr__role">{m.role}</span>
+  </span>
+  {m.linkedin && (
+    <a class="lr__social" href={m.linkedin} target="_blank" rel="noopener" aria-label={`${m.name} on LinkedIn`}>
+      <Icon name="linkedin" size={18} />
+    </a>
+  )}
+</div>
+
+<style>
+  .lr {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-block: 1rem;
+  }
+  .lr__face {
+    flex: none;
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 50%;
+    object-fit: cover;
+    background: var(--bg-muted);
+  }
+  .lr__text {
+    display: grid;
+    gap: 0.125rem;
+    min-width: 0;
+    margin-right: auto;
+  }
+  .lr__name {
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .lr__role {
+    color: var(--ink-3);
+    font-size: var(--fs-sm);
+  }
+  .lr__social {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    color: var(--ink-3);
+    transition:
+      color 0.2s ease,
+      background-color 0.2s ease;
+  }
+  .lr__social:hover {
+    color: #0a66c2;
+    background: #fff;
+  }
+</style>

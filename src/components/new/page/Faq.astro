@@ -1,0 +1,67 @@
+---
+// Questions and answers as a quiet accordion (native <details>, so it works without JavaScript and
+// stays readable to search engines). Answers are HTML.
+import Icon from '../ui/Icon.astro';
+
+export interface FaqItem {
+  q: string;
+  a: string;
+}
+interface Props {
+  items: FaqItem[];
+  class?: string;
+}
+const { items, class: className } = Astro.props;
+---
+<div class:list={['faq', className]}>
+  {items.map((item, i) => (
+    <details class="faq__item" open={i === 0}>
+      <summary>
+        <span>{item.q}</span>
+        <Icon name="plus" size={18} class="faq__icon" />
+      </summary>
+      <div class="faq__a n-prose" set:html={item.a} />
+    </details>
+  ))}
+</div>
+
+<style>
+  .faq {
+    border-top: 1px solid var(--line);
+  }
+  .faq__item {
+    border-bottom: 1px solid var(--line);
+  }
+  .faq__item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.375rem 0.25rem;
+    font-size: clamp(1.0625rem, 0.98rem + 0.35vw, 1.25rem);
+    font-weight: 500;
+    line-height: 1.35;
+    letter-spacing: -0.012em;
+    list-style: none;
+    cursor: pointer;
+  }
+  .faq__item summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq__item summary :global(.faq__icon) {
+    flex: none;
+    color: var(--ink-3);
+    transition: rotate 0.3s var(--ease), color 0.2s ease;
+  }
+  .faq__item summary:hover :global(.faq__icon) {
+    color: var(--ink);
+  }
+  .faq__item[open] summary :global(.faq__icon) {
+    rotate: 45deg;
+    color: var(--pink-text);
+  }
+  .faq__a {
+    max-width: 44rem;
+    padding: 0 0.25rem 1.5rem;
+  }
+</style>

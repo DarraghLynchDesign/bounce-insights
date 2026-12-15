@@ -1,0 +1,18 @@
+---
+// Modern background grid (hairlines + intersection marks). The parent needs class "n-has-grid".
+// `interactive` adds a pink spotlight that follows the pointer on desktop.
+interface Props {
+  variant?: 'center' | 'top' | 'right' | 'full';
+  soft?: boolean;
+  interactive?: boolean;
+  cell?: number;
+  class?: string;
+}
+const { variant = 'center', soft = false, interactive = true, cell, class: className } = Astro.props;
+---
+<div
+  class:list={['n-grid', variant !== 'center' && `n-grid--${variant}`, soft && 'n-grid--soft', className]}
+  style={cell ? `--cell:${cell}px` : undefined}
+  data-n-grid={interactive ? '' : undefined}
+  aria-hidden="true"
+></div>

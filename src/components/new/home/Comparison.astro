@@ -1,0 +1,353 @@
+---
+// "Bounce vs the rest": a plain comparison table on a square grid, Bounce (by its logo) in the first
+// column, with what you get underneath. Claims are drawn from the current site's copy.
+import Icon from '../ui/Icon.astro';
+import AvatarPill from '../ui/AvatarPill.astro';
+import Highlight from '../ui/Highlight.astro';
+
+const LOGO = '/assets/wf/661ec0e12e8cd7d447aaad95_Bounce-Insights-Logo.svg';
+
+type Mark = 'yes' | 'part' | 'no';
+const cols = [
+  { key: 'bounce', name: 'Bounce Insights' },
+  { key: 'diy', name: 'DIY tools' },
+  { key: 'agency', name: 'Full-service agencies' },
+  { key: 'ai', name: 'AI assistants' },
+] as const;
+// Cells below are written in the order DIY, agencies, AI, Bounce; shown with Bounce first.
+const ORDER = [3, 0, 1, 2];
+const rows: { label: string; cells: [Mark, string][] }[] = [
+  {
+    label: 'Best for',
+    cells: [
+      ['part', 'Simple, standardised studies'],
+      ['part', 'Large in-depth trackers and annual studies'],
+      ['part', 'Quick answers from existing data'],
+      ['yes', 'Any business question, big or small'],
+    ],
+  },
+  {
+    label: 'Speed',
+    cells: [
+      ['part', 'Takes a lot of your own time to run'],
+      ['no', 'Slow'],
+      ['yes', 'Instant answers'],
+      ['yes', 'Instant answers, custom studies in days'],
+    ],
+  },
+  {
+    label: 'Cost',
+    cells: [
+      ['part', 'Low licence cost, high team resource'],
+      ['no', 'Expensive'],
+      ['yes', 'Low'],
+      ['yes', 'The cost of a tool'],
+    ],
+  },
+  {
+    label: 'Custom research',
+    cells: [
+      ['no', 'Struggles beyond templates'],
+      ['yes', 'Yes'],
+      ['no', 'No'],
+      ['yes', 'Designed around your question'],
+    ],
+  },
+  {
+    label: 'Research expertise',
+    cells: [
+      ['no', 'You do the research'],
+      ['yes', 'Experienced researchers'],
+      ['no', 'No research context'],
+      ['yes', 'A dedicated research team'],
+    ],
+  },
+  {
+    label: 'Uses your existing research',
+    cells: [
+      ['no', 'No'],
+      ['no', 'No core competency in technology'],
+      ['yes', 'Yes, but outputs can be inaccurate or irrelevant'],
+      ['yes', 'Yes, with traceable citations'],
+    ],
+  },
+];
+const markLabel: Record<Mark, string> = { yes: 'Yes', part: 'Partly', no: 'No' };
+const benefits = [
+  'A study specifically designed to answer your business question',
+  'Fast results you can walk into a meeting and defend',
+  'Told when your brief could be tighter or your question should be reframed',
+];
+---
+<section class="cmp n-section" aria-labelledby="cmp-title" data-cmp>
+  <div class="n-container">
+    <div class="n-section-head n-section-head--center">
+      <AvatarPill label="Insights Operating System" />
+      <h2 class="n-h2" id="cmp-title">Bounce vs the rest</h2>
+      <p class="n-lead n-muted">Bounce combines the speed and cost of a tool with the expertise and flexibility of a team.</p>
+    </div>
+
+    <div class="cmp__tabs" role="group" aria-label="Compare Bounce with">
+      {cols.slice(1).map((c, i) => (
+        <button type="button" class="cmp__tab" data-col={c.key} aria-pressed={i === 0 ? 'true' : 'false'}>{c.name}</button>
+      ))}
+    </div>
+
+    <div class="cmp__wrap" data-show="diy">
+      <table class="cmp__table">
+        <caption class="visually-hidden">How Bounce compares with DIY tools, full-service agencies and AI assistants</caption>
+        <thead>
+          <tr>
+            <td class="cmp__corner"></td>
+            {cols.map((c) => (
+              <th scope="col" class:list={['cmp__col', `cmp__col--${c.key}`]} data-col={c.key}>
+                {c.key === 'bounce' ? <img class="cmp__logo" src={LOGO} alt={c.name} width="98" height="32" /> : c.name}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr>
+              <th scope="row" class="cmp__row">{row.label}</th>
+              {ORDER.map((o) => row.cells[o]).map(([mark, text], i) => (
+                <td class:list={['cmp__cell', `cmp__col--${cols[i].key}`]} data-col={cols[i].key}>
+                  <span class="cmp__in">
+                    <span class:list={['cmp__mark', `cmp__mark--${mark}`]}>
+                      {mark === 'yes' && <Icon name="check" size={14} stroke={2} />}
+                      {mark === 'no' && <Icon name="x" size={13} stroke={1.75} />}
+                      <span class="visually-hidden">{markLabel[mark]}: </span>
+                    </span>
+                    <span class="cmp__text">{text}</span>
+                  </span>
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="cmp__get">
+      <p class="cmp__get-title"><Highlight seed={9}>With Bounce</Highlight>, you get:</p>
+      <ul class="cmp__get-list" role="list">
+        {benefits.map((b) => (
+          <li><span class="cmp__mark cmp__mark--yes"><Icon name="check" size={14} stroke={2} /></span>{b}</li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cmp__tabs {
+    display: none;
+  }
+  .cmp__wrap {
+    overflow-x: auto;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    -webkit-overflow-scrolling: touch;
+  }
+  .cmp__table {
+    width: 100%;
+    min-width: 52rem;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: var(--fs-sm);
+  }
+  .cmp__corner {
+    width: 13rem;
+  }
+  /* A square grid: every cell ruled on all sides */
+  .cmp__table th,
+  .cmp__table td {
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+    line-height: 1.45;
+  }
+  .cmp__table thead th {
+    height: 4.5rem;
+    padding-block: 1rem;
+    color: var(--ink-3);
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    font-weight: 400;
+    vertical-align: middle;
+  }
+  .cmp__table .cmp__corner {
+    border-top-color: transparent;
+    border-left-color: transparent;
+  }
+  .cmp__row {
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .cmp__cell {
+    color: var(--ink-3);
+  }
+  .cmp__in {
+    display: flex;
+    gap: 0.5rem;
+  }
+  .cmp__mark {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    width: 0.875rem;
+    height: 1.45em;
+  }
+  .cmp__mark--yes {
+    color: var(--ink);
+  }
+  .cmp__mark--part::before {
+    content: '';
+    width: 0.625rem;
+    height: 1.5px;
+    border-radius: 1px;
+    background: var(--ink-4);
+  }
+  .cmp__mark--no {
+    color: var(--ink-4);
+  }
+
+  /* The Bounce column: its logo, darker text, pink ticks */
+  .cmp__logo {
+    display: block;
+    width: auto;
+    height: 1.625rem;
+  }
+  .cmp__table .cmp__col--bounce {
+    color: var(--ink);
+  }
+  .cmp__col--bounce .cmp__mark--yes {
+    color: var(--pink-text);
+  }
+  .cmp__col--bounce .cmp__text {
+    font-weight: 500;
+  }
+
+  .cmp__get {
+    display: grid;
+    grid-template-columns: 13rem 1fr;
+    align-items: start;
+    gap: 1rem 1.25rem;
+    margin-top: clamp(2rem, 1.5rem + 2vw, 3rem);
+    padding: clamp(1.5rem, 1rem + 1.5vw, 2rem) 1.25rem 0;
+    border-top: 1px solid var(--line);
+  }
+  .cmp__get-title {
+    font-weight: 500;
+  }
+  .cmp__get-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem 2rem;
+    margin: 0;
+  }
+  .cmp__get-list li {
+    display: flex;
+    gap: 0.625rem;
+    color: var(--ink-2);
+    font-size: var(--fs-sm);
+    line-height: 1.45;
+  }
+  .cmp__get-list .cmp__mark--yes {
+    color: var(--pink-text);
+  }
+
+  /* Phones: compare Bounce with one alternative at a time */
+  @media (max-width: 767px) {
+    :global(.js) .cmp__tabs {
+      display: flex;
+      gap: 0.25rem;
+      margin-bottom: 1rem;
+      padding: 0.25rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #fff;
+    }
+    .cmp__tab {
+      flex: 1;
+      height: 2.25rem;
+      padding: 0 0.5rem;
+      border: 0;
+      border-radius: 999px;
+      background: none;
+      color: var(--ink-3);
+      font: inherit;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .cmp__tab[aria-pressed='true'] {
+      background: var(--ink);
+      color: #fff;
+    }
+    @media (max-width: 374px) {
+      /* "Full-service agencies" can't fit on one line here: wrap the labels instead of widening the page. */
+      :global(.js) .cmp__tabs {
+        border-radius: 1.5rem;
+      }
+      .cmp__tab {
+        min-width: 0;
+        height: auto;
+        min-height: 2.25rem;
+        padding: 0.25rem 0.375rem;
+        border-radius: 1.25rem;
+        line-height: 1.15;
+        white-space: normal;
+      }
+    }
+    :global(.js) .cmp__table {
+      min-width: 0;
+    }
+    :global(.js) .cmp__wrap {
+      overflow: visible;
+    }
+    :global(.js) .cmp__corner {
+      width: 29%;
+    }
+    .cmp__table {
+      font-size: 0.8125rem;
+    }
+    :global(.js) .cmp__wrap[data-show='diy'] [data-col='agency'],
+    :global(.js) .cmp__wrap[data-show='diy'] [data-col='ai'],
+    :global(.js) .cmp__wrap[data-show='agency'] [data-col='diy'],
+    :global(.js) .cmp__wrap[data-show='agency'] [data-col='ai'],
+    :global(.js) .cmp__wrap[data-show='ai'] [data-col='diy'],
+    :global(.js) .cmp__wrap[data-show='ai'] [data-col='agency'] {
+      display: none;
+    }
+    .cmp__table th,
+    .cmp__table td {
+      padding: 0.875rem 0.75rem;
+    }
+    .cmp__logo {
+      height: 1.375rem;
+    }
+    .cmp__get {
+      grid-template-columns: 1fr;
+      padding-inline: 0;
+    }
+    .cmp__get-list {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-cmp]').forEach((root) => {
+    const wrap = root.querySelector<HTMLElement>('.cmp__wrap')!;
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('.cmp__tab')];
+    tabs.forEach((tab) =>
+      tab.addEventListener('click', () => {
+        wrap.dataset.show = tab.dataset.col;
+        tabs.forEach((t) => t.setAttribute('aria-pressed', String(t === tab)));
+      }),
+    );
+  });
+</script>

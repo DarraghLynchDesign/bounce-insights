@@ -1,0 +1,153 @@
+---
+// Redesign preview of an individual insight, e.g. /insight/concept-testing. Content: src/content/insights/*.json
+import NewLayout from '../../../layouts/NewLayout.astro';
+import PageHero from '../../../components/new/page/PageHero.astro';
+import Explainer from '../../../components/new/page/Explainer.astro';
+import QuoteCard from '../../../components/new/page/QuoteCard.astro';
+import TopicCard from '../../../components/new/page/TopicCard.astro';
+import DemoForm from '../../../components/new/shared/DemoForm.astro';
+import { getInsights, getBusinessAreas, getTestimonialById } from '../../../lib/hub';
+import { markForInsight } from '../../../lib/brand-marks';
+import { accentLast } from '../../../lib/hub-items';
+import { newHref } from '../../../lib/design';
+import { breadcrumbLd } from '../../../lib/seo';
+
+export async function getStaticPaths() {
+  const insights = await getInsights();
+  return insights.map((d) => ({ params: { slug: d.slug }, props: { d, all: insights } }));
+}
+
+const { d, all } = Astro.props;
+const areas = await getBusinessAreas();
+const testimonial = await getTestimonialById(d.relatedTestimonial);
+const related = all.filter((o) => o.slug !== d.slug && o.businessAreas.some((a) => d.businessAreas.includes(a)));
+const forAreas = areas.filter((a) => d.businessAreas.includes(a.slug));
+
+const seo = {
+  title: `${d.h1}`,
+  description: `${d.shortDescription} Let Bounce help your team with ${d.name}`,
+  ogImage: d.headerImage?.url,
+  jsonLd: breadcrumbLd([{ name: 'Business Questions', path: '/business-questions' }, { name: d.name, path: `/insight/${d.slug}` }]),
+};
+const { title, accent } = accentLast(d.h1);
+---
+<NewLayout seo={seo}>
+  <PageHero
+    eyebrow={d.name}
+    title={title}
+    accent={accent}
+    lead={d.shortDescription}
+    noteHtml={d.additionalDescriptionHtml}
+    mark={markForInsight(d.slug)}
+    secondary={{ label: 'How it works', href: '#how' }}
+  >
+    {forAreas.length > 0 && (
+      <ul class="in-areas" role="list" aria-label="For teams in">
+        <li class="in-areas__label">For</li>
+        {forAreas.map((a) => (
+          <li>
+            <a class="n-chip in-areas__chip" href={newHref(`/business-questions/${a.slug}`)}>{a.name}</a>
+          </li>
+        ))}
+      </ul>
+    )}
+  </PageHero>
+
+  {d.stats.length > 0 && (
+    <section class="n-section n-section--tight" aria-labelledby="in-stats-title">
+      <div class="n-container">
+        <h2 class="n-eyebrow" id="in-stats-title">The Bounce Insights impact on {d.name}</h2>
+        <dl class="in-stats">
+          {d.stats.map((st) => (
+            <div>
+              <dt>{st.label}</dt>
+              <dd>{st.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  )}
+
+  <Explainer
+    id="how"
+    eyebrow="How it works"
+    title={`How Bounce runs ${d.name.toLowerCase()} for you`}
+    html={d.explainerHtml}
+    talkHref="#contact-form"
+  />
+
+  {testimonial && <QuoteCard testimonial={testimonial} caseStudy={d.relatedCaseStudy} />}
+
+  {related.length > 0 && (
+    <section class="n-section n-section--soft" aria-labelledby="in-related-title">
+      <div class="n-container">
+        <div class="n-section-head">
+          <p class="n-eyebrow">Business insights</p>
+          <h2 class="n-h2" id="in-related-title">Discover more insights</h2>
+        </div>
+        <ul class="n-cards n-cards--3" role="list">
+          {related.map((o) => (
+            <li>
+              <TopicCard href={newHref(`/insight/${o.slug}`)} mark={markForInsight(o.slug)} title={o.name} text={o.shortDescription} />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <DemoForm heading={d.cta.heading} support={d.cta.support} />
+</NewLayout>
+
+<style>
+  .in-areas {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .in-areas__label {
+    margin-right: 0.25rem;
+    color: var(--ink-3);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+  }
+  .in-areas__chip {
+    text-decoration: none;
+    transition:
+      border-color 0.2s ease,
+      color 0.2s ease;
+  }
+  .in-areas__chip:hover {
+    border-color: var(--line-strong);
+    color: var(--ink);
+  }
+  .in-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    gap: 1.5rem;
+    margin: 1.5rem 0 0;
+  }
+  .in-stats div {
+    display: grid;
+    gap: 0.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+  }
+  .in-stats dt {
+    order: 2;
+    color: var(--ink-3);
+    font-size: var(--fs-sm);
+  }
+  .in-stats dd {
+    margin: 0;
+    font-size: clamp(2.25rem, 1.8rem + 1.5vw, 3.25rem);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+</style>

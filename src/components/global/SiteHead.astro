@@ -1,0 +1,107 @@
+---
+// <head> contents shared by both designs: meta/SEO, consent defaults, GTM and consent-gated HubSpot.
+import { SITE } from '../../lib/site';
+
+export interface SeoProps {
+  title: string;
+  description?: string;
+  ogTitle?: string;
+  ogDescription?: string;
+  ogImage?: string;
+  canonical?: string;
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+interface Props {
+  seo: SeoProps;
+  /** Load GSAP (used by some ported page animations) */
+  gsap?: boolean;
+}
+const { seo, gsap = false } = Astro.props;
+const canonical = seo.canonical
+  ? new URL(seo.canonical.replace(/^https?:\/\/(www\.)?bounceinsights\.com/, ''), SITE.url).href.replace(/\/$/, '')
+  : new URL(Astro.url.pathname, SITE.url).href.replace(/\/$/, '');
+const ogImage = seo.ogImage ? new URL(seo.ogImage, SITE.url).href : new URL(SITE.defaultOgImage, SITE.url).href;
+const ogTitle = seo.ogTitle || seo.title;
+const ogDescription = seo.ogDescription || seo.description;
+const jsonLd = seo.jsonLd ?? null;
+// Only the real production site may be indexed (set SITE_INDEXABLE=true on Vercel at DNS cutover)
+const indexable = import.meta.env.SITE_INDEXABLE === 'true';
+---
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{seo.title}</title>
+{seo.description && <meta name="description" content={seo.description} />}
+<link rel="canonical" href={canonical} />
+{(seo.noindex || !indexable) && <meta name="robots" content="noindex, nofollow" />}
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Bounce Insights" />
+<meta property="og:url" content={canonical} />
+<meta property="og:title" content={ogTitle} />
+{ogDescription && <meta property="og:description" content={ogDescription} />}
+<meta property="og:image" content={ogImage} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={ogTitle} />
+{ogDescription && <meta name="twitter:description" content={ogDescription} />}
+<meta name="twitter:image" content={ogImage} />
+<meta name="google-site-verification" content="cgB40fDJV7nfC_jpgTR6Nh9DEF-bhmW88NijKo2Pqns" />
+
+<link rel="icon" type="image/png" href="/favicon.png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="preload" href="/assets/wf/6a321c9e73ad246622141a3d_GeneralSans-Regular.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/wf/6a321c9ed793d35c6dd4bbdc_GeneralSans-Medium.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="sitemap" href="/sitemap-index.xml" />
+
+{jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+
+<!-- Google Consent Mode defaults (must run before GTM) -->
+<script is:inline>
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () {
+    window.dataLayer.push(arguments);
+  };
+  window.gtag('consent', 'default', {
+    analytics_storage: 'denied',
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    functionality_storage: 'granted',
+    security_storage: 'granted',
+    wait_for_update: 500,
+  });
+</script>
+<!-- Google Tag Manager -->
+<script is:inline define:vars={{ gtmId: SITE.gtmId }}>
+  (function (w, d, s, l, i) {
+    w[l] = w[l] || [];
+    w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+    var f = d.getElementsByTagName(s)[0];
+    var j = d.createElement(s);
+    j.async = true;
+    j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i;
+    f.parentNode.insertBefore(j, f);
+  })(window, document, 'script', 'dataLayer', gtmId);
+</script>
+
+<!-- HubSpot: chat widget suppressed; tracking only loads after analytics consent (see CookieConsent) -->
+<script is:inline>
+  window.hsConversationsSettings = { loadImmediately: false };
+  window.hsConversationsOnReady = [
+    function () {
+      try {
+        window.HubSpotConversations.widget.remove();
+      } catch (e) {}
+    },
+  ];
+</script>
+<script
+  type="text/plain"
+  data-category="analytics"
+  id="hs-script-loader"
+  async
+  defer
+  src={`https://js-eu1.hs-scripts.com/${SITE.hubspotPortalId}.js`}></script>
+
+{gsap && <script is:inline defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.3/gsap.min.js"></script>}
+

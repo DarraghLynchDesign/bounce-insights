@@ -1,0 +1,156 @@
+---
+// The research team answering a business question, shown as a short chat in the product's card style.
+// Messages come from the question's content file (teamMessages); people are real team members.
+import Icon from '../ui/Icon.astro';
+import type { Person } from '../../../lib/new-design';
+
+export interface ChatMessage {
+  message: string;
+  person: Person | null;
+}
+interface Props {
+  messages: ChatMessage[];
+  /** The visitor's reply, shown after the first message */
+  reply?: string;
+  title?: string;
+}
+const { messages, reply = 'Awesome! What do we need to do?', title = 'Your research team' } = Astro.props;
+const faces = messages.flatMap((m) => (m.person ? [m.person] : [])).filter((p, i, all) => all.findIndex((o) => o.slug === p.slug) === i);
+const thread = [
+  ...messages.slice(0, 1).map((m) => ({ ...m, you: false })),
+  { message: reply, person: null, you: true },
+  ...messages.slice(1).map((m) => ({ ...m, you: false })),
+];
+---
+<div class="cc" aria-label="Example conversation with the Bounce research team">
+  <div class="cc__head">
+    <span class="cc__dot" aria-hidden="true"></span>
+    <span class="cc__title">{title}</span>
+    <span class="cc__faces" aria-hidden="true">
+      {faces.map((p) => <img src={p.avatar} alt="" width="64" height="64" loading="lazy" decoding="async" />)}
+    </span>
+  </div>
+  <ol class="cc__thread" role="list">
+    {thread.map((m) => (
+      <li class:list={['cc__msg', m.you && 'cc__msg--you']}>
+        {!m.you && (m.person ? (
+          <img class="cc__face" src={m.person.avatar} alt="" width="64" height="64" loading="lazy" decoding="async" />
+        ) : (
+          <span class="cc__face cc__face--bounce" aria-hidden="true"><Icon name="sparkle" size={14} /></span>
+        ))}
+        <div class="cc__bubble-wrap">
+          {!m.you && m.person && <p class="cc__who">{m.person.firstName} <span>{m.person.role}</span></p>}
+          {m.you && <p class="cc__who">You</p>}
+          <p class="cc__bubble">{m.message}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+</div>
+
+<style>
+  .cc {
+    width: 100%;
+    max-width: 30rem;
+    justify-self: end;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--r-xl);
+    background: #fff;
+    box-shadow: var(--shadow-lg);
+  }
+  .cc__head {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.875rem 1.125rem;
+    border-bottom: 1px solid var(--line);
+    background: var(--bg-soft);
+    font-size: var(--fs-sm);
+    font-weight: 500;
+  }
+  .cc__dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--pink);
+  }
+  .cc__faces {
+    display: flex;
+    margin-left: auto;
+  }
+  .cc__faces img {
+    width: 1.625rem;
+    height: 1.625rem;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 0 0 2px var(--bg-soft);
+  }
+  .cc__faces img + img {
+    margin-left: -0.4rem;
+  }
+  .cc__thread {
+    display: grid;
+    gap: 1.125rem;
+    padding: 1.375rem 1.25rem 1.5rem;
+  }
+  .cc__msg {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.625rem;
+    max-width: 88%;
+  }
+  .cc__msg--you {
+    justify-self: end;
+  }
+  .cc__face {
+    flex: none;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    object-fit: cover;
+    background: var(--bg-muted);
+  }
+  .cc__face--bounce {
+    display: grid;
+    place-items: center;
+    background: var(--pink-wash);
+    color: var(--pink-text);
+  }
+  .cc__bubble-wrap {
+    display: grid;
+    gap: 0.3rem;
+    min-width: 0;
+  }
+  .cc__who {
+    color: var(--ink);
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+  .cc__who span {
+    margin-left: 0.25rem;
+    color: var(--ink-3);
+    font-family: var(--font-mono);
+    font-weight: 400;
+  }
+  .cc__msg--you .cc__who {
+    text-align: right;
+  }
+  .cc__bubble {
+    padding: 0.75rem 0.95rem;
+    border-radius: 14px 14px 14px 4px;
+    background: var(--pink-soft);
+    font-size: var(--fs-sm);
+    line-height: 1.45;
+  }
+  .cc__msg--you .cc__bubble {
+    border-radius: 14px 14px 4px 14px;
+    background: var(--ink);
+    color: #fff;
+  }
+  @media (max-width: 991px) {
+    .cc {
+      justify-self: start;
+    }
+  }
+</style>

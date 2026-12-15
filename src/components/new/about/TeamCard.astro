@@ -1,0 +1,109 @@
+---
+// One person on the about page: their photo (the generated 480px thumbnail, or the original headshot when
+// there isn't one), name, role and LinkedIn.
+import Icon from '../ui/Icon.astro';
+import { getPerson } from '../../../lib/new-design';
+import type { TeamMember } from '../../../lib/types';
+
+interface Props {
+  member: TeamMember;
+}
+const { member: m } = Astro.props;
+const person = await getPerson(m.slug);
+const photo = person?.photo ?? m.headshot?.url ?? null;
+const initials = m.name
+  .split(/\s+/)
+  .map((w) => w[0])
+  .slice(0, 2)
+  .join('');
+---
+<figure class="tc">
+  <div class="tc__photo">
+    {photo ? (
+      <img src={photo} alt={m.name} width="480" height="480" loading="lazy" decoding="async" />
+    ) : (
+      <span class="tc__initials" aria-hidden="true">{initials}</span>
+    )}
+  </div>
+  <figcaption class="tc__caption">
+    <span class="tc__text">
+      <span class="tc__name">{m.name}</span>
+      <span class="tc__role">{m.role}</span>
+    </span>
+    {m.linkedin && (
+      <a class="tc__social" href={m.linkedin} target="_blank" rel="noopener" aria-label={`${m.name} on LinkedIn`}>
+        <Icon name="linkedin" size={18} />
+      </a>
+    )}
+  </figcaption>
+</figure>
+
+<style>
+  .tc {
+    display: grid;
+    gap: 0.875rem;
+    margin: 0;
+  }
+  .tc__photo {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+    border-radius: var(--r-lg);
+    background: var(--bg-soft);
+  }
+  .tc__photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: scale 0.6s var(--ease);
+  }
+  .tc:hover .tc__photo img {
+    scale: 1.03;
+  }
+  .tc__initials {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: var(--ink-3);
+    font-size: 2rem;
+    font-weight: 500;
+  }
+  .tc__caption {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .tc__text {
+    display: grid;
+    gap: 0.125rem;
+    min-width: 0;
+  }
+  .tc__name {
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .tc__role {
+    color: var(--ink-3);
+    font-size: var(--fs-sm);
+    line-height: 1.4;
+  }
+  .tc__social {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    margin-top: -0.125rem;
+    border-radius: 50%;
+    color: var(--ink-3);
+    transition:
+      color 0.2s ease,
+      background-color 0.2s ease;
+  }
+  .tc__social:hover {
+    color: #0a66c2;
+    background: var(--bg-muted);
+  }
+</style>

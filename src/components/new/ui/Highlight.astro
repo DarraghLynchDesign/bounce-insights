@@ -1,0 +1,61 @@
+---
+// A hand-drawn highlighter swipe behind a phrase: two translucent pink marker passes with uneven
+// edges and chisel-cut ends, darker where they overlap, like a real highlighter that went over the
+// words twice. Drawn at build time from a fixed seed (no JavaScript ships) and used as the phrase's
+// background, so a phrase that wraps gets its own swipe on every line.
+//
+// Use it for any words picked out in pink within text; the words themselves stay ink.
+interface Props {
+  /** Changes the wobble, so several highlights on one page don't look stamped */
+  seed?: number;
+  class?: string;
+}
+const { seed = 1, class: className } = Astro.props;
+
+let state = (seed * 7919) % 233280;
+const rnd = () => (state = (state * 9301 + 49297) % 233280) / 233280;
+const wobble = (n: number) => (rnd() - 0.5) * 2 * n;
+
+/** One marker pass across a 200 x 40 box: top edge at y0, bottom at y1, rising by `rise` to the right.
+ *  Returns the filled stroke and its two long edges, where highlighter ink pools and reads darker. */
+const pass = (x0: number, x1: number, y0: number, y1: number, rise: number) => {
+  const steps = 10;
+  const top: string[] = [];
+  const bottom: string[] = [];
+  for (let i = 0; i <= steps; i++) {
+    const t = i / steps;
+    const lift = rise * t;
+    // The chisel tip cuts each end at an angle: the top edge starts and ends further right
+    top.push(`${(x0 + 9 + (x1 - x0) * t).toFixed(1)} ${(y0 - lift + wobble(1)).toFixed(1)}`);
+    bottom.push(`${(x0 + (x1 - x0 - 6) * t).toFixed(1)} ${(y1 - lift + wobble(1)).toFixed(1)}`);
+  }
+  const edge = (pts: string[]) =>
+    `<path d='M${pts.join('L')}' fill='none' stroke='%23e14ed2' stroke-opacity='.28' stroke-width='1.6'/>`;
+  return `<path d='M${top.join('L')}L${[...bottom].reverse().join('L')}Z' fill='%23e14ed2' fill-opacity='.44'/>${edge(top)}${edge(bottom)}`;
+};
+// Two passes, the second a little lower. Where they overlap is darkest, and the overlap's edges sit
+// above the x-height and just under the baseline, so they never read as a strikethrough.
+const svg =
+  `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40' preserveAspectRatio='none'>` +
+  pass(0, 190, 4, 33, 3 + wobble(1)) +
+  pass(5, 196, 10, 37, 2 + wobble(1)) +
+  `</svg>`;
+const style = `--hl-ink:url("data:image/svg+xml,${svg.replace(/</g, '%3C').replace(/>/g, '%3E')}")`;
+---
+<mark class:list={['n-hl', className]} style={style}><slot /></mark>
+
+<style>
+  .n-hl {
+    padding: 0 0.14em;
+    margin-inline: -0.06em;
+    background: var(--hl-ink) 0 72% / 100% 86% no-repeat;
+    color: inherit;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  @media (forced-colors: active) {
+    .n-hl {
+      outline: 1px solid Mark;
+    }
+  }
+</style>

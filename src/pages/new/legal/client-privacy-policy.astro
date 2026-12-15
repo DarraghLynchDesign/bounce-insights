@@ -1,0 +1,14 @@
+---
+// Redesign preview of /legal/client-privacy-policy: the same Google Drive document as the current page.
+import NewLayout from '../../../layouts/NewLayout.astro';
+import LegalDoc from '../../../components/new/legal/LegalDoc.astro';
+
+const seo = {
+  title: 'Client Privacy Policy',
+  ogTitle: 'Client Privacy Policy',
+  canonical: 'https://www.bounceinsights.com/legal/client-privacy-policy',
+};
+---
+<NewLayout seo={seo}>
+  <LegalDoc slug="client-privacy-policy" />
+</NewLayout>

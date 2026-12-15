@@ -1,0 +1,131 @@
+---
+// A client quote with the person, the client's logo and a link to the full case study. Used where the
+// current hub pages show their case study preview.
+import Icon from '../ui/Icon.astro';
+import type { Testimonial } from '../../../lib/types';
+import { newHref } from '../../../lib/design';
+import { clientLogo, cleanQuote, quoteRole } from '../../../lib/client-logos';
+
+interface Props {
+  testimonial: Testimonial;
+  caseStudy?: string | null;
+  eyebrow?: string;
+}
+const { testimonial: t, caseStudy, eyebrow = 'Client story' } = Astro.props;
+
+// Clients without a card logo show their name instead.
+const logo = clientLogo(t.client?.slug);
+const quote = cleanQuote(t.quote);
+const role = quoteRole(t.role, t.client?.name);
+---
+<section class="n-section qc-wrap" aria-label={eyebrow}>
+  <div class="n-container">
+    <figure class="qc">
+      <div class="qc__top">
+        <p class="n-eyebrow">{eyebrow}</p>
+        {logo ? (
+          <img class="qc__logo" src={logo} alt={t.client!.name} loading="lazy" decoding="async" />
+        ) : (
+          t.client && <span class="qc__client">{t.client.name}</span>
+        )}
+      </div>
+      <blockquote class="qc__quote">
+        <Icon name="quote" size={28} class="qc__mark" />
+        <p class:list={[quote.length > 220 && 'qc__long']}>{quote}</p>
+      </blockquote>
+      <figcaption class="qc__foot">
+        <span class="qc__who">
+          {t.headshot?.url && <img class="qc__face" src={t.headshot.url} alt="" width="96" height="96" loading="lazy" decoding="async" />}
+          <span>
+            <strong>{t.name}</strong>
+            <span>{role}</span>
+          </span>
+        </span>
+        {caseStudy && (
+          <a class="n-link qc__link" href={newHref(`/case-studies/${caseStudy}`)}>
+            Read the case study <Icon name="arrow-right" size={16} />
+          </a>
+        )}
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .qc-wrap {
+    padding-block: calc(var(--section) * 0.5);
+  }
+  .qc {
+    display: grid;
+    gap: clamp(1.5rem, 1rem + 1.5vw, 2.5rem);
+    padding: clamp(1.75rem, 1rem + 3vw, 3.5rem);
+    border: 1px solid var(--line);
+    border-radius: var(--r-xl);
+    background: var(--bg-soft);
+  }
+  .qc__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .qc__logo {
+    width: auto;
+    max-width: 9rem;
+    height: 2.25rem;
+    object-fit: contain;
+  }
+  .qc__quote {
+    display: grid;
+    gap: 1rem;
+    max-width: 52rem;
+  }
+  .qc__client {
+    color: var(--ink-3);
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+  }
+  .qc__quote :global(.qc__mark) {
+    color: var(--pink);
+  }
+  .qc__quote p {
+    font-size: clamp(1.375rem, 1.1rem + 1vw, 2rem);
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -0.022em;
+    text-wrap: pretty;
+  }
+  .qc__quote p.qc__long {
+    font-size: clamp(1.25rem, 1.05rem + 0.75vw, 1.625rem);
+    line-height: 1.38;
+  }
+  .qc__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+  .qc__who {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    font-size: var(--fs-sm);
+  }
+  .qc__who strong {
+    display: block;
+    font-weight: 500;
+  }
+  .qc__who span span {
+    color: var(--ink-3);
+  }
+  .qc__face {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    object-fit: cover;
+    background: var(--bg-muted);
+  }
+</style>

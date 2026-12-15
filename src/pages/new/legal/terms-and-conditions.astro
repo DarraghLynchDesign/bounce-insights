@@ -1,0 +1,14 @@
+---
+// Redesign preview of /legal/terms-and-conditions: the same Google Drive document as the current page.
+import NewLayout from '../../../layouts/NewLayout.astro';
+import LegalDoc from '../../../components/new/legal/LegalDoc.astro';
+
+const seo = {
+  title: 'App User Terms & Conditions',
+  ogTitle: 'App User Terms & Conditions',
+  canonical: 'https://www.bounceinsights.com/legal/terms-and-conditions',
+};
+---
+<NewLayout seo={seo}>
+  <LegalDoc slug="terms-and-conditions" />
+</NewLayout>

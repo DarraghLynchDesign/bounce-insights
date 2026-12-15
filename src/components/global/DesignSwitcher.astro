@@ -1,0 +1,151 @@
+---
+// Header toggle between the current site and the proposed redesign (see src/lib/design.ts).
+// Self-contained styles so it sits in both the ported Webflow nav and the new nav.
+import { NEW_PREFIX, isNewDesignPath, toCurrentPath, toNewPath, switcherEnabled } from '../../lib/design';
+
+interface Props {
+  /** Visual context: 'current' = ported Webflow nav, 'new' = redesigned nav */
+  context?: 'current' | 'new';
+  class?: string;
+}
+const { context = 'current', class: className } = Astro.props;
+const path = Astro.url.pathname;
+const active = isNewDesignPath(path) ? 'new' : 'current';
+const currentHref = toCurrentPath(path);
+const newTarget = toNewPath(path);
+const newHrefValue = newTarget ?? NEW_PREFIX;
+const newTitle = newTarget
+  ? 'View this page in the new design'
+  : "This page hasn't been redesigned yet. Opens the new homepage.";
+---
+{switcherEnabled && (
+  <div class:list={['ds', `ds--${context}`, `is-${active}`, className]} role="group" aria-label="Compare site designs" data-design-switcher>
+    <span class="ds-label">Design</span>
+    <div class="ds-track">
+      <span class="ds-thumb" aria-hidden="true"></span>
+      <a href={currentHref} class="ds-opt" aria-current={active === 'current' ? 'true' : undefined} title="View this page in the current design" data-ds="current">Current</a>
+      <a href={newHrefValue} class:list={['ds-opt', !newTarget && 'is-fallback']} aria-current={active === 'new' ? 'true' : undefined} title={newTitle} data-ds="new">
+        New<span class="ds-dot" aria-hidden="true"></span>
+      </a>
+    </div>
+  </div>
+)}
+
+<script>
+  // Slide the indicator before navigating so the switch feels deliberate.
+  document.querySelectorAll<HTMLElement>('[data-design-switcher]').forEach((el) => {
+    el.querySelectorAll<HTMLAnchorElement>('a[data-ds]').forEach((a) => {
+      a.addEventListener('click', (e) => {
+        if (a.getAttribute('aria-current') === 'true') {
+          e.preventDefault();
+          return;
+        }
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+        e.preventDefault();
+        el.classList.remove('is-current', 'is-new');
+        el.classList.add(`is-${a.dataset.ds}`, 'is-switching');
+        window.setTimeout(() => (window.location.href = a.href), 180);
+      });
+    });
+  });
+</script>
+
+<style>
+  .ds {
+    --ds-ink: #111;
+    --ds-muted: #6e6e69;
+    --ds-track: #f1f1ee;
+    --ds-line: #e4e3df;
+    --ds-pink: #e14ed2;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: Generalsans, 'General Sans', Arial, sans-serif;
+    font-size: 0.8125rem;
+    line-height: 1;
+    flex: none;
+  }
+  .ds-label {
+    color: var(--ds-muted);
+    font-weight: 500;
+    letter-spacing: 0.01em;
+  }
+  .ds-track {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 3px;
+    border-radius: 999px;
+    background: var(--ds-track);
+    box-shadow: inset 0 0 0 1px var(--ds-line);
+  }
+  .ds-thumb {
+    position: absolute;
+    top: 3px;
+    bottom: 3px;
+    left: 3px;
+    width: calc(50% - 3px);
+    border-radius: 999px;
+    background: #fff;
+    box-shadow:
+      0 1px 2px rgba(17, 17, 17, 0.08),
+      0 0 0 1px rgba(17, 17, 17, 0.04);
+    transition: transform 0.24s cubic-bezier(0.3, 0.7, 0.2, 1);
+  }
+  .ds.is-new .ds-thumb {
+    transform: translateX(100%);
+  }
+  .ds-opt {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    min-width: 4.5rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 999px;
+    color: var(--ds-muted);
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.2s ease;
+  }
+  .ds-opt:hover {
+    color: var(--ds-ink);
+  }
+  .ds-opt:focus-visible {
+    outline: 2px solid var(--ds-ink);
+    outline-offset: 2px;
+  }
+  .ds.is-current .ds-opt[data-ds='current'],
+  .ds.is-new .ds-opt[data-ds='new'] {
+    color: var(--ds-ink);
+  }
+  .ds-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--ds-pink);
+  }
+  .ds.is-switching .ds-opt {
+    pointer-events: none;
+  }
+
+  @media (max-width: 991px) {
+    .ds-label {
+      display: none;
+    }
+  }
+  @media (max-width: 479px) {
+    .ds-opt {
+      min-width: 0;
+      padding: 0.45rem 0.6rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ds-thumb {
+      transition: none;
+    }
+  }
+</style>

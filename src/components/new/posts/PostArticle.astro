@@ -1,0 +1,448 @@
+---
+// A blog post or guide in the new design. The header: a mono meta line (category, date,
+// read time), the title, summary, byline and share links. The body: a sticky aside ("On this page" when
+// the post has sections, and the talk-to-us card) beside the main image and the rich text in .n-prose.
+import type { Post } from '../../../lib/types';
+import { srcset } from '../../../lib/images';
+import { richText } from '../../../lib/cms';
+import { withToc } from '../../../lib/toc';
+import { absolute } from '../../../lib/seo';
+import { postPath } from '../../../lib/format';
+import { SITE } from '../../../lib/site';
+import { newHref } from '../../../lib/design';
+import Grid from '../ui/Grid.astro';
+import Icon from '../ui/Icon.astro';
+import TalkCard from '../page/TalkCard.astro';
+import { shortDate, readTime, stripLeadingTitle, cleanBody, outline } from './post-utils';
+
+interface Props {
+  post: Post;
+}
+const { post } = Astro.props;
+const isGuide = post.type === 'guide';
+const section = isGuide ? { label: 'Guides', href: newHref('/guides') } : { label: 'Blog', href: newHref('/blog') };
+
+const { html, toc } = withToc(cleanBody(stripLeadingTitle(richText(post), post.title)));
+const sections = outline(toc);
+const minutes = readTime(html);
+// Posts whose sections are <h3>/<h4>s (the event write-ups) get those headings sized as sections.
+const topLevel = sections[0]?.level ?? 2;
+
+// Share the live URL, as the current page does.
+const url = absolute(postPath(post));
+const enc = encodeURIComponent;
+const share = [
+  { label: 'LinkedIn', href: `https://www.linkedin.com/sharing/share-offsite/?url=${enc(url)}`, icon: 'linkedin' },
+  { label: 'X', href: `https://twitter.com/intent/tweet?url=${enc(url)}&text=${enc(post.title)}`, icon: 'x' },
+  { label: 'Facebook', href: `https://www.facebook.com/sharer/sharer.php?u=${enc(url)}`, icon: 'facebook' },
+] as const;
+
+const author = post.author;
+const avatar = author?.headshot?.url ?? '/assets/img/6642711fcd5731587068379e_Webclip-256w.webp';
+const updated = post.updatedAt && shortDate(post.updatedAt) !== shortDate(post.publishedAt) ? shortDate(post.updatedAt) : null;
+---
+<section class="pa-head n-has-grid">
+  <Grid variant="top" soft interactive />
+  <div class="n-container pa-head__inner">
+    <p class="pa-head__meta">
+      {post.category && <span class="pa-head__cat">{post.category.name}</span>}
+      <time datetime={post.publishedAt}>{shortDate(post.publishedAt)}</time>
+      <span>{minutes} min read</span>
+    </p>
+    <h1 class="pa-head__title">{post.title}</h1>
+    {post.summary && <p class="n-lead pa-head__summary">{post.summary}</p>}
+    <div class="pa-head__foot">
+      <div class="pa-byline">
+        <img
+          class:list={['pa-byline__img', !author && 'pa-byline__img--brand']}
+          src={avatar}
+          alt=""
+          width="44"
+          height="44"
+          decoding="async"
+        />
+        <div>
+          <p class="pa-byline__name">{author?.name ?? SITE.name}</p>
+          {(author?.role || updated) && <p class="pa-byline__sub">{author?.role ?? `Updated ${updated}`}</p>}
+        </div>
+      </div>
+      <div class="pa-share">
+        <span class="pa-share__label">Share</span>
+        <ul role="list">
+          {share.map((s) => (
+            <li>
+              <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`Share on ${s.label}`}>
+                {s.icon === 'linkedin' ? (
+                  <Icon name="linkedin" size={16} />
+                ) : s.icon === 'x' ? (
+                  <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+                    <path fill="currentColor" d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.77L17.75 3Zm-1.08 16.2h1.7L7.4 4.73H5.58L16.67 19.2Z" />
+                  </svg>
+                ) : (
+                  <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                    <path fill="currentColor" d="M13.5 21v-7.5h2.53l.38-2.94H13.5V8.69c0-.85.24-1.43 1.46-1.43h1.55V4.63a20.8 20.8 0 0 0-2.27-.12c-2.25 0-3.79 1.37-3.79 3.9v2.15H7.92v2.94h2.53V21h3.05Z" />
+                  </svg>
+                )}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="pa-wrap">
+  <div class="n-container pa">
+    <article class="pa__article">
+      {post.mainImage && (
+        <figure class="pa__image">
+          <img
+            src={post.mainImage.url}
+            srcset={srcset(post.mainImage.url)}
+            sizes="(max-width: 991px) 100vw, 704px"
+            alt={post.mainImage.alt ?? ''}
+            fetchpriority="high"
+            decoding="async"
+          />
+        </figure>
+      )}
+      <div class:list={['n-prose pa__prose', topLevel > 2 && 'pa__prose--sections']} data-top={topLevel} set:html={html} />
+      <div class="pa__end">
+        <a class="pa__back" href={section.href}>
+          <Icon name="arrow-right" size={14} class="pa__back-icon" />
+          {isGuide ? 'All guides' : 'All posts'}
+        </a>
+        <ul class="pa__end-share" role="list" aria-label="Share">
+          {share.map((s) => (
+            <li><a href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a></li>
+          ))}
+        </ul>
+      </div>
+    </article>
+
+    <aside class="pa__aside" aria-label="On this page and next steps">
+      <div class="pa__sticky">
+        {sections.length > 1 && (
+          <nav class="pa__toc" aria-label="On this page" data-pa-toc>
+            <p class="pa__toc-title">On this page</p>
+            <ol role="list">
+              {sections.map((t) => <li><a href={`#${t.id}`}>{t.text}</a></li>)}
+            </ol>
+          </nav>
+        )}
+        <TalkCard
+          title={isGuide ? 'Need a hand with your research?' : 'Talk to our research team'}
+          text={isGuide
+            ? 'Our researchers design, field and analyse studies like this every week. Tell us your question.'
+            : "Tell us your question and we'll show you how Bounce answers it, in days."}
+          href={isGuide ? undefined : '#contact-form'}
+        />
+      </div>
+    </aside>
+  </div>
+</div>
+
+<style>
+  /* ---------- Header ---------- */
+  .pa-head {
+    position: relative;
+    padding-block: clamp(2.25rem, 1.5rem + 3vw, 4.5rem) clamp(2.25rem, 1.5rem + 2.5vw, 3.5rem);
+    border-bottom: 1px solid var(--line);
+    overflow: clip;
+  }
+  .pa-head__inner {
+    position: relative;
+    display: grid;
+    justify-items: start;
+  }
+  .pa-head__inner > :global(*) {
+    max-width: 44rem;
+  }
+  .pa-head__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0;
+    margin-bottom: 1.25rem;
+    color: var(--ink-3);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+  }
+  .pa-head__meta > * + *::before {
+    content: '/';
+    margin-inline: 0.625rem;
+    color: var(--line-strong);
+  }
+  .pa-head__cat {
+    color: var(--pink-text);
+  }
+  .pa-head__title {
+    max-width: 22ch;
+    font-size: clamp(2.125rem, 1.4rem + 2.4vw, 3.5rem);
+    font-weight: 500;
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+  .pa-head__summary {
+    max-width: 40rem;
+    margin-top: 1.5rem;
+  }
+  .pa-head__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem 2rem;
+    width: 100%;
+    margin-top: clamp(2rem, 1.5rem + 1.5vw, 2.75rem);
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+  .pa-byline {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+  }
+  .pa-byline__img {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    object-fit: cover;
+    background: var(--bg-muted);
+  }
+  .pa-byline__img--brand {
+    padding: 0.125rem;
+    border: 1px solid var(--line);
+    background: #fff;
+  }
+  .pa-byline__name {
+    font-size: var(--fs-sm);
+    font-weight: 500;
+  }
+  .pa-byline__sub {
+    color: var(--ink-3);
+    font-size: var(--fs-xs);
+  }
+  .pa-share {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+  }
+  .pa-share__label {
+    color: var(--ink-3);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+  }
+  .pa-share ul {
+    display: flex;
+    gap: 0.5rem;
+  }
+  .pa-share a {
+    display: grid;
+    place-items: center;
+    width: 2.375rem;
+    height: 2.375rem;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: #fff;
+    color: var(--ink-2);
+    transition:
+      border-color 0.2s ease,
+      color 0.2s ease,
+      background-color 0.2s ease;
+  }
+  .pa-share a:hover {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: #fff;
+  }
+
+  /* ---------- Body ---------- */
+  .pa-wrap {
+    overflow-x: clip;
+  }
+  .pa {
+    display: grid;
+    grid-template-columns: minmax(0, 44rem) 16rem;
+    grid-template-areas: 'article aside';
+    justify-content: space-between;
+    gap: 4rem;
+    padding-block: clamp(2.5rem, 1.5rem + 3vw, 4.5rem) clamp(4rem, 2.5rem + 4vw, 6.5rem);
+  }
+  .pa__sticky {
+    position: sticky;
+    top: calc(var(--nav-h) + 2rem);
+    display: grid;
+    gap: 2rem;
+  }
+  .pa__toc-title {
+    margin-bottom: 0.75rem;
+    color: var(--ink-3);
+    font-size: var(--fs-xs);
+    font-weight: 500;
+  }
+  .pa__toc ol {
+    display: grid;
+    margin: 0;
+    border-left: 1px solid var(--line);
+  }
+  .pa__toc a {
+    display: block;
+    margin-left: -1px;
+    padding: 0.4rem 0 0.4rem 1rem;
+    border-left: 1px solid transparent;
+    color: var(--ink-3);
+    font-size: var(--fs-sm);
+    line-height: 1.35;
+    text-decoration: none;
+    transition:
+      color 0.2s var(--ease),
+      border-color 0.2s var(--ease);
+  }
+  .pa__toc a:hover {
+    color: var(--ink);
+  }
+  .pa__toc a[aria-current='true'] {
+    border-left-color: var(--pink);
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .pa__article {
+    grid-area: article;
+    min-width: 0;
+  }
+  .pa__aside {
+    grid-area: aside;
+  }
+  .pa__image {
+    overflow: hidden;
+    margin: 0 0 clamp(2.25rem, 1.5rem + 2vw, 3.25rem);
+    border: 1px solid var(--line);
+    border-radius: var(--r-xl);
+    background: var(--bg-muted);
+  }
+  .pa__image img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* Webflow bodies: the event write-ups open with an <h5> stand-first, and "heading-style-h1" marks
+     headings that were <h1>s. */
+  .pa__prose > :global(h5:first-child) {
+    color: var(--ink-2);
+    font-size: clamp(1.1875rem, 1.1rem + 0.35vw, 1.375rem);
+    font-weight: 400;
+    line-height: 1.45;
+    letter-spacing: -0.01em;
+  }
+  .pa__prose--sections[data-top='3'] :global(h3),
+  .pa__prose--sections[data-top='4'] :global(h4),
+  .pa__prose--sections[data-top='5'] :global(h5:not(:first-child)) {
+    margin-top: 2.2em;
+    font-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem);
+    line-height: 1.2;
+    letter-spacing: -0.024em;
+  }
+  .pa__prose :global(h2.heading-style-h1) {
+    font-size: clamp(1.625rem, 1.3rem + 1vw, 2.25rem);
+  }
+  .pa__prose :global(figure) {
+    margin-block: 2em;
+  }
+  .pa__prose :global(figure img) {
+    width: 100%;
+    border: 1px solid var(--line);
+  }
+
+  .pa__end {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    margin-top: clamp(3rem, 2rem + 2vw, 4rem);
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+  .pa__back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: var(--fs-sm);
+    font-weight: 500;
+  }
+  .pa__back {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .pa__back :global(.pa__back-icon) {
+    rotate: 180deg;
+    transition: translate 0.25s var(--ease);
+  }
+  .pa__back:hover :global(.pa__back-icon) {
+    translate: -3px 0;
+  }
+  .pa__end-share {
+    display: flex;
+    gap: 1.25rem;
+    color: var(--ink-3);
+    font-size: var(--fs-sm);
+  }
+  .pa__end-share a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+  .pa__end-share a:hover {
+    color: var(--ink);
+  }
+
+  @media (max-width: 991px) {
+    .pa {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: 'article';
+      gap: 0;
+    }
+    .pa__aside {
+      display: none;
+    }
+  }
+  @media (max-width: 600px) {
+    .pa-head__foot {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+    .pa__image {
+      border-radius: var(--r-lg);
+    }
+  }
+</style>
+
+<script>
+  // Highlight the section you're reading in "On this page" (same approach as the case studies).
+  const toc = document.querySelector<HTMLElement>('[data-pa-toc]');
+  if (toc) {
+    const links = new Map([...toc.querySelectorAll<HTMLAnchorElement>('a')].map((a) => [decodeURIComponent(a.hash.slice(1)), a]));
+    const heads = [...links.keys()].map((id) => document.getElementById(id)).filter((h): h is HTMLElement => !!h);
+    const set = (id: string) => links.forEach((a, k) => a.setAttribute('aria-current', String(k === id)));
+    const update = () => {
+      const line = window.innerHeight * 0.3;
+      let current = heads[0]?.id;
+      for (const h of heads) if (h.getBoundingClientRect().top <= line) current = h.id;
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) current = heads.at(-1)?.id ?? current;
+      if (current) set(current);
+    };
+    let raf = 0;
+    window.addEventListener(
+      'scroll',
+      () => {
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(update);
+      },
+      { passive: true },
+    );
+    update();
+  }
+</script>

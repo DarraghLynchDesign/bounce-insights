@@ -2,6 +2,7 @@
 // Global navbar. Markup ported from Webflow; the two CMS lists render from content collections.
 import { getCollection } from 'astro:content';
 import ArrowIcon from './NavArrowIcon.astro';
+import DesignSwitcher from './DesignSwitcher.astro';
 
 const areaOrder = ['innovation', 'advertising', 'shopper', 'brand'];
 const areas = (await getCollection('business-areas', (e) => !e.data.draft))
@@ -112,6 +113,7 @@ const isCurrent = (href: string) => path === href || path.startsWith(href + '/')
 </a>
 </div>
 </nav>
+<DesignSwitcher context="current" class="ds-webflow" />
 <div class="navbar_menu-button w-nav-button">
 <div class="menu-icon1">
 <div class="menu-icon1_line-top">

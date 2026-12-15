@@ -1,0 +1,127 @@
+---
+// Business questions as a list of rows: the icon of the question's business area, the question, the area
+// as a mono label, and an arrow. Questions that don't have their own page yet still show, linking to the
+// contact page so a visitor can ask them.
+import BrandMark, { type BrandMarkName } from '../ui/BrandMark.astro';
+import Icon from '../ui/Icon.astro';
+import { newHref } from '../../../lib/design';
+
+export interface QuestionItem {
+  question: string;
+  href?: string;
+  label?: string;
+  mark: BrandMarkName;
+}
+interface Props {
+  items: QuestionItem[];
+  class?: string;
+}
+const { items, class: className } = Astro.props;
+---
+<ul class:list={['ql', className]} role="list">
+  {items.map((q) => (
+    <li>
+      <a class:list={['ql__row', !q.href && 'ql__row--ask']} href={q.href ?? newHref('/contact')}>
+        <span class="ql__mark" aria-hidden="true"><BrandMark name={q.mark} /></span>
+        <span class="ql__q">{q.question}</span>
+        <span class="ql__meta">
+          {q.label && <span class="ql__label">{q.label}</span>}
+          {!q.href && <span class="ql__ask">Ask us</span>}
+          <Icon name="arrow-right" size={18} class="ql__arrow" />
+        </span>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .ql {
+    border-top: 1px solid var(--line);
+  }
+  .ql li {
+    border-bottom: 1px solid var(--line);
+  }
+  .ql__row {
+    display: grid;
+    grid-template-columns: 3.5rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1rem 0.25rem;
+    color: inherit;
+    text-decoration: none;
+  }
+  .ql__mark {
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 12px;
+    background: var(--bg-soft);
+    transition: background-color 0.25s ease;
+  }
+  .ql__mark :global(svg) {
+    width: 3.25rem;
+    height: 3.25rem;
+    transition: transform 0.4s var(--ease);
+  }
+  .ql__q {
+    font-size: clamp(1.0625rem, 0.98rem + 0.35vw, 1.3125rem);
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  .ql__meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.25rem;
+    color: var(--ink-3);
+  }
+  .ql__label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    white-space: nowrap;
+  }
+  .ql__ask {
+    color: var(--pink-text);
+    font-size: var(--fs-sm);
+    font-weight: 500;
+  }
+  .ql__row :global(.ql__arrow) {
+    transition: transform 0.25s var(--ease), color 0.2s ease;
+  }
+  .ql__row:hover .ql__mark {
+    background: var(--pink-soft);
+  }
+  .ql__row:hover .ql__mark :global(svg) {
+    transform: rotate(-4deg) scale(1.05);
+  }
+  .ql__row:hover :global(.ql__arrow) {
+    color: var(--ink);
+    transform: translateX(4px);
+  }
+  .ql__row--ask .ql__q {
+    color: var(--ink-2);
+  }
+  @media (max-width: 640px) {
+    .ql__row {
+      grid-template-columns: 3rem minmax(0, 1fr);
+      gap: 0.875rem;
+    }
+    .ql__mark {
+      width: 3rem;
+      height: 3rem;
+    }
+    .ql__mark :global(svg) {
+      width: 2.75rem;
+      height: 2.75rem;
+    }
+    .ql__meta {
+      grid-column: 2;
+      gap: 0.75rem;
+    }
+    .ql__row :global(.ql__arrow) {
+      display: none;
+    }
+  }
+</style>

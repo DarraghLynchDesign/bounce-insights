@@ -1,0 +1,20 @@
+---
+// Buttons: ink primary (with the bouncing pink ball), outlined secondary, ghost.
+import Icon from './Icon.astro';
+interface Props {
+  href: string;
+  variant?: 'primary' | 'secondary' | 'ghost' | 'light';
+  size?: 'sm' | 'md' | 'lg';
+  ball?: boolean;
+  arrow?: boolean;
+  class?: string;
+  [key: string]: unknown;
+}
+const { href, variant = 'primary', size = 'md', ball, arrow, class: className, ...rest } = Astro.props;
+const showBall = ball ?? (variant === 'primary' || variant === 'light');
+---
+<a href={href} class:list={['n-btn', `n-btn--${variant}`, size !== 'md' && `n-btn--${size}`, className]} {...rest}>
+  <slot />
+  {showBall && <span class="n-ball" aria-hidden="true"></span>}
+  {arrow && <Icon name="arrow-right" size={16} />}
+</a>

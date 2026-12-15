@@ -1,0 +1,174 @@
+---
+// Blog / guides index for the new design: the featured posts the CMS flags, then every other post in a
+// grid with a category filter (only categories that have posts here). Replaces the Finsweet filter of
+// the current page with a few lines of script.
+import PostCard from './PostCard.astro';
+import { getPosts, getPostCategories } from '../../../lib/cms';
+import type { PostType } from '../../../lib/types';
+
+interface Props {
+  type: PostType;
+}
+const { type } = Astro.props;
+const posts = await getPosts(type);
+const categories = await getPostCategories();
+const featured = posts.filter((p) => p.featured);
+const rest = posts.filter((p) => !p.featured);
+const used = new Set(posts.map((p) => p.category?.slug).filter(Boolean));
+const filters = categories.filter((c) => used.has(c.slug));
+const label = type === 'guide' ? 'guides' : 'posts';
+---
+<div class="pi" data-pi>
+  {featured.length > 0 && (
+    <section class="pi__featured-wrap" aria-labelledby="pi-featured-title">
+      <div class="n-container">
+        <h2 class="pi__kicker" id="pi-featured-title">Featured</h2>
+        <div class:list={['pi__featured', featured.length === 1 && 'pi__featured--one']}>
+          {featured.map((p) => <PostCard post={p} feature wide={featured.length === 1} eager />)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="n-section pi__all" aria-labelledby="pi-all-title">
+    <div class="n-container">
+      <div class="pi__bar">
+        <h2 class="pi__kicker" id="pi-all-title">All {label}</h2>
+        {filters.length > 1 && (
+          <div class="pi__filters" role="group" aria-label="Filter by category">
+            <button type="button" class="pi__chip" aria-pressed="true" data-pi-filter="">All</button>
+            {filters.map((c) => (
+              <button type="button" class="pi__chip" aria-pressed="false" data-pi-filter={c.slug}>{c.name}</button>
+            ))}
+          </div>
+        )}
+      </div>
+      <ul class="n-cards n-cards--3 pi__grid" role="list">
+        {/* Featured posts sit in the grid too (hidden), so a category filter shows every match in one place. */}
+        {[...rest, ...featured].map((p, i) => (
+          <li data-category={p.category?.slug ?? ''} data-featured={p.featured ? '' : undefined} hidden={p.featured}>
+            <PostCard post={p} eager={!featured.length && i < 3} />
+          </li>
+        ))}
+      </ul>
+      <p class="pi__empty" hidden data-pi-empty>No {label} in this category yet.</p>
+    </div>
+  </section>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-pi]').forEach((root) => {
+    const bar = root.querySelector<HTMLElement>('.pi__bar');
+    const chips = root.querySelectorAll<HTMLButtonElement>('[data-pi-filter]');
+    const items = root.querySelectorAll<HTMLElement>('.pi__grid > li');
+    const empty = root.querySelector<HTMLElement>('[data-pi-empty]');
+    const featured = root.querySelector<HTMLElement>('.pi__featured-wrap');
+    chips.forEach((chip) =>
+      chip.addEventListener('click', () => {
+        const value = chip.dataset.piFilter ?? '';
+        const before = bar?.getBoundingClientRect().top ?? 0;
+        chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+        // "All": the featured row, then the rest. A category: every match in the grid, featured included.
+        if (featured) featured.hidden = Boolean(value);
+        items.forEach((item) => {
+          item.hidden = value ? item.dataset.category !== value : 'featured' in item.dataset;
+        });
+        if (empty) empty.hidden = [...items].some((item) => !item.hidden);
+        // Keep the filters where they were when the featured row above them comes or goes.
+        const after = bar?.getBoundingClientRect().top ?? 0;
+        if (after !== before) window.scrollBy({ top: after - before, behavior: 'instant' });
+      }),
+    );
+  });
+</script>
+
+<style>
+  .pi__featured-wrap {
+    padding-top: clamp(2.5rem, 1.5rem + 3vw, 4rem);
+  }
+  .pi__kicker {
+    margin-bottom: 1.25rem;
+    color: var(--ink-3);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 400;
+  }
+  .pi__featured {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(0.875rem, 0.6rem + 0.8vw, 1.25rem);
+  }
+  .pi__featured--one {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pi__all {
+    padding-top: clamp(3rem, 2rem + 3vw, 5rem);
+  }
+  .pi__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    margin-bottom: 1.5rem;
+  }
+  .pi__bar .pi__kicker {
+    margin: 0;
+  }
+  .pi__filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .pi__chip {
+    height: 2rem;
+    padding: 0 0.875rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--ink-2);
+    font-size: var(--fs-xs);
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease;
+  }
+  .pi__chip:hover {
+    border-color: var(--line-strong);
+    color: var(--ink);
+  }
+  .pi__chip[aria-pressed='true'] {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: #fff;
+  }
+  .pi__grid > li[hidden],
+  .pi__featured-wrap[hidden] {
+    display: none;
+  }
+  .pi__empty {
+    padding: 2rem 0;
+    color: var(--ink-3);
+  }
+  @media (max-width: 767px) {
+    .pi__featured {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .pi__filters {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      width: calc(100% + var(--gutter) * 2);
+      margin-inline: calc(var(--gutter) * -1);
+      padding-inline: var(--gutter);
+      scrollbar-width: none;
+    }
+    .pi__filters::-webkit-scrollbar {
+      display: none;
+    }
+    .pi__chip {
+      flex: none;
+    }
+  }
+</style>

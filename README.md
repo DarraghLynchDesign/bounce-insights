@@ -79,3 +79,14 @@ Then set `SANITY_PROJECT_ID` (and `SANITY_DATASET`) on the Vercel project. Add a
 ## Forms
 
 All forms keep their Webflow markup and are handled by `src/scripts/forms.ts`, which posts to `/api/forms`. The function validates the submission (required fields, a work email on demo forms, honeypot, optional Cloudflare Turnstile) and forwards it to HubSpot. Form-to-HubSpot mapping lives in `src/lib/forms.ts`. The newsletter form already uses Bounce's live HubSpot form; the demo and support forms need their HubSpot form IDs before go-live (see `docs/MIGRATION.md`).
+
+## Design comparison (redesign preview)
+
+The proposed redesign lives under `/new` (for example `/case-studies/heineken` ↔ `/new/case-studies/heineken`). A **Current / New** switcher in both headers jumps between the two versions of the same page, so the client can compare them side by side. Pages that haven't been redesigned yet send the **New** option to the new homepage.
+
+- Redesigned so far: homepage, contact, clients and the case study template.
+- `src/lib/design.ts` lists the redesigned routes. Add a pattern there when another page is redesigned, and the switcher and new-design links pick it up.
+- `/new` pages are always `noindex`, their canonical points at the live URL, and they are left out of the sitemap.
+- New design code: `src/layouts/NewLayout.astro`, `src/components/new/`, `src/pages/new/`, `src/styles/new/system.css` (design tokens and shared classes), `src/scripts/new/site.ts`.
+- Team photos for the new design are small WebP crops in `public/assets/new/team/`. After adding headshots to `src/data/seed/team.json`, regenerate them with `python3 scripts/new-design/make-team-thumbs.py` (needs Pillow).
+- Hide the switcher (for example at launch) with `PUBLIC_DESIGN_SWITCHER=false`.
