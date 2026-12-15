@@ -42,6 +42,22 @@ export function srcset(url: string | null | undefined): string | undefined {
   return widths.map((w) => `/assets/img/${m[1]}-${w}w.webp ${w}w`).join(', ');
 }
 
+/** URL of the smallest variant at least `minWidth` wide (the largest if none is), for places that draw
+ *  an image at a fixed size and so have no use for a srcset (e.g. the spiral of team headshots). */
+export function sizedSrc(url: string, minWidth: number): string {
+  if (url.startsWith('https://cdn.sanity.io/')) {
+    const u = new URL(url);
+    u.searchParams.set('w', String(minWidth));
+    u.searchParams.set('auto', 'format');
+    return u.toString();
+  }
+  const m = url.match(/^\/assets\/img\/(.*)-\d+w\.webp$/);
+  const widths = m && index().get(m[1]);
+  if (!m || !widths?.length) return url;
+  const w = widths.find((v) => v >= minWidth) ?? widths.at(-1);
+  return `/assets/img/${m[1]}-${w}w.webp`;
+}
+
 /** Natural width of a local optimised image (its largest variant), used as the <img width> so layout
  *  matches Webflow (which sized these images by intrinsic width) while srcset/sizes stay economical. */
 export function intrinsicWidth(url: string | null | undefined): number | undefined {
