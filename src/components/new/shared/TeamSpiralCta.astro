@@ -21,7 +21,15 @@ const {
 } = Astro.props;
 const [before, after] = title.split('{accent}');
 ---
-<section class="tsc" aria-labelledby="tsc-title" data-team-spiral data-turns="3" data-size="0.2">
+<section
+  class="tsc"
+  aria-labelledby="tsc-title"
+  data-team-spiral
+  data-count="12"
+  data-turns="2"
+  data-drift="0.18"
+  data-scroll="1.2"
+>
   <Grid soft />
   <div class="tsc__stage">
     <TeamSpiral>
