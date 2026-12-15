@@ -1,16 +1,12 @@
 // Team spiral: headshots are born on a ring and carried out along a logarithmic spiral, growing as
-// they go, as if the ring were flinging them off. The faces come from TeamSpiral.astro.
+// they go, as if the ring were flinging them off. Used by the closing CTA on the new homepage
+// (TeamSpiralCta.astro); the faces come from TeamSpiral.astro.
 //
 // Each face sits at a continuous slot n along the spiral (0 = on the ring, N = past the edge), at
 // radius R0 * growth^n and angle theta0 + n * step, with a diameter proportional to its radius. A log
 // spiral scaled up is the same curve turned, so when a face leaves the frame it is reborn on the ring
-// and the loop never shows a seam. Advancing the phase moves every face one slot further out.
-//
-// Two ways in:
-//  - mountSpiral(root): self-contained (the closing CTA). The ring is drawn round [data-spiral-centre]
-//    and scrolling plus an idle drift advance the phase.
-//  - createSpiral(anchor, ...): driven by another animation (the How it works wheel), which sets the
-//    ring, the centre, a zoom and an overall opacity every frame.
+// and the loop never shows a seam. Advancing the phase moves every face one slot further out;
+// scrolling and an idle drift advance it.
 
 const FADE_IN = 1.4; // slots after birth over which a face fades in
 const SHARPEN = 2.6; // slots after birth over which it comes into focus
@@ -29,38 +25,32 @@ const easeOut = (t: number) => 1 - (1 - Math.min(Math.max(t, 0), 1)) ** 3;
 const mod = (a: number, n: number) => ((a % n) + n) % n;
 
 /** The visible box, in px from the spiral's centre */
-export interface Bounds {
+interface Bounds {
   minX: number;
   maxX: number;
   minY: number;
   maxY: number;
 }
 
-export interface SpiralOptions {
+interface SpiralOptions {
   /** Turns of the spiral arm across all faces */
   turns?: number;
   /** Face diameter as a fraction of its distance from the centre */
   size?: number;
   /** The last slot sits this far past the furthest corner of the bounds */
   outer?: number;
-  /** Where faces are born, in radians (0 = 3 o'clock, -PI/2 = 12 o'clock) */
-  birth?: number;
   /** Show only this many faces, a different set on every load (default: everyone) */
   count?: number;
 }
 
-export interface DrawOptions {
-  /** Zoom on the whole picture (the wheel zooming out) */
-  scale?: number;
-  /** Overall opacity */
-  alpha?: number;
+interface DrawOptions {
   /** Seconds since the faces started to enter; leave out for no entrance */
   intro?: number;
   /** Reduced motion: no easing */
   still?: boolean;
 }
 
-export function createSpiral(anchor: HTMLElement, opts: SpiralOptions = {}) {
+function createSpiral(anchor: HTMLElement, opts: SpiralOptions = {}) {
   let faces = [...anchor.querySelectorAll<HTMLElement>('[data-spiral-face]')];
   if (opts.count && opts.count < faces.length) {
     for (let i = faces.length - 1; i > 0; i--) {
@@ -75,7 +65,7 @@ export function createSpiral(anchor: HTMLElement, opts: SpiralOptions = {}) {
   const TURNS = opts.turns ?? 3;
   const SIZE = opts.size ?? 0.2;
   const OUTER = opts.outer ?? 1.2;
-  const theta0 = opts.birth ?? -Math.PI / 2;
+  const theta0 = -Math.PI / 2; // faces are born at 12 o'clock
   const step = (Math.PI * 2 * TURNS) / N;
 
   let R0 = 200;
@@ -86,7 +76,6 @@ export function createSpiral(anchor: HTMLElement, opts: SpiralOptions = {}) {
   let hovered = -1;
   let labelW = 0;
   let labelH = 0;
-  let hidden = false;
 
   // Per face: image loaded (0..1, eased in) and the last values written, to skip redundant writes
   const imgs = faces.map((f) => f.querySelector('img'));
@@ -124,7 +113,6 @@ export function createSpiral(anchor: HTMLElement, opts: SpiralOptions = {}) {
   });
 
   return {
-    count: N,
     /** True while a face is hovered (callers pause their drift) */
     get hovered() {
       return hovered >= 0;
@@ -160,24 +148,11 @@ export function createSpiral(anchor: HTMLElement, opts: SpiralOptions = {}) {
       phase = jump ? target : phase + (target - phase) * (1 - Math.exp(-dt * EASE));
     },
 
-    draw(dt: number, { scale = 1, alpha = 1, intro = Infinity, still = false }: DrawOptions = {}) {
-      if (alpha <= 0.001) {
-        if (!hidden) {
-          anchor.style.visibility = 'hidden';
-          hidden = true;
-          if (hovered >= 0) leave();
-        }
-        return;
-      }
-      if (hidden) {
-        anchor.style.visibility = '';
-        hidden = false;
-      }
-
+    draw(dt: number, { intro = Infinity, still = false }: DrawOptions = {}) {
       for (let i = 0; i < N; i++) {
         const face = faces[i];
         const n = mod(i + phase, N);
-        const r = R0 * scale * growth ** n;
+        const r = R0 * growth ** n;
         const a = theta0 + n * step;
         const x = Math.cos(a) * r;
         const y = Math.sin(a) * r;
@@ -186,7 +161,7 @@ export function createSpiral(anchor: HTMLElement, opts: SpiralOptions = {}) {
         const entered = easeOut((intro - 0.15 - n * 0.035) / INTRO);
         const size = SIZE * r * (0.6 + 0.4 * entered) * (i === hovered ? 1.08 : 1);
         const s = Math.max(size / base, 0.001);
-        const o = smoothstep(0, FADE_IN, n) * (1 - smoothstep(N - FADE_OUT, N, n)) * shown[i] * entered * alpha;
+        const o = smoothstep(0, FADE_IN, n) * (1 - smoothstep(N - FADE_OUT, N, n)) * shown[i] * entered;
 
         face.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) scale(${s.toFixed(4)})`;
         face.style.opacity = o.toFixed(3);
