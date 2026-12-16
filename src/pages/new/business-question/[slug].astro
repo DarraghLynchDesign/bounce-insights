@@ -9,7 +9,8 @@ import QuoteCard from '../../../components/new/page/QuoteCard.astro';
 import TopicCard from '../../../components/new/page/TopicCard.astro';
 import QuestionList from '../../../components/new/page/QuestionList.astro';
 import BrandMark from '../../../components/new/ui/BrandMark.astro';
-import DemoForm from '../../../components/new/shared/DemoForm.astro';
+import { ctaText } from '../../../lib/cta';
+import TeamSpiralCta from '../../../components/new/shared/TeamSpiralCta.astro';
 import { getBusinessQuestions, getBusinessAreas, getInsights, getTestimonialById } from '../../../lib/hub';
 import { getTeam } from '../../../lib/cms';
 import { getPerson } from '../../../lib/new-design';
@@ -106,7 +107,7 @@ const seo = {
     </section>
   )}
 
-  <DemoForm heading={d.cta.heading} support={d.cta.support} />
+  <TeamSpiralCta text={ctaText(d.cta)} />
 </NewLayout>
 
 <style>

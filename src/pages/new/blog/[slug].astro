@@ -3,7 +3,7 @@
 import NewLayout from '../../../layouts/NewLayout.astro';
 import PostArticle from '../../../components/new/posts/PostArticle.astro';
 import MorePosts from '../../../components/new/posts/MorePosts.astro';
-import DemoForm from '../../../components/new/shared/DemoForm.astro';
+import TeamSpiralCta from '../../../components/new/shared/TeamSpiralCta.astro';
 import { getPosts } from '../../../lib/cms';
 import { absolute, articleLd, breadcrumbLd } from '../../../lib/seo';
 import type { Post } from '../../../lib/types';
@@ -27,5 +27,5 @@ const seo = {
 <NewLayout seo={seo}>
   <PostArticle post={post} />
   <MorePosts post={post} />
-  <DemoForm />
+  <TeamSpiralCta />
 </NewLayout>

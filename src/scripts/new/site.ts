@@ -117,11 +117,29 @@ function initGridSpotlight() {
   });
 }
 
+/**
+ * Every "Book a demo" carries data-cta (nav, menu, closing) and leads to /contact?from=<page>. Pushes a
+ * cta_click event to the data layer for GTM to forward to GA, so clicks can be counted per page and per
+ * placement. Contact submissions push form_submission with the same from (scripts/forms.ts).
+ */
+function initCtaTracking() {
+  document.addEventListener('click', (e) => {
+    const link = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[data-cta]');
+    if (!link) return;
+    (window as unknown as { dataLayer?: unknown[] }).dataLayer?.push({
+      event: 'cta_click',
+      cta_location: link.dataset.cta,
+      cta_page: location.pathname,
+    });
+  });
+}
+
 function init() {
   initHeader();
   initReveal();
   initGridSpotlight();
   initForms();
+  initCtaTracking();
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });

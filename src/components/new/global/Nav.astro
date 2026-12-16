@@ -2,6 +2,7 @@
 // New-design header: logo, main links (business questions and resources menus), design switcher, primary CTA.
 import { getCollection } from 'astro:content';
 import { getCaseStudies } from '../../../lib/cms';
+import { demoHref } from '../../../lib/cta';
 import DesignSwitcher from '../../global/DesignSwitcher.astro';
 import Button from '../ui/Button.astro';
 import Icon from '../ui/Icon.astro';
@@ -124,7 +125,7 @@ const inResources = ['/blog', '/guides', '/case-studies'].some(isCurrent);
 
     <div class="nn__actions">
       <DesignSwitcher context="new" />
-      <Button href={newHref('/contact')} size="sm" class="nn__cta">Book a demo</Button>
+      <Button href={demoHref(Astro.url.pathname)} size="sm" class="nn__cta" data-cta="nav">Book a demo</Button>
       <button type="button" class="nn__burger" aria-expanded="false" aria-controls="nn-mobile" aria-label="Menu">
         <span></span><span></span>
       </button>
@@ -153,7 +154,7 @@ const inResources = ['/blog', '/guides', '/case-studies'].some(isCurrent);
         <li><a href={newHref('/about-us')}>About</a></li>
         <li><a href={newHref('/contact')}>Contact</a></li>
       </ul>
-      <Button href={newHref('/contact')} size="lg" class="n-btn--block">Book a demo</Button>
+      <Button href={demoHref(Astro.url.pathname)} size="lg" class="n-btn--block" data-cta="menu">Book a demo</Button>
     </div>
   </div>
 </header>

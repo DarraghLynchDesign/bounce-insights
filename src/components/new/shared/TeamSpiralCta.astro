@@ -1,5 +1,5 @@
 ---
-// Closing CTA, spiral version (the homepage and case studies; FinalCta elsewhere): the headline sits in a
+// Closing CTA, spiral version (every new-design page but Contact, which holds the form): the headline sits in a
 // ring and the real people behind the insights spin off it along a logarithmic spiral, growing as they
 // come towards you. Scrolling winds the spiral on; it also drifts slowly by itself. Hovering a face
 // shows who it is. Animation: src/scripts/new/team-spiral.ts. Without JS, just the headline and button.
@@ -7,7 +7,7 @@ import Button from '../ui/Button.astro';
 import Grid from '../ui/Grid.astro';
 import Highlight from '../ui/Highlight.astro';
 import TeamSpiral from '../ui/TeamSpiral.astro';
-import { newHref } from '../../../lib/design';
+import { demoHref } from '../../../lib/cta';
 
 interface Props {
   title?: string;
@@ -47,7 +47,7 @@ const [before, after] = title.split('{accent}');
     </h2>
     {text && <p class="n-lead n-muted tsc__text">{text}</p>}
     <div class="tsc__actions">
-      <Button href={newHref('/contact')} size="lg">Book a demo</Button>
+      <Button href={demoHref(Astro.url.pathname)} size="lg" data-cta="closing">Book a demo</Button>
     </div>
   </div>
 </section>
@@ -62,8 +62,10 @@ const [before, after] = title.split('{accent}');
     position: relative;
     isolation: isolate;
     display: grid;
+    /* One column no wider than the screen, so a supporting line wraps instead of widening the copy */
+    grid-template-columns: minmax(0, 1fr);
     place-items: center;
-    /* Fills the screen below the sticky header, up to 1600px tall (like FinalCta) */
+    /* Fills the screen below the sticky header, up to 1600px tall */
     min-height: min(calc(100vh - var(--nav-h)), 1600px);
     min-height: min(calc(100svh - var(--nav-h)), 1600px);
     overflow: clip;

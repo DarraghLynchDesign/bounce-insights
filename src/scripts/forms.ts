@@ -144,7 +144,9 @@ export function initForms() {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         form.style.display = 'none';
         if (done) done.style.display = 'block';
-        (window as unknown as { dataLayer?: unknown[] }).dataLayer?.push({ event: 'form_submission', form_name: key });
+        // from: the page whose "Book a demo" led here (/contact?from=…, new design), for GA via GTM
+        const from = new URLSearchParams(location.search).get('from') || undefined;
+        (window as unknown as { dataLayer?: unknown[] }).dataLayer?.push({ event: 'form_submission', form_name: key, from });
       } catch (err) {
         console.error('Form submission failed', err);
         if (fail) fail.style.display = 'block';

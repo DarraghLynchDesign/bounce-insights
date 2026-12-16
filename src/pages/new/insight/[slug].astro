@@ -5,7 +5,8 @@ import PageHero from '../../../components/new/page/PageHero.astro';
 import Explainer from '../../../components/new/page/Explainer.astro';
 import QuoteCard from '../../../components/new/page/QuoteCard.astro';
 import TopicCard from '../../../components/new/page/TopicCard.astro';
-import DemoForm from '../../../components/new/shared/DemoForm.astro';
+import { ctaText } from '../../../lib/cta';
+import TeamSpiralCta from '../../../components/new/shared/TeamSpiralCta.astro';
 import { getInsights, getBusinessAreas, getTestimonialById } from '../../../lib/hub';
 import { markForInsight } from '../../../lib/brand-marks';
 import { accentLast } from '../../../lib/hub-items';
@@ -97,7 +98,7 @@ const { title, accent } = accentLast(d.h1);
     </section>
   )}
 
-  <DemoForm heading={d.cta.heading} support={d.cta.support} />
+  <TeamSpiralCta text={ctaText(d.cta)} />
 </NewLayout>
 
 <style>

@@ -3,7 +3,7 @@
 import NewLayout from '../../../layouts/NewLayout.astro';
 import PageHero from '../../../components/new/page/PageHero.astro';
 import PostsIndex from '../../../components/new/posts/PostsIndex.astro';
-import DemoForm from '../../../components/new/shared/DemoForm.astro';
+import TeamSpiralCta from '../../../components/new/shared/TeamSpiralCta.astro';
 import { newHref } from '../../../lib/design';
 
 const description =
@@ -28,5 +28,5 @@ const seo = {
     secondary={{ label: 'Read the blog', href: newHref('/blog') }}
   />
   <PostsIndex type="guide" />
-  <DemoForm />
+  <TeamSpiralCta />
 </NewLayout>

@@ -6,7 +6,7 @@ import MarkTile from '../../../components/new/page/MarkTile.astro';
 import QuestionList from '../../../components/new/page/QuestionList.astro';
 import TopicCard from '../../../components/new/page/TopicCard.astro';
 import LogoBounce from '../../../components/new/home/LogoBounce.astro';
-import DemoForm from '../../../components/new/shared/DemoForm.astro';
+import TeamSpiralCta from '../../../components/new/shared/TeamSpiralCta.astro';
 import { getBusinessAreas, getBusinessQuestions, getInsightCategories, getInsights } from '../../../lib/hub';
 import { markForArea, markForCategory, markForInsight } from '../../../lib/brand-marks';
 import { questionItems } from '../../../lib/hub-items';
@@ -122,7 +122,7 @@ const insightCount = (slug: string) => insights.filter((i) => i.category === slu
     </div>
   </section>
 
-  <DemoForm />
+  <TeamSpiralCta />
 </NewLayout>
 
 <style>
