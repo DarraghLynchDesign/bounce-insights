@@ -10,7 +10,6 @@ import { srcset } from '../../../lib/images';
 import { html as toHtml } from '../../../lib/cms';
 import { markHighlights } from '../../../lib/highlight';
 import Grid from '../ui/Grid.astro';
-import Icon from '../ui/Icon.astro';
 
 interface Props { study: CaseStudy }
 const { study } = Astro.props;
@@ -70,15 +69,9 @@ const sections = study.sections
                   </figure>
                 )
               ) : b._type === 'csEmbed' ? (
-                <div class="cb__embed n-read__wide" data-embed-src={b.url} data-embed-title={b.title ?? 'LinkedIn post'}>
-                  <div class="cb__embed-card">
-                    <span class="cb__embed-icon"><Icon name="linkedin" size={20} /></span>
-                    <div>
-                      <p class="cb__embed-title">{b.title ?? 'LinkedIn post'}</p>
-                      <p class="cb__embed-note">Loads content from LinkedIn.</p>
-                    </div>
-                    <button type="button" class="n-btn n-btn--secondary n-btn--sm">View post</button>
-                  </div>
+                <div class="cb__embed n-read__wide">
+                  <iframe data-src={b.url} title={b.title ?? 'LinkedIn post'} allowfullscreen></iframe>
+                  <noscript><iframe src={b.url} title={b.title ?? 'LinkedIn post'} loading="lazy" allowfullscreen></iframe></noscript>
                 </div>
               ) : null,
             )}
@@ -325,37 +318,7 @@ const sections = study.sections
     width: 100%;
     height: auto;
   }
-  .cb__embed-card {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    padding: 1.25rem;
-    border: 1px solid var(--line);
-    border-radius: var(--r-lg);
-    background: #fff;
-  }
-  .cb__embed-card > div {
-    flex: 1;
-    min-width: 0;
-  }
-  .cb__embed-icon {
-    display: grid;
-    flex: none;
-    place-items: center;
-    width: 2.5rem;
-    height: 2.5rem;
-    border-radius: var(--r);
-    background: var(--bg-muted);
-  }
-  .cb__embed-title {
-    font-weight: 500;
-    line-height: 1.35;
-  }
-  .cb__embed-note {
-    color: var(--ink-3);
-    font-size: var(--fs-xs);
-  }
-  .cb__embed :global(iframe) {
+  .cb__embed iframe {
     display: block;
     width: 100%;
     height: 780px;
@@ -378,24 +341,22 @@ const sections = study.sections
     .cb__figure {
       border-radius: var(--r-lg);
     }
-    .cb__embed-card {
-      flex-wrap: wrap;
-    }
-    .cb__embed :global(iframe) {
+    .cb__embed iframe {
       height: 860px;
     }
   }
 </style>
 
 <script>
-  // Click-to-load LinkedIn post (the embed pulls a lot of media, so only on request).
-  document.querySelectorAll<HTMLElement>('.cb__embed').forEach((el) => {
-    el.querySelector('button')?.addEventListener('click', () => {
-      const iframe = document.createElement('iframe');
-      iframe.src = el.dataset.embedSrc!;
-      iframe.title = el.dataset.embedTitle ?? 'LinkedIn post';
-      iframe.setAttribute('allowfullscreen', '');
-      el.replaceChildren(iframe);
-    });
-  });
+  // The LinkedIn post shows inline, as on the live site, but its iframe only gets its src once a reader
+  // scrolls near it: the post carries a ~75MB GIF, and the browser's own loading="lazy" fetched it with
+  // the top of the page (the post sits within its lazy-load distance).
+  const frames = document.querySelectorAll<HTMLIFrameElement>('.cb__embed iframe[data-src]');
+  const load = (f: HTMLIFrameElement) => { f.src = f.dataset.src!; f.removeAttribute('data-src'); };
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { load(e.target as HTMLIFrameElement); io.unobserve(e.target); } });
+    }, { rootMargin: '600px 0px' });
+    frames.forEach((f) => io.observe(f));
+  } else frames.forEach(load);
 </script>
