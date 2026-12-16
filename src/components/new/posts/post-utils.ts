@@ -49,3 +49,17 @@ export function cleanBody(html: string) {
     .replace(/<p>(?:\s|&nbsp;|[\u200b-\u200d\ufeff]|<\/?(?:strong|em|b|i)>)*<\/p>/g, '')
     .replace(/href="(\/[^"]*)"/g, (_, href: string) => `href="${newHref(href)}"`);
 }
+
+/**
+ * The event write-ups repeat their header graphic (with a frame) after the intro, before the first
+ * section heading. The page header already shows it, so drop that first picture when it comes before
+ * the first <h2>-<h4>. Posts without section headings are left alone.
+ */
+export function dropRepeatedLeadImage(html: string) {
+  const fig = html.search(/<figure\b/);
+  const head = html.search(/<h[2-4]\b/);
+  if (fig < 0 || head < 0 || head < fig) return html;
+  const end = html.indexOf('</figure>', fig);
+  if (end < 0 || !/<img\b/.test(html.slice(fig, end))) return html;
+  return html.slice(0, fig) + html.slice(end + '</figure>'.length);
+}

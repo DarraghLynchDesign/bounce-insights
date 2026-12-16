@@ -1,7 +1,8 @@
 ---
-// A blog post or guide in the new design, laid out like the case studies: one centred reading column
-// (.n-read) with the main image and pictures stepping out a little wider. The header, in the same column:
-// a mono meta line (category, date, read time), the title, summary, byline and share links. No sidebar.
+// A blog post or guide in the new design, laid out like the case studies. The header matches the case
+// study header (CaseHero): on the left a mono meta line (category, date, read time), the title, summary,
+// and the byline and share links under a rule; on the right the main image. Below, one centred reading
+// column (.n-read) with pictures stepping out a little wider. No sidebar.
 import type { Post } from '../../../lib/types';
 import { srcset } from '../../../lib/images';
 import { richText } from '../../../lib/cms';
@@ -12,7 +13,7 @@ import { SITE } from '../../../lib/site';
 import { newHref } from '../../../lib/design';
 import Grid from '../ui/Grid.astro';
 import Icon from '../ui/Icon.astro';
-import { shortDate, readTime, stripLeadingTitle, cleanBody, outline } from './post-utils';
+import { shortDate, readTime, stripLeadingTitle, cleanBody, dropRepeatedLeadImage, outline } from './post-utils';
 
 interface Props {
   post: Post;
@@ -21,7 +22,8 @@ const { post } = Astro.props;
 const isGuide = post.type === 'guide';
 const section = isGuide ? { label: 'Guides', href: newHref('/guides') } : { label: 'Blog', href: newHref('/blog') };
 
-const { html, toc } = withToc(cleanBody(stripLeadingTitle(richText(post), post.title)));
+const body = cleanBody(stripLeadingTitle(richText(post), post.title));
+const { html, toc } = withToc(post.mainImage ? dropRepeatedLeadImage(body) : body);
 const sections = outline(toc);
 const minutes = readTime(html);
 // Posts whose sections are <h3>/<h4>s (the event write-ups) get those headings sized as sections.
@@ -42,8 +44,8 @@ const updated = post.updatedAt && shortDate(post.updatedAt) !== shortDate(post.p
 ---
 <section class="pa-head n-has-grid">
   <Grid variant="top" soft interactive />
-  <div class="n-container">
-    <div class="n-read pa-head__inner">
+  <div class:list={['n-container pa-head__inner', !post.mainImage && 'pa-head__inner--solo']}>
+    <div class="pa-head__copy">
       <p class="pa-head__meta">
         {post.category && <span class="pa-head__cat">{post.category.name}</span>}
         <time datetime={post.publishedAt}>{shortDate(post.publishedAt)}</time>
@@ -90,24 +92,24 @@ const updated = post.updatedAt && shortDate(post.updatedAt) !== shortDate(post.p
         </div>
       </div>
     </div>
+    {post.mainImage && (
+      <div class="pa-head__media">
+        <img
+          src={post.mainImage.url}
+          srcset={srcset(post.mainImage.url)}
+          sizes="(max-width: 991px) 100vw, 45vw"
+          alt={post.mainImage.alt ?? ''}
+          fetchpriority="high"
+          decoding="async"
+        />
+      </div>
+    )}
   </div>
 </section>
 
 <div class="pa-wrap">
   <div class="n-container pa">
     <article class="n-read pa__article">
-      {post.mainImage && (
-        <figure class="pa__image n-read__wide">
-          <img
-            src={post.mainImage.url}
-            srcset={srcset(post.mainImage.url)}
-            sizes="(max-width: 991px) 100vw, 832px"
-            alt={post.mainImage.alt ?? ''}
-            fetchpriority="high"
-            decoding="async"
-          />
-        </figure>
-      )}
       <div class:list={['n-prose n-read pa__prose n-read__wide', topLevel > 2 && 'pa__prose--sections']} data-top={topLevel} set:html={html} />
       <div class="pa__end">
         <a class="pa__back" href={section.href}>
@@ -127,21 +129,33 @@ const updated = post.updatedAt && shortDate(post.updatedAt) !== shortDate(post.p
 
 <style>
   /* ---------- Header ---------- */
+  /* Same frame as the case study header (CaseHero): copy on the left, the picture on the right. The
+     post images are landscape (1.91:1 or 16:9), so the columns are closer to even. */
   .pa-head {
     position: relative;
-    padding-block: clamp(2.25rem, 1.5rem + 3vw, 4.5rem) clamp(2.25rem, 1.5rem + 2.5vw, 3.5rem);
+    padding-block: clamp(2.5rem, 1.5rem + 4vw, 5rem) clamp(3rem, 2rem + 3vw, 4.5rem);
     border-bottom: 1px solid var(--line);
     overflow: clip;
   }
   .pa-head__inner {
     position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    align-items: center;
+    gap: clamp(2rem, 1rem + 4vw, 5rem);
+  }
+  .pa-head__inner--solo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pa-head__copy {
+    display: grid;
     justify-items: start;
+    gap: 1.5rem;
   }
   .pa-head__meta {
     display: flex;
     flex-wrap: wrap;
     gap: 0.25rem 0;
-    margin-bottom: 1.25rem;
     color: var(--ink-3);
     font-family: var(--font-mono);
     font-size: 0.75rem;
@@ -155,17 +169,15 @@ const updated = post.updatedAt && shortDate(post.updatedAt) !== shortDate(post.p
     color: var(--pink-text);
   }
   .pa-head__title {
-    grid-column: text-start / wide-end;
-    max-width: 22ch;
-    font-size: clamp(2.125rem, 1.4rem + 2.4vw, 3.5rem);
+    max-width: 24ch;
+    font-size: clamp(2.125rem, 1.5rem + 2vw, 3.25rem);
     font-weight: 500;
-    line-height: 1.04;
+    line-height: 1.02;
     letter-spacing: -0.035em;
     text-wrap: balance;
   }
   .pa-head__summary {
     max-width: 40rem;
-    margin-top: 1.5rem;
   }
   .pa-head__foot {
     display: flex;
@@ -174,9 +186,25 @@ const updated = post.updatedAt && shortDate(post.updatedAt) !== shortDate(post.p
     justify-content: space-between;
     gap: 1.25rem 2rem;
     width: 100%;
-    margin-top: clamp(2rem, 1.5rem + 1.5vw, 2.75rem);
+    margin-top: 0.5rem;
     padding-top: 1.5rem;
     border-top: 1px solid var(--line);
+  }
+  .pa-head__media {
+    overflow: hidden;
+    border-radius: var(--r-xl);
+    background: var(--bg-muted);
+    box-shadow: var(--shadow-lg);
+  }
+  .pa-head__media img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  @media (max-width: 991px) {
+    .pa-head__inner {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
   .pa-byline {
     display: flex;
@@ -243,18 +271,6 @@ const updated = post.updatedAt && shortDate(post.updatedAt) !== shortDate(post.p
   }
   .pa {
     padding-block: clamp(2.5rem, 1.5rem + 3vw, 4.5rem) clamp(4rem, 2.5rem + 4vw, 6.5rem);
-  }
-  .pa__image {
-    overflow: hidden;
-    margin: 0 0 clamp(2.25rem, 1.5rem + 2vw, 3.25rem);
-    border: 1px solid var(--line);
-    border-radius: var(--r-xl);
-    background: var(--bg-muted);
-  }
-  .pa__image img {
-    display: block;
-    width: 100%;
-    height: auto;
   }
 
   /* Webflow bodies: the event write-ups open with an <h5> stand-first, and "heading-style-h1" marks
@@ -335,7 +351,7 @@ const updated = post.updatedAt && shortDate(post.updatedAt) !== shortDate(post.p
       align-items: flex-start;
       flex-direction: column;
     }
-    .pa__image {
+    .pa-head__media {
       border-radius: var(--r-lg);
     }
   }
