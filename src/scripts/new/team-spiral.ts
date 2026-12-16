@@ -9,8 +9,6 @@
 // scrolling and an idle drift advance it.
 
 const FADE_IN = 1.4; // slots after birth over which a face fades in
-const SHARPEN = 2.6; // slots after birth over which it comes into focus
-const BLUR = 0.1; // blur at birth, as a fraction of the face's diameter
 const FADE_OUT = 0.6; // slots before rebirth over which it fades out (by then it is out of frame)
 const MAX_BASE = 360; // cap on the faces' layout size, px
 const EASE = 2.2; // how quickly the spiral catches up with its target, 1/s
@@ -82,7 +80,6 @@ function createSpiral(anchor: HTMLElement, opts: SpiralOptions = {}) {
   const loaded = faces.map(() => 0);
   const shown = faces.map(() => 0);
   const zs = faces.map(() => -1);
-  const blurs = faces.map(() => '');
   const hits = faces.map(() => false);
 
   imgs.forEach((img, i) => {
@@ -165,11 +162,6 @@ function createSpiral(anchor: HTMLElement, opts: SpiralOptions = {}) {
 
         face.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) scale(${s.toFixed(4)})`;
         face.style.opacity = o.toFixed(3);
-
-        // Out of focus on the ring, sharp once clear of it (blur is in the face's own, unscaled px)
-        const blurPx = (1 - smoothstep(0, SHARPEN, n)) * size * BLUR;
-        const blur = blurPx > 0.3 ? `blur(${(blurPx / s).toFixed(1)}px)` : 'none';
-        if (blur !== blurs[i]) face.style.filter = blurs[i] = blur;
 
         const z = Math.floor(n) + 1; // further out = nearer the viewer
         if (z !== zs[i]) face.style.zIndex = String((zs[i] = z));
