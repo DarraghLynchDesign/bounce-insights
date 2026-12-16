@@ -3,7 +3,8 @@ import { initForms } from '../forms';
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
-const desktop = window.matchMedia('(min-width: 992px)');
+// Matches the width at which the header shows its links instead of the menu button (Nav.astro).
+const desktop = window.matchMedia('(min-width: 1200px)');
 
 function initHeader() {
   const header = document.querySelector<HTMLElement>('[data-nn]');
@@ -13,17 +14,30 @@ function initHeader() {
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  // Business questions menu: hover on desktop, click/keyboard everywhere
+  // Dropdown menus (business questions, resources): hover on desktop, click/keyboard everywhere
   header.querySelectorAll<HTMLElement>('[data-nn-dd]').forEach((dd) => {
     const button = dd.querySelector<HTMLButtonElement>('button')!;
     let timer: number | undefined;
+    let hoverOpenedAt = 0;
     const setOpen = (open: boolean) => {
       window.clearTimeout(timer);
       dd.classList.toggle('is-open', open);
       button.setAttribute('aria-expanded', String(open));
     };
-    button.addEventListener('click', () => setOpen(!dd.classList.contains('is-open')));
-    dd.addEventListener('mouseenter', () => finePointer.matches && setOpen(true));
+    // A mouse reaching the button opens the menu on hover, so the click that usually follows shouldn't
+    // shut it again straight away.
+    button.addEventListener('click', () => {
+      const open = dd.classList.contains('is-open');
+      if (open && Date.now() - hoverOpenedAt < 500) return;
+      setOpen(!open);
+    });
+    dd.addEventListener('mouseenter', () => {
+      if (!finePointer.matches) return;
+      window.clearTimeout(timer);
+      if (dd.classList.contains('is-open')) return;
+      hoverOpenedAt = Date.now();
+      setOpen(true);
+    });
     dd.addEventListener('mouseleave', () => {
       if (finePointer.matches) timer = window.setTimeout(() => setOpen(false), 180);
     });

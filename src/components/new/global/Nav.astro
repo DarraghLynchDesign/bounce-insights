@@ -1,6 +1,7 @@
 ---
-// New-design header: logo, main links (business questions menu), design switcher, primary CTA.
+// New-design header: logo, main links (business questions and resources menus), design switcher, primary CTA.
 import { getCollection } from 'astro:content';
+import { getCaseStudies } from '../../../lib/cms';
 import DesignSwitcher from '../../global/DesignSwitcher.astro';
 import Button from '../ui/Button.astro';
 import Icon from '../ui/Icon.astro';
@@ -14,13 +15,22 @@ const areas = (await getCollection('business-areas', (e) => !e.data.draft))
   .sort((a, b) => areaOrder.indexOf(a.slug) - areaOrder.indexOf(b.slug));
 const questions = (await getCollection('business-questions', (e) => !e.data.draft)).map((e) => e.data).slice(0, 3);
 
+// Resources: case studies hold attention longest of any page type (GA, Jul-Dec 2026), so they lead.
+const studies = await getCaseStudies();
+const resources = [
+  { href: '/clients#stories', label: 'Case studies', desc: 'How leading brands make decisions with Bounce', mark: 'quote' },
+  { href: '/blog', label: 'Blog', desc: 'News, events and thinking from the Bounce team', mark: 'thought' },
+  { href: '/guides', label: 'Guides', desc: 'Practical how-tos for better surveys and research', mark: 'survey' },
+] as const;
+
 const path = toCurrentPath(Astro.url.pathname);
 const links = [
   { href: '/why-choose-bounce', label: 'Why Bounce' },
   { href: '/clients', label: 'Clients' },
-  { href: '/about-us', label: 'About' },
 ];
 const isCurrent = (href: string) => path === href || path.startsWith(href + '/');
+const inBusinessQuestions = ['/business-questions', '/business-question', '/insight', '/insights'].some(isCurrent);
+const inResources = ['/blog', '/guides', '/case-studies'].some(isCurrent);
 ---
 <header class="nn" data-nn>
   <div class="nn__bar n-container">
@@ -30,7 +40,7 @@ const isCurrent = (href: string) => path === href || path.startsWith(href + '/')
 
     <nav class="nn__links" aria-label="Main">
       <div class="nn__dd" data-nn-dd>
-        <button type="button" class="nn__link nn__link--btn" aria-expanded="false" aria-controls="nn-bq">
+        <button type="button" class:list={['nn__link nn__link--btn', inBusinessQuestions && 'is-current']} aria-expanded="false" aria-controls="nn-bq">
           Business questions <Icon name="chevron-down" size={16} />
         </button>
         <div class="nn__panel" id="nn-bq">
@@ -66,6 +76,50 @@ const isCurrent = (href: string) => path === href || path.startsWith(href + '/')
       {links.map((l) => (
         <a href={newHref(l.href)} class="nn__link" aria-current={isCurrent(l.href) ? 'page' : undefined}>{l.label}</a>
       ))}
+      <div class="nn__dd nn__dd--res" data-nn-dd>
+        <button type="button" class:list={['nn__link nn__link--btn', inResources && 'is-current']} aria-expanded="false" aria-controls="nn-res">
+          Resources <Icon name="chevron-down" size={16} />
+        </button>
+        <div class="nn__panel" id="nn-res">
+          <div class="nn__panel-inner">
+            <div class="nn__panel-col">
+              <p class="nn__panel-title">Learn with Bounce</p>
+              <ul role="list" class="nn__areas">
+                {resources.map((r) => (
+                  <li>
+                    <a href={newHref(r.href)} class="nn__area">
+                      <span class="nn__area-icon"><BrandMark name={r.mark} /></span>
+                      <span>
+                        <span class="nn__area-name">{r.label}</span>
+                        <span class="nn__area-desc">{r.desc}</span>
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div class="nn__panel-col nn__panel-col--soft">
+              <p class="nn__panel-title">Client stories</p>
+              <ul role="list" class="nn__questions">
+                {studies.map((s) => (
+                  <li>
+                    <a href={newHref(`/case-studies/${s.slug}`)} class="nn__question nn__story">
+                      <span class="nn__story-logo">{s.client.logo && <img src={s.client.logo.url} alt="" loading="lazy" decoding="async" />}</span>
+                      <span class="nn__story-text">
+                        <span class="nn__story-client">{s.client.name}</span>
+                        <span class="nn__story-title">{s.heading.replace(/\n/g, ' ')}</span>
+                      </span>
+                      <Icon name="arrow-right" size={16} />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <a href={newHref('/clients#stories')} class="n-link nn__all">All client stories <Icon name="arrow-right" size={16} /></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <a href={newHref('/about-us')} class="nn__link" aria-current={isCurrent('/about-us') ? 'page' : undefined}>About</a>
     </nav>
 
     <div class="nn__actions">
@@ -79,13 +133,24 @@ const isCurrent = (href: string) => path === href || path.startsWith(href + '/')
 
   <div class="nn__mobile" id="nn-mobile">
     <div class="n-container nn__mobile-inner">
-      <p class="nn__panel-title">Business questions</p>
-      <ul role="list" class="nn__mobile-list">
-        {areas.map((a) => <li><a href={newHref(`/business-questions/${a.slug}`)}>{a.name}</a></li>)}
-        <li><a href={newHref('/business-questions')}>All business questions</a></li>
-      </ul>
+      <div class="nn__mobile-groups">
+        <div>
+          <p class="nn__panel-title">Business questions</p>
+          <ul role="list" class="nn__mobile-list">
+            {areas.map((a) => <li><a href={newHref(`/business-questions/${a.slug}`)}>{a.name}</a></li>)}
+            <li><a href={newHref('/business-questions')}>All questions</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="nn__panel-title">Resources</p>
+          <ul role="list" class="nn__mobile-list">
+            {resources.map((r) => <li><a href={newHref(r.href)}>{r.label}</a></li>)}
+          </ul>
+        </div>
+      </div>
       <ul role="list" class="nn__mobile-list nn__mobile-list--main">
         {links.map((l) => <li><a href={newHref(l.href)}>{l.label}</a></li>)}
+        <li><a href={newHref('/about-us')}>About</a></li>
         <li><a href={newHref('/contact')}>Contact</a></li>
       </ul>
       <Button href={newHref('/contact')} size="lg" class="n-btn--block">Book a demo</Button>
@@ -150,6 +215,7 @@ const isCurrent = (href: string) => path === href || path.startsWith(href + '/')
     color: var(--ink-2);
     font-size: 0.9375rem;
     font-weight: 500;
+    white-space: nowrap;
     text-decoration: none;
     cursor: pointer;
     transition: color 0.2s ease, background-color 0.2s ease;
@@ -159,7 +225,8 @@ const isCurrent = (href: string) => path === href || path.startsWith(href + '/')
     color: var(--ink);
     background: var(--bg-muted);
   }
-  .nn__link[aria-current='page'] {
+  .nn__link[aria-current='page'],
+  .nn__link.is-current {
     color: var(--ink);
   }
   .nn__link :global(.n-icon) {
@@ -304,6 +371,57 @@ const isCurrent = (href: string) => path === href || path.startsWith(href + '/')
     font-size: var(--fs-sm);
   }
 
+  /* Resources menu: centred under its button, which keeps it on screen at every width the links show. */
+  .nn__dd--res .nn__panel {
+    left: 50%;
+    width: min(43rem, calc(100vw - 2rem));
+    transform: translate(-50%, -6px);
+  }
+  .nn__dd--res.is-open .nn__panel {
+    transform: translate(-50%, 0);
+  }
+  .nn__dd--res .nn__panel-inner {
+    grid-template-columns: 1fr 1fr;
+  }
+  .nn__story {
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .nn__story :global(.n-icon) {
+    margin-top: 0;
+  }
+  .nn__story-logo {
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 2.75rem;
+    flex: none;
+    padding: 0.375rem;
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    background: #fff;
+  }
+  .nn__story-logo img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+  .nn__story-text {
+    flex: 1;
+    min-width: 0;
+  }
+  .nn__story-client {
+    display: block;
+    color: var(--ink-3);
+    font-size: var(--fs-xs);
+  }
+  .nn__story-title {
+    display: block;
+    font-size: var(--fs-sm);
+    font-weight: 500;
+    line-height: 1.3;
+  }
+
   /* Mobile */
   .nn__burger {
     display: none;
@@ -340,12 +458,18 @@ const isCurrent = (href: string) => path === href || path.startsWith(href + '/')
     display: none;
   }
 
+  /* Below 1200px the five links no longer fit beside the design switcher and the demo button, so they
+     move into the menu sheet; the demo button stays in the bar down to 992px. */
   @media (max-width: 991px) {
+    .nn__cta {
+      display: none;
+    }
+  }
+  @media (max-width: 1199px) {
     .nn__bar {
       gap: 1rem;
     }
-    .nn__links,
-    .nn__cta {
+    .nn__links {
       display: none;
     }
     .nn__burger {
@@ -379,6 +503,13 @@ const isCurrent = (href: string) => path === href || path.startsWith(href + '/')
     }
     .nn__mobile-inner .nn__panel-title {
       margin-left: 0;
+    }
+    /* Business questions and resources side by side, so the main pages stay near the top on phones. */
+    .nn__mobile-groups {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 clamp(1.25rem, 4vw, 3rem);
+      align-items: start;
     }
     .nn__mobile-list {
       margin: 0 0 1.75rem;
