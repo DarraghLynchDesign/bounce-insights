@@ -1,10 +1,11 @@
 ---
 // Redesign preview of the case study template. Compare with /case-studies/<slug> via the header switcher.
-// Like the live page it ends on the study's own CTA (the last block), then the other client stories.
+// After the study, the other client stories, then the homepage's spiral CTA.
 import NewLayout from '../../../layouts/NewLayout.astro';
 import CaseHero from '../../../components/new/case-study/CaseHero.astro';
 import CaseBody from '../../../components/new/case-study/CaseBody.astro';
 import MoreCases from '../../../components/new/case-study/MoreCases.astro';
+import TeamSpiralCta from '../../../components/new/shared/TeamSpiralCta.astro';
 import { getCaseStudies } from '../../../lib/cms';
 import { absolute, breadcrumbLd, organizationLd } from '../../../lib/seo';
 import type { CaseStudy } from '../../../lib/types';
@@ -46,4 +47,5 @@ const seo = {
   <CaseHero study={study} />
   <CaseBody study={study} />
   <MoreCases studies={others} />
+  <TeamSpiralCta />
 </NewLayout>

@@ -2,14 +2,13 @@
 // New case study body, laid out like the live case studies: one centred reading column, with the
 // "panel" sections on soft rounded panels and the "grid" sections on white over a faint grid, joined by
 // a thin pink line. Section names are small pink labels; quotes are pink cards that step out a little
-// wider than the text, as do pictures and the LinkedIn embed. It closes on a centred CTA. No sidebar.
-// The blocks are the same as the current template (types.ts CsBlock).
+// wider than the text, as do pictures and the LinkedIn embed. No sidebar. The blocks are the same as
+// the current template (types.ts CsBlock), except the closing CTA block: the page ends on the homepage's
+// spiral CTA instead (TeamSpiralCta, in the page template).
 import type { CaseStudy, CsBlock } from '../../../lib/types';
 import { srcset } from '../../../lib/images';
 import { html as toHtml } from '../../../lib/cms';
-import { newHref } from '../../../lib/design';
 import Grid from '../ui/Grid.astro';
-import Button from '../ui/Button.astro';
 import Icon from '../ui/Icon.astro';
 
 interface Props { study: CaseStudy }
@@ -18,15 +17,16 @@ const { study } = Astro.props;
 const pad = (n: string | number) => String(n).padStart(2, '0');
 const cleanAttribution = (s: string) => s.replace(/\s*(said|shared)?\s*:\s*$/i, '').trim();
 type Block = CsBlock;
+// Leave out the CTA block, and any section that was only that
+const sections = study.sections
+  .map((section) => ({ ...section, blocks: section.blocks.filter((b) => b._type !== 'csCta') }))
+  .filter((section) => section.blocks.length > 0);
 ---
 <div class="cb">
-  {study.sections.map((section, si) => {
-    // A section that is only the closing CTA brings its own line
-    const ctaOnly = section.blocks[0]?._type === 'csCta';
-    return (
-    <section class:list={['cb__section', `cb__section--${section.style}`, section.style === 'grid' && 'n-has-grid', ctaOnly && 'is-cta-only']}>
+  {sections.map((section, si) => (
+    <section class:list={['cb__section', `cb__section--${section.style}`, section.style === 'grid' && 'n-has-grid']}>
       {section.style === 'grid' && <Grid variant="full" soft interactive={false} />}
-      {section.style === 'grid' && si > 0 && !ctaOnly && <span class="cb__line" aria-hidden="true"></span>}
+      {section.style === 'grid' && si > 0 && <span class="cb__line" aria-hidden="true"></span>}
       <div class="n-container">
         <div class="cb__panel">
           <div class="n-read cb__col">
@@ -76,24 +76,13 @@ type Block = CsBlock;
                     <button type="button" class="n-btn n-btn--secondary n-btn--sm">View post</button>
                   </div>
                 </div>
-              ) : b._type === 'csCta' ? (
-                <div class="cb__cta n-read__wide">
-                  <span class="cb__line" aria-hidden="true"></span>
-                  <h2 class="cb__cta-title">The expertise you want at the speed you need</h2>
-                  <p class="cb__cta-text">
-                    Get consumer insights you can confidently defend, delivered in days, so you can spend more time actioning
-                    insights and less time acquiring them.
-                  </p>
-                  <Button href={newHref('/contact')} size="lg">Book a demo</Button>
-                </div>
               ) : null,
             )}
           </div>
         </div>
       </div>
     </section>
-    );
-  })}
+  ))}
 </div>
 
 <style>
@@ -121,9 +110,6 @@ type Block = CsBlock;
   }
   .cb__section--grid:first-child {
     padding-top: clamp(3rem, 2rem + 3vw, 5rem);
-  }
-  .cb__section--grid.is-cta-only {
-    padding-top: 0;
   }
   .cb__section--grid:last-child {
     padding-bottom: clamp(4.5rem, 3rem + 5vw, 8rem);
@@ -378,35 +364,6 @@ type Block = CsBlock;
     border: 1px solid var(--line);
     border-radius: var(--r-lg);
     background: #fff;
-  }
-
-  /* ---------- Closing CTA: centred, with the line leading into it ---------- */
-  .cb__cta {
-    position: relative;
-    display: grid;
-    justify-items: center;
-    gap: 1rem;
-    padding-top: clamp(5rem, 4rem + 3vw, 7rem);
-    text-align: center;
-  }
-  .cb__col > .cb__cta {
-    margin-top: 1rem;
-  }
-  .cb__cta-title {
-    max-width: 22ch;
-    font-size: var(--fs-h3);
-    font-weight: 500;
-    line-height: 1.15;
-    letter-spacing: -0.025em;
-    text-wrap: balance;
-  }
-  .cb__cta-text {
-    max-width: 34rem;
-    color: var(--ink-3);
-    line-height: 1.6;
-  }
-  .cb__cta :global(.n-btn) {
-    margin-top: 0.75rem;
   }
 
   @media (max-width: 600px) {
