@@ -24,6 +24,7 @@ const NEW_DESIGN_PAGES: RegExp[] = [
   /^\/app-support$/,
   // New page type in the redesign, with no current-design version yet
   /^\/compare(\/[^/]+)?$/,
+  /^\/ai-market-research$/,
 ];
 
 export const switcherEnabled = import.meta.env.PUBLIC_DESIGN_SWITCHER !== 'false';

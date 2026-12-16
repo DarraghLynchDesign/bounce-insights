@@ -8,8 +8,7 @@ import PageHero from '../../../components/new/page/PageHero.astro';
 import MarkTile from '../../../components/new/page/MarkTile.astro';
 import QuoteCard from '../../../components/new/page/QuoteCard.astro';
 import TopicCard from '../../../components/new/page/TopicCard.astro';
-import Faq from '../../../components/new/page/Faq.astro';
-import TalkCard from '../../../components/new/page/TalkCard.astro';
+import FaqSection from '../../../components/new/page/FaqSection.astro';
 import VsTable from '../../../components/new/compare/VsTable.astro';
 import Icon from '../../../components/new/ui/Icon.astro';
 import TeamSpiralCta from '../../../components/new/shared/TeamSpiralCta.astro';
@@ -79,7 +78,7 @@ const seo = {
           </div>
         </div>
         <ul class="cv-points" role="list">
-          {c.points.map((p, i) => (
+          {c.points.map((p) => (
             <li class="cv-point">
               <MarkTile mark={p.mark} size="card" class="cv-point__tile" />
               <div>
@@ -95,16 +94,7 @@ const seo = {
 
   {testimonial && <QuoteCard testimonial={testimonial} caseStudy={caseStudy} />}
 
-  <section class="n-section" aria-labelledby="cv-faq-title">
-    <div class="n-container cv-faq">
-      <div class="cv-faq__aside">
-        <p class="n-eyebrow">FAQs</p>
-        <h2 class="n-h2" id="cv-faq-title">Questions we hear</h2>
-        <TalkCard />
-      </div>
-      <Faq items={c.faqs} />
-    </div>
-  </section>
+  <FaqSection items={c.faqs} />
 
   <section class="n-section n-section--soft" aria-labelledby="cv-more-title">
     <div class="n-container">
@@ -198,30 +188,8 @@ const seo = {
     line-height: 1.55;
   }
 
-  .cv-faq {
-    display: grid;
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-    align-items: start;
-    gap: clamp(2.5rem, 1rem + 5vw, 6rem);
-  }
-  .cv-faq__aside {
-    display: grid;
-    justify-items: start;
-    gap: 1.25rem;
-  }
-  .cv-faq__aside :global(.tk) {
-    margin-top: 1rem;
-  }
-  @media (min-width: 992px) {
-    .cv-faq__aside {
-      position: sticky;
-      top: calc(var(--nav-h, 4.5rem) + 2rem);
-    }
-  }
-
   @media (max-width: 991px) {
-    .cv-fit,
-    .cv-faq {
+    .cv-fit {
       grid-template-columns: minmax(0, 1fr);
     }
   }

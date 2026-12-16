@@ -1,0 +1,52 @@
+---
+// FAQs beside a sticky "Talk to our research team" card. Used on the comparison, testing and AI pages.
+import Faq, { type FaqItem } from './Faq.astro';
+import TalkCard from './TalkCard.astro';
+
+interface Props {
+  items: FaqItem[];
+  title?: string;
+  id?: string;
+  soft?: boolean;
+  talkHref?: string;
+}
+const { items, title = 'Questions we hear', id = 'faq', soft = false, talkHref } = Astro.props;
+---
+<section id={id} class:list={['n-section', soft && 'n-section--soft']} aria-labelledby={`${id}-title`}>
+  <div class="n-container fq">
+    <div class="fq__aside">
+      <p class="n-eyebrow">FAQs</p>
+      <h2 class="n-h2" id={`${id}-title`}>{title}</h2>
+      <TalkCard href={talkHref} />
+    </div>
+    <Faq items={items} />
+  </div>
+</section>
+
+<style>
+  .fq {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    align-items: start;
+    gap: clamp(2.5rem, 1rem + 5vw, 6rem);
+  }
+  .fq__aside {
+    display: grid;
+    justify-items: start;
+    gap: 1.25rem;
+  }
+  .fq__aside :global(.tk) {
+    margin-top: 1rem;
+  }
+  @media (min-width: 992px) {
+    .fq__aside {
+      position: sticky;
+      top: calc(var(--nav-h, 4.5rem) + 2rem);
+    }
+  }
+  @media (max-width: 991px) {
+    .fq {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

@@ -1,0 +1,173 @@
+---
+// AI market research: a new page proposed in the redesign, with no current-design version yet.
+// "ai market research" is searched about 720 times a month in the US and 140 in the UK, with almost no
+// keyword difficulty and a high cost per click (DataForSEO, Dec 2026). Search Console already shows
+// Bounce near page one for "ai powered insights" and "ai brand insights agency" with no page written for
+// them. The copy reuses Bounce's own claims (the How it works steps and the AI comparison page); the FAQ
+// answers are a draft for the Bounce team to check.
+import NewLayout from '../../layouts/NewLayout.astro';
+import PageHero from '../../components/new/page/PageHero.astro';
+import MarkTile from '../../components/new/page/MarkTile.astro';
+import QuoteCard from '../../components/new/page/QuoteCard.astro';
+import TopicCard from '../../components/new/page/TopicCard.astro';
+import FaqSection from '../../components/new/page/FaqSection.astro';
+import HowItWorksWheel from '../../components/new/home/HowItWorksWheel.astro';
+import TeamSpiralCta from '../../components/new/shared/TeamSpiralCta.astro';
+import Icon from '../../components/new/ui/Icon.astro';
+import { comparisonBySlug } from '../../lib/compare';
+import { SOLUTIONS } from '../../lib/solutions';
+import { getCaseStudies, getTestimonialById } from '../../lib/cms';
+import { getInsights } from '../../lib/hub';
+import { markForInsight } from '../../lib/brand-marks';
+import { newHref } from '../../lib/design';
+import { breadcrumbLd, faqLd } from '../../lib/seo';
+
+const ai = comparisonBySlug('ai-research-assistants')!;
+const [testimonial, studies, insights] = await Promise.all([
+  getTestimonialById(ai.testimonialId),
+  getCaseStudies(),
+  getInsights(),
+]);
+const caseStudy = studies.some((s) => s.slug === ai.caseStudy) ? ai.caseStudy : null;
+// The testing pages, by the name buyers search for
+const uses = SOLUTIONS.map((s) => ({ s, d: insights.find((d) => d.slug === s.slug) })).filter((u) => u.d);
+
+const faqs = [
+  {
+    q: 'What is AI market research?',
+    a: '<p>AI market research uses AI to find, analyse and summarise consumer insight faster than manual methods: searching past studies, reading open-ended answers and spotting patterns across data. The most useful tools show where every answer comes from and keep an experienced researcher in the loop.</p>',
+  },
+  {
+    q: 'Can AI replace consumer research?',
+    a: '<p>Not on its own. AI can only work with what has already been asked. When the question is new, or the market has moved, you still need to hear from real consumers. Bounce uses AI to find what you already know and to spot the gaps, then runs custom research with real consumers to fill them.</p>',
+  },
+  {
+    q: 'Where do Bounce’s AI answers come from?',
+    a: '<p>From your existing research, from any source or supplier, and the studies you run on Bounce, with traceable citations so you can check every answer against its source.</p>',
+  },
+  {
+    q: 'Is my data secure?',
+    a: '<p>Bounce is ISO 27001 certified. Talk to the team about how your research is stored and who can access it.</p>',
+  },
+];
+
+const seo = {
+  title: 'AI Market Research with Real Consumers | Bounce Insights',
+  description:
+    'AI market research that answers from your own research with traceable citations, then runs custom studies with real consumers in days, managed by a dedicated research team.',
+  jsonLd: [breadcrumbLd([{ name: 'AI market research', path: '/ai-market-research' }]), faqLd(faqs)],
+};
+---
+<NewLayout seo={seo}>
+  <PageHero
+    eyebrow="AI market research"
+    title="{accent} with real consumers behind it"
+    accent="AI market research"
+    seed={29}
+    lead="Bounce’s AI answers from the research you already own, with traceable citations. When the answer isn’t there, it finds the gap and runs a custom study with real consumers in days, managed by a team of dedicated researchers."
+    secondary={{ label: 'How it works', href: '#how-it-works' }}
+    mark="spark"
+    size="md"
+  />
+
+  <section class="n-section n-section--soft" aria-labelledby="ai-why-title">
+    <div class="n-container ai-why">
+      <div class="n-section-head ai-why__head">
+        <p class="n-eyebrow">Built for research</p>
+        <h2 class="n-h2" id="ai-why-title">AI you can trace, and people you can call</h2>
+        <p class="n-lead n-muted">General AI assistants are quick, but they have no research context, so answers can be inaccurate or irrelevant. Bounce’s AI is built for market research.</p>
+        <a class="n-link" href={newHref(`/compare/${ai.slug}`)}>Bounce vs AI assistants <Icon name="arrow-right" size={16} /></a>
+      </div>
+      <ul class="ai-points" role="list">
+        {ai.points.map((p) => (
+          <li class="ai-point">
+            <MarkTile mark={p.mark} size="card" class="ai-point__tile" />
+            <div>
+              <h3 class="ai-point__title">{p.title}</h3>
+              <p class="ai-point__text">{p.text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <HowItWorksWheel
+    title="AI for what you know, real consumers for what you don’t"
+    lead="Start with the research you already have. If it doesn’t hold the answer, launch a custom study with your research lead, and every new study makes the next answer better."
+  />
+
+  {testimonial && <QuoteCard testimonial={testimonial} caseStudy={caseStudy} />}
+
+  {uses.length > 0 && (
+    <section class="n-section n-section--soft" aria-labelledby="ai-uses-title">
+      <div class="n-container">
+        <div class="n-section-head">
+          <p class="n-eyebrow">Put it to work</p>
+          <h2 class="n-h2" id="ai-uses-title">Testing and tracking with Bounce</h2>
+        </div>
+        <ul class="n-cards n-cards--3" role="list">
+          {uses.map(({ s, d }) => (
+            <li><TopicCard href={newHref(`/insight/${s.slug}`)} mark={markForInsight(s.slug)} title={s.accent} text={d!.shortDescription} /></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <FaqSection items={faqs} title="AI market research, answered" />
+
+  <TeamSpiralCta />
+</NewLayout>
+
+<style>
+  .ai-why {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: clamp(1.5rem, 1rem + 3vw, 4rem);
+    align-items: start;
+  }
+  .ai-why__head {
+    display: grid;
+    justify-items: start;
+    gap: 1rem;
+    margin-bottom: 0;
+  }
+  .ai-points {
+    display: grid;
+    gap: 1.75rem;
+  }
+  .ai-point {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    gap: 1.25rem;
+    align-items: start;
+  }
+  .ai-point :global(.ai-point__tile) {
+    aspect-ratio: 1;
+    border-radius: var(--r-lg);
+    background: #fff;
+  }
+  .ai-point__title {
+    margin-bottom: 0.375rem;
+    font-size: var(--fs-h4);
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+  }
+  .ai-point__text {
+    color: var(--ink-2);
+    line-height: 1.55;
+  }
+  @media (max-width: 991px) {
+    .ai-why {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 479px) {
+    .ai-point {
+      grid-template-columns: 4rem minmax(0, 1fr);
+      gap: 1rem;
+    }
+  }
+</style>

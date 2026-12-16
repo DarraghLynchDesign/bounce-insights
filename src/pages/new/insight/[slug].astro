@@ -7,11 +7,13 @@ import QuoteCard from '../../../components/new/page/QuoteCard.astro';
 import TopicCard from '../../../components/new/page/TopicCard.astro';
 import { ctaText } from '../../../lib/cta';
 import TeamSpiralCta from '../../../components/new/shared/TeamSpiralCta.astro';
+import FaqSection from '../../../components/new/page/FaqSection.astro';
 import { getInsights, getBusinessAreas, getTestimonialById } from '../../../lib/hub';
 import { markForInsight } from '../../../lib/brand-marks';
 import { accentLast } from '../../../lib/hub-items';
 import { newHref } from '../../../lib/design';
-import { breadcrumbLd } from '../../../lib/seo';
+import { breadcrumbLd, faqLd } from '../../../lib/seo';
+import { solutionFor } from '../../../lib/solutions';
 
 export async function getStaticPaths() {
   const insights = await getInsights();
@@ -24,13 +26,16 @@ const testimonial = await getTestimonialById(d.relatedTestimonial);
 const related = all.filter((o) => o.slug !== d.slug && o.businessAreas.some((a) => d.businessAreas.includes(a)));
 const forAreas = areas.filter((a) => d.businessAreas.includes(a.slug));
 
+// Testing and tracking pages get a heading and title built on the term buyers search for (lib/solutions.ts)
+const sol = solutionFor(d.slug);
+const crumbs = breadcrumbLd([{ name: 'Business Questions', path: '/business-questions' }, { name: d.name, path: `/insight/${d.slug}` }]);
 const seo = {
-  title: `${d.h1}`,
-  description: `${d.shortDescription} Let Bounce help your team with ${d.name}`,
+  title: sol?.seoTitle ?? d.h1,
+  description: sol?.seoDescription ?? `${d.shortDescription} Let Bounce help your team with ${d.name}`,
   ogImage: d.headerImage?.url,
-  jsonLd: breadcrumbLd([{ name: 'Business Questions', path: '/business-questions' }, { name: d.name, path: `/insight/${d.slug}` }]),
+  jsonLd: sol ? [crumbs, faqLd(sol.faqs)] : crumbs,
 };
-const { title, accent } = accentLast(d.h1);
+const { title, accent } = sol ? { title: sol.title, accent: sol.accent } : accentLast(d.h1);
 ---
 <NewLayout seo={seo}>
   <PageHero
@@ -75,7 +80,6 @@ const { title, accent } = accentLast(d.h1);
     eyebrow="How it works"
     title={`How Bounce runs ${d.name.toLowerCase()} for you`}
     html={d.explainerHtml}
-    talkHref="#contact-form"
   />
 
   {testimonial && <QuoteCard testimonial={testimonial} caseStudy={d.relatedCaseStudy} />}
@@ -97,6 +101,8 @@ const { title, accent } = accentLast(d.h1);
       </div>
     </section>
   )}
+
+  {sol && <FaqSection items={sol.faqs} title={`${sol.accent}, answered`} />}
 
   <TeamSpiralCta text={ctaText(d.cta)} />
 </NewLayout>

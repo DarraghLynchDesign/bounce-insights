@@ -8,6 +8,17 @@ import StepUI from './StepUI.astro';
 import AvatarPill from '../ui/AvatarPill.astro';
 import Highlight from '../ui/Highlight.astro';
 
+interface Props {
+  eyebrow?: string;
+  title?: string;
+  lead?: string;
+}
+const {
+  eyebrow = 'How it works',
+  title = 'Bounce is designed to keep momentum moving',
+  lead = "Instantly see if your existing data has the insight you need. If it doesn't and you need to fill the gaps, launch a custom study with your research lead. For needs big or small, Bounce\u00a0it.",
+} = Astro.props;
+
 const steps = [
   {
     title: 'Find out what you already know',
@@ -35,12 +46,9 @@ const pad = (n: number) => String(n).padStart(2, '0');
 <section class="hw n-section" id="how-it-works" aria-labelledby="hw-title" data-hw>
   <div class="n-container">
     <div class="n-section-head n-section-head--center hw__head">
-      <p class="n-eyebrow">How it works</p>
-      <h2 class="n-h2" id="hw-title">Bounce is designed to keep momentum moving</h2>
-      <p class="n-lead n-muted">
-        Instantly see if your existing data has the insight you need. If it doesn't and you need to fill the gaps,
-        launch a custom study with your research lead. For needs big or small, Bounce&nbsp;it.
-      </p>
+      <p class="n-eyebrow">{eyebrow}</p>
+      <h2 class="n-h2" id="hw-title">{title}</h2>
+      <p class="n-lead n-muted">{lead}</p>
     </div>
   </div>
 
