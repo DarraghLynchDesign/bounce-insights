@@ -6,6 +6,9 @@
 export const redirects = {
   // Observed on the live site
   '/case-studies': { status: 301, destination: '/clients' },
+  // The Google Business Profile "Book" button links here (Search Console shows ~10.5k impressions of
+  // /book-a-call/?rwg_token=…), so it must keep landing on the contact page after cutover.
+  '/book-a-call': { status: 301, destination: '/contact' },
 
   // Legacy CMS case studies -> unified /case-studies/[slug] format
   '/client/on-a-quest-for-consumer-centricity-with-pernod-ricard': { status: 301, destination: '/case-studies/pernod-ricard' },
