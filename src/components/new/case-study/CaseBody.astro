@@ -2,12 +2,13 @@
 // New case study body, laid out like the live case studies: one centred reading column, with the
 // "panel" sections on soft rounded panels and the "grid" sections on white over a faint grid, joined by
 // a thin pink line. Section names are small pink labels; quotes are pink cards that step out a little
-// wider than the text, as do pictures and the LinkedIn embed. No sidebar. The blocks are the same as
-// the current template (types.ts CsBlock), except the closing CTA block: the page ends on the homepage's
-// spiral CTA instead (TeamSpiralCta, in the page template).
+// wider than the text, as do pictures and the LinkedIn embed. Highlighted phrases get the hand-drawn
+// highlighter. No sidebar. The blocks are the same as the current template (types.ts CsBlock), except
+// the closing CTA block: the page ends on the homepage's spiral CTA instead (TeamSpiralCta).
 import type { CaseStudy, CsBlock } from '../../../lib/types';
 import { srcset } from '../../../lib/images';
 import { html as toHtml } from '../../../lib/cms';
+import { markHighlights } from '../../../lib/highlight';
 import Grid from '../ui/Grid.astro';
 import Icon from '../ui/Icon.astro';
 
@@ -17,6 +18,9 @@ const { study } = Astro.props;
 const pad = (n: string | number) => String(n).padStart(2, '0');
 const cleanAttribution = (s: string) => s.replace(/\s*(said|shared)?\s*:\s*$/i, '').trim();
 type Block = CsBlock;
+// Phrases the content picks out (quotes and text) get the hand-drawn highlighter, each with its own wobble.
+let seed = 20;
+const hl = (html: string) => markHighlights(html, () => seed++);
 // Leave out the CTA block, and any section that was only that
 const sections = study.sections
   .map((section) => ({ ...section, blocks: section.blocks.filter((b) => b._type !== 'csCta') }))
@@ -34,7 +38,7 @@ const sections = study.sections
               b._type === 'csLabel' ? (
                 <h2 class:list={['cb__label', b.spaced && 'is-spaced']}>{b.text}</h2>
               ) : b._type === 'csText' ? (
-                <div class="cb__prose" set:html={toHtml(b)} />
+                <div class="cb__prose" set:html={hl(toHtml(b))} />
               ) : b._type === 'csStoryHeading' ? (
                 <h3 class="cb__story"><span>{pad(b.number)}</span>{b.text}</h3>
               ) : b._type === 'csChallenges' ? (
@@ -44,8 +48,8 @@ const sections = study.sections
                       <span class="cb__ch-num">{pad(i + 1)}</span>
                       <div class="cb__ch-body">
                         <h3>{it.title}</h3>
-                        {it.text && <p class="cb__ch-text" set:html={it.text} />}
-                        {it.quote && <blockquote class="cb__ch-quote"><p set:html={`“${it.quote}”`} /></blockquote>}
+                        {it.text && <p class="cb__ch-text" set:html={hl(it.text)} />}
+                        {it.quote && <blockquote class="cb__ch-quote"><p set:html={`“${hl(it.quote)}”`} /></blockquote>}
                       </div>
                     </li>
                   ))}
@@ -55,7 +59,7 @@ const sections = study.sections
                   {b.intro && <p class="cb__quote-intro">{b.intro}</p>}
                   <span class="cb__quote-mark" aria-hidden="true">“</span>
                   <blockquote>
-                    <p set:html={toHtml(b, true)} />
+                    <p set:html={hl(toHtml(b, true))} />
                   </blockquote>
                   {b.attribution && !b.intro && <figcaption>{cleanAttribution(b.attribution)}</figcaption>}
                 </figure>
@@ -185,9 +189,6 @@ const sections = study.sections
     text-decoration-color: var(--pink);
     text-underline-offset: 3px;
   }
-  .cb__prose :global(.cs-highlight) {
-    color: var(--pink-text);
-  }
   .cb__prose :global(ul),
   .cb__prose :global(ol) {
     display: grid;
@@ -305,9 +306,6 @@ const sections = study.sections
     font-weight: 500;
     line-height: 1.45;
     letter-spacing: -0.012em;
-  }
-  .cb__quote :global(.cs-highlight) {
-    color: var(--pink-text);
   }
   .cb__quote figcaption {
     margin-top: 1.25rem;

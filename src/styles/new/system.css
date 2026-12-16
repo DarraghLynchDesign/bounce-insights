@@ -178,6 +178,23 @@ ul[role='list'], ol[role='list'] { list-style: none; padding: 0; }
 .n-read > * { grid-column: text; }
 .n-read > .n-read__wide { grid-column: wide; }
 
+/* ---------------- Highlighter ---------------- */
+/* The hand-drawn pink marker behind a phrase (Highlight.astro; lib/highlight.ts draws it into --hl-ink).
+   Global so highlighted phrases in CMS content get it too. Highlighted words are always Semibold,
+   whatever the weight around them, so a highlight reads the same in a headline, a quote or body text. */
+.n-hl {
+  font-weight: 600;
+  padding: 0 0.14em;
+  margin-inline: -0.06em;
+  background: var(--hl-ink) 0 72% / 100% 86% no-repeat;
+  color: inherit;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+@media (forced-colors: active) {
+  .n-hl { outline: 1px solid Mark; }
+}
+
 /* ---------------- Eyebrows ---------------- */
 /* 1. Default: a quiet mono label in pink */
 .n-eyebrow {
