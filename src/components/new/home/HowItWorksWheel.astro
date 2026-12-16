@@ -522,7 +522,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
     root.classList.add('hw--live');
 
-    let W = 0, H = 0, cardW = 0, cardH = 0, chipW = 0, chipH = 0, centreW = 0, centreH = 0, unit = 1, trackTop = 0, navH = 0;
+    let W = 0, H = 0, cardW = 0, cardH = 0, chipW = 0, chipH = 0, centreW = 0, centreH = 0, unit = 1, navH = 0;
     const cur = { r: 0, z: 0 };
     let ballA = -90;
     let orbit = 0;
@@ -543,13 +543,18 @@ const pad = (n: number) => String(n).padStart(2, '0');
       chipH = Math.max(...chips.map((c) => c.offsetHeight));
       centreW = centre.offsetWidth;
       centreH = centre.offsetHeight;
-      unit = Math.max(420, window.innerHeight * 0.85);
+      // From the stage height (100svh), not innerHeight, so a phone's address bar showing or hiding
+      // doesn't change the track's length mid-scroll.
+      unit = Math.max(420, (H + navH) * 0.85);
       track.style.height = `${H + TOTAL * unit}px`;
-      trackTop = track.getBoundingClientRect().top + window.scrollY;
     }
 
+    // Where the track starts, read live: images, fonts or embeds above the wheel can change height after
+    // load, and a position measured once would then skip steps or reach the overview early or never.
+    const trackTop = () => track.getBoundingClientRect().top + window.scrollY;
+
     function scrollU() {
-      return (window.scrollY + navH - trackTop) / unit;
+      return (navH - track.getBoundingClientRect().top) / unit;
     }
 
     function setMode(next: 'focus' | 'overview') {
@@ -705,7 +710,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
     function goTo(where: string) {
       const u = where === 'all' ? 4.3 : Number(where) + DWELL * 0.45;
-      window.scrollTo({ top: trackTop - navH + u * unit, behavior: 'instant' as ScrollBehavior });
+      window.scrollTo({ top: trackTop() - navH + u * unit, behavior: 'instant' as ScrollBehavior });
     }
     root.querySelectorAll<HTMLElement>('[data-go]').forEach((el) =>
       el.addEventListener('click', () => {
