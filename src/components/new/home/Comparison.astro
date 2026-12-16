@@ -1,78 +1,23 @@
 ---
 // "Bounce vs the rest": a plain comparison table on a square grid, Bounce (by its logo) in the first
-// column, with what you get underneath. Claims are drawn from the current site's copy.
+// column, with what you get underneath and links to the full comparisons. Claims are drawn from the
+// current site's copy and live in lib/compare.ts, shared with the /compare pages.
 import Icon from '../ui/Icon.astro';
 import AvatarPill from '../ui/AvatarPill.astro';
 import Highlight from '../ui/Highlight.astro';
+import { COMPARE_COLS, COMPARE_ROWS, COMPARISONS, MARK_LABEL } from '../../../lib/compare';
+import { newHref } from '../../../lib/design';
 
 const LOGO = '/assets/wf/661ec0e12e8cd7d447aaad95_Bounce-Insights-Logo.svg';
 
-type Mark = 'yes' | 'part' | 'no';
-const cols = [
-  { key: 'bounce', name: 'Bounce Insights' },
-  { key: 'diy', name: 'DIY tools' },
-  { key: 'agency', name: 'Full-service agencies' },
-  { key: 'ai', name: 'AI assistants' },
-] as const;
-// Cells below are written in the order DIY, agencies, AI, Bounce; shown with Bounce first.
-const ORDER = [3, 0, 1, 2];
-const rows: { label: string; cells: [Mark, string][] }[] = [
-  {
-    label: 'Best for',
-    cells: [
-      ['part', 'Simple, standardised studies'],
-      ['part', 'Large in-depth trackers and annual studies'],
-      ['part', 'Quick answers from existing data'],
-      ['yes', 'Any business question, big or small'],
-    ],
-  },
-  {
-    label: 'Speed',
-    cells: [
-      ['part', 'Takes a lot of your own time to run'],
-      ['no', 'Slow'],
-      ['yes', 'Instant answers'],
-      ['yes', 'Instant answers, custom studies in days'],
-    ],
-  },
-  {
-    label: 'Cost',
-    cells: [
-      ['part', 'Low licence cost, high team resource'],
-      ['no', 'Expensive'],
-      ['yes', 'Low'],
-      ['yes', 'The cost of a tool'],
-    ],
-  },
-  {
-    label: 'Custom research',
-    cells: [
-      ['no', 'Struggles beyond templates'],
-      ['yes', 'Yes'],
-      ['no', 'No'],
-      ['yes', 'Designed around your question'],
-    ],
-  },
-  {
-    label: 'Research expertise',
-    cells: [
-      ['no', 'You do the research'],
-      ['yes', 'Experienced researchers'],
-      ['no', 'No research context'],
-      ['yes', 'A dedicated research team'],
-    ],
-  },
-  {
-    label: 'Uses your existing research',
-    cells: [
-      ['no', 'No'],
-      ['no', 'No core competency in technology'],
-      ['yes', 'Yes, but outputs can be inaccurate or irrelevant'],
-      ['yes', 'Yes, with traceable citations'],
-    ],
-  },
-];
-const markLabel: Record<Mark, string> = { yes: 'Yes', part: 'Partly', no: 'No' };
+interface Props {
+  /** Links to the full comparison pages under the table (off on the /compare hub, which lists them above) */
+  details?: boolean;
+}
+const { details = true } = Astro.props;
+const cols = COMPARE_COLS;
+const rows = COMPARE_ROWS;
+const markLabel = MARK_LABEL;
 const benefits = [
   'A study specifically designed to answer your business question',
   'Fast results you can walk into a meeting and defend',
@@ -110,8 +55,8 @@ const benefits = [
           {rows.map((row) => (
             <tr>
               <th scope="row" class="cmp__row">{row.label}</th>
-              {ORDER.map((o) => row.cells[o]).map(([mark, text], i) => (
-                <td class:list={['cmp__cell', `cmp__col--${cols[i].key}`]} data-col={cols[i].key}>
+              {cols.map((c) => [c.key, ...row[c.key]] as const).map(([key, mark, text]) => (
+                <td class:list={['cmp__cell', `cmp__col--${key}`]} data-col={key}>
                   <span class="cmp__in">
                     <span class:list={['cmp__mark', `cmp__mark--${mark}`]}>
                       {mark === 'yes' && <Icon name="check" size={14} stroke={2} />}
@@ -136,6 +81,17 @@ const benefits = [
         ))}
       </ul>
     </div>
+
+    {details && (
+    <nav class="cmp__more" aria-label="Full comparisons">
+      <span class="cmp__more-title">Compare in detail</span>
+      <ul role="list">
+        {COMPARISONS.map((c) => (
+          <li><a class="n-link" href={newHref(`/compare/${c.slug}`)}>Bounce vs {c.inline} <Icon name="arrow-right" size={14} /></a></li>
+        ))}
+      </ul>
+    </nav>
+    )}
   </div>
 </section>
 
@@ -258,6 +214,25 @@ const benefits = [
     color: var(--pink);
   }
 
+  .cmp__more {
+    display: grid;
+    grid-template-columns: 13rem 1fr;
+    align-items: baseline;
+    gap: 0.75rem 1.25rem;
+    margin-top: 1.5rem;
+    padding-inline: 1.25rem;
+    font-size: var(--fs-sm);
+  }
+  .cmp__more-title {
+    color: var(--ink-3);
+  }
+  .cmp__more ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+    margin: 0;
+  }
+
   /* Phones: compare Bounce with one alternative at a time */
   @media (max-width: 767px) {
     :global(.js) .cmp__tabs {
@@ -335,6 +310,13 @@ const benefits = [
     }
     .cmp__get-list {
       grid-template-columns: 1fr;
+    }
+    .cmp__more {
+      grid-template-columns: 1fr;
+      padding-inline: 0;
+    }
+    .cmp__more ul {
+      display: grid;
     }
   }
 </style>

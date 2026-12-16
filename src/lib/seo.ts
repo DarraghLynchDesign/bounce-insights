@@ -33,3 +33,16 @@ export function breadcrumbLd(items: { name: string; path: string }[]) {
     itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name, item: absolute(it.path) })),
   };
 }
+
+/** FAQPage structured data from question and HTML-answer pairs (tags stripped for the answer text). */
+export function faqLd(items: { q: string; a: string }[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: items.map((it) => ({
+      '@type': 'Question',
+      name: it.q,
+      acceptedAnswer: { '@type': 'Answer', text: it.a.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim() },
+    })),
+  };
+}

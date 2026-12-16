@@ -1,0 +1,234 @@
+---
+// Bounce vs one alternative (agencies, DIY survey tools, AI assistants): a new page type proposed in the
+// redesign. Search Console shows buyers already finding Bounce for "self-serve alternative to a market
+// research agency" and "is self-serve market research software mature enough to replace agencies
+// entirely?" (both on page one, Aug 2025 – Dec 2026) with no page written to answer them. Content: lib/compare.ts.
+import NewLayout from '../../../layouts/NewLayout.astro';
+import PageHero from '../../../components/new/page/PageHero.astro';
+import MarkTile from '../../../components/new/page/MarkTile.astro';
+import QuoteCard from '../../../components/new/page/QuoteCard.astro';
+import TopicCard from '../../../components/new/page/TopicCard.astro';
+import Faq from '../../../components/new/page/Faq.astro';
+import TalkCard from '../../../components/new/page/TalkCard.astro';
+import VsTable from '../../../components/new/compare/VsTable.astro';
+import Icon from '../../../components/new/ui/Icon.astro';
+import TeamSpiralCta from '../../../components/new/shared/TeamSpiralCta.astro';
+import { COMPARISONS, type Comparison } from '../../../lib/compare';
+import { getCaseStudies, getTestimonialById } from '../../../lib/cms';
+import { newHref } from '../../../lib/design';
+import { breadcrumbLd, faqLd } from '../../../lib/seo';
+
+export function getStaticPaths() {
+  return COMPARISONS.map((c) => ({ params: { slug: c.slug }, props: { c } }));
+}
+
+const { c } = Astro.props as { c: Comparison };
+const [testimonial, studies] = await Promise.all([getTestimonialById(c.testimonialId), getCaseStudies()]);
+const caseStudy = studies.some((s) => s.slug === c.caseStudy) ? c.caseStudy : null;
+const others = COMPARISONS.filter((o) => o.slug !== c.slug);
+
+const seo = {
+  title: c.seoTitle,
+  description: c.seoDescription,
+  jsonLd: [
+    breadcrumbLd([
+      { name: 'Compare', path: '/compare' },
+      { name: `Bounce vs ${c.name}`, path: `/compare/${c.slug}` },
+    ]),
+    faqLd(c.faqs),
+  ],
+};
+---
+<NewLayout seo={seo}>
+  <PageHero
+    eyebrow={`Bounce vs ${c.inline}`}
+    title={c.title}
+    accent={c.accent}
+    seed={c.slug.length + 7}
+    lead={c.lead}
+    secondary={{ label: 'See the comparison', href: '#side-by-side' }}
+    mark={c.mark}
+    size="md"
+  />
+
+  <section id="side-by-side" class="n-section" aria-labelledby="cv-table-title">
+    <div class="n-container">
+      <div class="n-section-head">
+        <p class="n-eyebrow">Side by side</p>
+        <h2 class="n-h2" id="cv-table-title">Bounce vs {c.inline}</h2>
+      </div>
+      <VsTable alt={c.key} name={c.name} inline={c.inline} />
+    </div>
+  </section>
+
+  <section class="n-section n-section--soft" aria-labelledby="cv-fit-title">
+    <div class="n-container">
+      <div class="n-section-head">
+        <p class="n-eyebrow">Where each fits</p>
+        <h2 class="n-h2" id="cv-fit-title">When {c.inSentence} is enough, and when it isn’t</h2>
+      </div>
+      <div class="cv-fit">
+        <div class="cv-fit__alt">
+          <div class="cv-fit__row">
+            <span class="cv-fit__icon cv-fit__icon--yes"><Icon name="check" size={16} stroke={2} /></span>
+            <p><span class="cv-fit__label">Works well</span>{c.goodFor}</p>
+          </div>
+          <div class="cv-fit__row">
+            <span class="cv-fit__icon"><Icon name="x" size={15} stroke={1.75} /></span>
+            <p><span class="cv-fit__label">Falls short</span>{c.fallsShort}</p>
+          </div>
+        </div>
+        <ul class="cv-points" role="list">
+          {c.points.map((p, i) => (
+            <li class="cv-point">
+              <MarkTile mark={p.mark} size="card" class="cv-point__tile" />
+              <div>
+                <h3 class="cv-point__title">{p.title}</h3>
+                <p class="cv-point__text">{p.text}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  {testimonial && <QuoteCard testimonial={testimonial} caseStudy={caseStudy} />}
+
+  <section class="n-section" aria-labelledby="cv-faq-title">
+    <div class="n-container cv-faq">
+      <div class="cv-faq__aside">
+        <p class="n-eyebrow">FAQs</p>
+        <h2 class="n-h2" id="cv-faq-title">Questions we hear</h2>
+        <TalkCard />
+      </div>
+      <Faq items={c.faqs} />
+    </div>
+  </section>
+
+  <section class="n-section n-section--soft" aria-labelledby="cv-more-title">
+    <div class="n-container">
+      <div class="n-section-head">
+        <p class="n-eyebrow">Compare</p>
+        <h2 class="n-h2" id="cv-more-title">More comparisons</h2>
+      </div>
+      <ul class="n-cards n-cards--3" role="list">
+        {others.map((o) => (
+          <li><TopicCard href={newHref(`/compare/${o.slug}`)} mark={o.mark} title={`Bounce vs ${o.inline}`} text={o.summary} /></li>
+        ))}
+        <li><TopicCard href={newHref('/compare')} mark="compare" title="All three side by side" text="Bounce against DIY tools, agencies and AI assistants in one table." /></li>
+      </ul>
+    </div>
+  </section>
+
+  <TeamSpiralCta />
+</NewLayout>
+
+<style>
+  .cv-fit {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: clamp(1.5rem, 1rem + 3vw, 4rem);
+    align-items: start;
+  }
+  .cv-fit__alt {
+    display: grid;
+    gap: 1.25rem;
+    padding: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+    border: 1px solid var(--line);
+    border-radius: var(--r-xl);
+    background: #fff;
+  }
+  .cv-fit__row {
+    display: flex;
+    gap: 0.875rem;
+  }
+  .cv-fit__row + .cv-fit__row {
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+  }
+  .cv-fit__icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--bg-muted);
+    color: var(--ink-3);
+  }
+  .cv-fit__icon--yes {
+    color: var(--ink);
+  }
+  .cv-fit__row p {
+    color: var(--ink-2);
+    line-height: 1.5;
+  }
+  .cv-fit__label {
+    display: block;
+    margin-bottom: 0.25rem;
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .cv-points {
+    display: grid;
+    gap: 1.75rem;
+  }
+  .cv-point {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    gap: 1.25rem;
+    align-items: start;
+  }
+  .cv-point :global(.cv-point__tile) {
+    aspect-ratio: 1;
+    border-radius: var(--r-lg);
+    background: #fff;
+  }
+  .cv-point__title {
+    margin-bottom: 0.375rem;
+    font-size: var(--fs-h4);
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+  }
+  .cv-point__text {
+    color: var(--ink-2);
+    line-height: 1.55;
+  }
+
+  .cv-faq {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    align-items: start;
+    gap: clamp(2.5rem, 1rem + 5vw, 6rem);
+  }
+  .cv-faq__aside {
+    display: grid;
+    justify-items: start;
+    gap: 1.25rem;
+  }
+  .cv-faq__aside :global(.tk) {
+    margin-top: 1rem;
+  }
+  @media (min-width: 992px) {
+    .cv-faq__aside {
+      position: sticky;
+      top: calc(var(--nav-h, 4.5rem) + 2rem);
+    }
+  }
+
+  @media (max-width: 991px) {
+    .cv-fit,
+    .cv-faq {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 479px) {
+    .cv-point {
+      grid-template-columns: 4rem minmax(0, 1fr);
+      gap: 1rem;
+    }
+  }
+</style>

@@ -22,6 +22,8 @@ const NEW_DESIGN_PAGES: RegExp[] = [
   /^\/guides(\/[^/]+)?$/,
   /^\/legal\/[^/]+$/,
   /^\/app-support$/,
+  // New page type in the redesign, with no current-design version yet
+  /^\/compare(\/[^/]+)?$/,
 ];
 
 export const switcherEnabled = import.meta.env.PUBLIC_DESIGN_SWITCHER !== 'false';

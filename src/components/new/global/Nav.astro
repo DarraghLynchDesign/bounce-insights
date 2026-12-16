@@ -22,6 +22,7 @@ const resources = [
   { href: '/clients#stories', label: 'Case studies', desc: 'How leading brands make decisions with Bounce', mark: 'quote' },
   { href: '/blog', label: 'Blog', desc: 'News, events and thinking from the Bounce team', mark: 'thought' },
   { href: '/guides', label: 'Guides', desc: 'Practical how-tos for better surveys and research', mark: 'survey' },
+  { href: '/compare', label: 'Compare', desc: 'Bounce vs agencies, DIY survey tools and AI assistants', mark: 'compare' },
 ] as const;
 
 const path = toCurrentPath(Astro.url.pathname);
@@ -31,7 +32,7 @@ const links = [
 ];
 const isCurrent = (href: string) => path === href || path.startsWith(href + '/');
 const inBusinessQuestions = ['/business-questions', '/business-question', '/insight', '/insights'].some(isCurrent);
-const inResources = ['/blog', '/guides', '/case-studies'].some(isCurrent);
+const inResources = ['/blog', '/guides', '/case-studies', '/compare'].some(isCurrent);
 ---
 <header class="nn" data-nn>
   <div class="nn__bar n-container">

@@ -1,0 +1,136 @@
+---
+// Bounce against one alternative, row by row: the homepage comparison table cut down to two columns,
+// so it reads on a phone without tabs. Data from lib/compare.ts.
+import Icon from '../ui/Icon.astro';
+import { COMPARE_ROWS, MARK_LABEL, type AltKey, type ColKey } from '../../../lib/compare';
+
+interface Props {
+  alt: AltKey;
+  name: string;
+  inline: string;
+}
+const { alt, name, inline } = Astro.props;
+const LOGO = '/assets/wf/661ec0e12e8cd7d447aaad95_Bounce-Insights-Logo.svg';
+const cols: ColKey[] = ['bounce', alt];
+---
+<div class="vs">
+  <table class="vs__table">
+    <caption class="visually-hidden">Bounce Insights compared with {inline}</caption>
+    <thead>
+      <tr>
+        <td class="vs__corner"></td>
+        <th scope="col" class="vs__col vs__col--bounce"><img class="vs__logo" src={LOGO} alt="Bounce Insights" width="98" height="32" /></th>
+        <th scope="col" class="vs__col">{name}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {COMPARE_ROWS.map((row) => (
+        <tr>
+          <th scope="row" class="vs__row">{row.label}</th>
+          {cols.map((key) => {
+            const [mark, text] = row[key];
+            return (
+              <td class:list={['vs__cell', key === 'bounce' && 'vs__col--bounce']}>
+                <span class="vs__in">
+                  <span class:list={['vs__mark', `vs__mark--${mark}`]}>
+                    {mark === 'yes' && <Icon name="check" size={14} stroke={2} />}
+                    {mark === 'no' && <Icon name="x" size={13} stroke={1.75} />}
+                    <span class="visually-hidden">{MARK_LABEL[mark]}: </span>
+                  </span>
+                  <span>{text}</span>
+                </span>
+              </td>
+            );
+          })}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .vs__table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: var(--fs-sm);
+  }
+  .vs__corner {
+    width: 30%;
+  }
+  .vs__table th,
+  .vs__table td {
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+    line-height: 1.45;
+  }
+  .vs__table .vs__corner {
+    border-top-color: transparent;
+    border-left-color: transparent;
+  }
+  .vs__table thead th {
+    height: 4.5rem;
+    color: var(--ink-3);
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    font-weight: 400;
+    vertical-align: middle;
+  }
+  .vs__row {
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .vs__cell {
+    color: var(--ink-3);
+  }
+  .vs__table .vs__col--bounce {
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .vs__in {
+    display: flex;
+    gap: 0.5rem;
+  }
+  .vs__mark {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    width: 0.875rem;
+    height: 1.45em;
+  }
+  .vs__mark--yes {
+    color: var(--ink);
+  }
+  .vs__col--bounce .vs__mark--yes {
+    color: var(--pink);
+  }
+  .vs__mark--part::before {
+    content: '';
+    width: 0.625rem;
+    height: 1.5px;
+    border-radius: 1px;
+    background: var(--ink-4);
+  }
+  .vs__mark--no {
+    color: var(--ink-4);
+  }
+  .vs__logo {
+    display: block;
+    width: auto;
+    height: 1.625rem;
+  }
+  @media (max-width: 767px) {
+    .vs__table {
+      font-size: 0.8125rem;
+    }
+    .vs__table th,
+    .vs__table td {
+      padding: 0.875rem 0.75rem;
+    }
+    .vs__logo {
+      height: 1.375rem;
+    }
+  }
+</style>

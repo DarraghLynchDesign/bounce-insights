@@ -1,0 +1,45 @@
+---
+// The /compare hub, a new page type proposed in the redesign: the homepage comparison table with a page
+// of its own for each alternative (see compare/[slug].astro and lib/compare.ts).
+import NewLayout from '../../../layouts/NewLayout.astro';
+import PageHero from '../../../components/new/page/PageHero.astro';
+import TopicCard from '../../../components/new/page/TopicCard.astro';
+import Comparison from '../../../components/new/home/Comparison.astro';
+import TeamSpiralCta from '../../../components/new/shared/TeamSpiralCta.astro';
+import { COMPARISONS } from '../../../lib/compare';
+import { newHref } from '../../../lib/design';
+import { breadcrumbLd } from '../../../lib/seo';
+
+const seo = {
+  title: 'Compare Bounce Insights',
+  description:
+    'How Bounce compares with DIY survey tools, full-service research agencies and AI assistants: the speed and cost of a tool with the expertise of a research team.',
+  jsonLd: breadcrumbLd([{ name: 'Compare', path: '/compare' }]),
+};
+---
+<NewLayout seo={seo}>
+  <PageHero
+    eyebrow="Compare"
+    title="How Bounce {accent}"
+    accent="compares"
+    seed={23}
+    lead="Most insight teams use a DIY survey tool, an agency or an AI assistant, often all three. Here’s where each one fits, and where Bounce does the job better."
+    secondary={{ label: 'See the table', href: '#cmp-title' }}
+    mark="compare"
+    size="md"
+  />
+
+  <section class="n-section n-section--soft" aria-label="Comparisons">
+    <div class="n-container">
+      <ul class="n-cards n-cards--3" role="list">
+        {COMPARISONS.map((c) => (
+          <li><TopicCard href={newHref(`/compare/${c.slug}`)} mark={c.mark} label="Compare" title={`Bounce vs ${c.inline}`} text={c.summary} /></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <Comparison details={false} />
+
+  <TeamSpiralCta />
+</NewLayout>
