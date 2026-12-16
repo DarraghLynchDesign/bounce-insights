@@ -1,7 +1,7 @@
 ---
 // "Bounce vs the rest": a plain comparison table on a square grid, Bounce (by its logo) in the first
 // column, with what you get underneath. Claims are drawn from the current site's copy.
-import Icon from '../ui/Icon.astro';
+import PencilMark from '../ui/PencilMark.astro';
 import AvatarPill from '../ui/AvatarPill.astro';
 import Highlight from '../ui/Highlight.astro';
 
@@ -73,6 +73,7 @@ const rows: { label: string; cells: [Mark, string][] }[] = [
   },
 ];
 const markLabel: Record<Mark, string> = { yes: 'Yes', part: 'Partly', no: 'No' };
+const markKind = { yes: 'tick', part: 'dash', no: 'cross' } as const;
 const benefits = [
   'A study specifically designed to answer your business question',
   'Fast results you can walk into a meeting and defend',
@@ -107,15 +108,14 @@ const benefits = [
           </tr>
         </thead>
         <tbody>
-          {rows.map((row) => (
+          {rows.map((row, r) => (
             <tr>
               <th scope="row" class="cmp__row">{row.label}</th>
               {ORDER.map((o) => row.cells[o]).map(([mark, text], i) => (
                 <td class:list={['cmp__cell', `cmp__col--${cols[i].key}`]} data-col={cols[i].key}>
                   <span class="cmp__in">
                     <span class:list={['cmp__mark', `cmp__mark--${mark}`]}>
-                      {mark === 'yes' && <Icon name="check" size={14} stroke={2} />}
-                      {mark === 'no' && <Icon name="x" size={13} stroke={1.75} />}
+                      <PencilMark kind={markKind[mark]} seed={r * 4 + i + 1} />
                       <span class="visually-hidden">{markLabel[mark]}: </span>
                     </span>
                     <span class="cmp__text">{text}</span>
@@ -131,8 +131,8 @@ const benefits = [
     <div class="cmp__get">
       <p class="cmp__get-title"><Highlight seed={9}>With Bounce</Highlight>, you get:</p>
       <ul class="cmp__get-list" role="list">
-        {benefits.map((b) => (
-          <li><span class="cmp__mark cmp__mark--yes"><Icon name="check" size={14} stroke={2} /></span>{b}</li>
+        {benefits.map((b, i) => (
+          <li><span class="cmp__mark cmp__mark--yes"><PencilMark kind="tick" seed={40 + i} /></span>{b}</li>
         ))}
       </ul>
     </div>
@@ -192,23 +192,19 @@ const benefits = [
     display: flex;
     gap: 0.5rem;
   }
+  /* Pencil marks: a graphite tick, a grey dash or cross; pink in the Bounce column */
   .cmp__mark {
     display: inline-grid;
     flex: none;
     place-items: center;
-    width: 0.875rem;
+    width: 1.375rem;
     height: 1.45em;
+    margin-left: -0.1875rem;
   }
   .cmp__mark--yes {
-    color: var(--ink);
+    color: var(--ink-2);
   }
-  .cmp__mark--part::before {
-    content: '';
-    width: 0.625rem;
-    height: 1.5px;
-    border-radius: 1px;
-    background: var(--ink-4);
-  }
+  .cmp__mark--part,
   .cmp__mark--no {
     color: var(--ink-4);
   }
@@ -222,8 +218,8 @@ const benefits = [
   .cmp__table .cmp__col--bounce {
     color: var(--ink);
   }
-  .cmp__col--bounce .cmp__mark--yes {
-    color: var(--pink-text);
+  .cmp__col--bounce .cmp__mark {
+    color: var(--pink);
   }
   .cmp__col--bounce .cmp__text {
     font-weight: 500;
@@ -255,7 +251,7 @@ const benefits = [
     line-height: 1.45;
   }
   .cmp__get-list .cmp__mark--yes {
-    color: var(--pink-text);
+    color: var(--pink);
   }
 
   /* Phones: compare Bounce with one alternative at a time */

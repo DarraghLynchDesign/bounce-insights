@@ -1,0 +1,63 @@
+---
+// A small pencil-drawn tick, dash or cross, for comparison tables and checklists. Drawn at build time
+// with Rough.js, like the brand marks (BrandMark.astro): two quick, slightly offset passes of a soft
+// pencil with a little graphite grain, so it reads as drawn by hand. No JavaScript ships.
+//
+// It takes its colour from the text (currentColor), so CSS decides ink, grey or pink. Give each mark
+// on a page its own seed, so a column of ticks doesn't look stamped.
+import rough from 'roughjs';
+import { uid } from '../../../lib/uid';
+
+interface Props {
+  kind: 'tick' | 'dash' | 'cross';
+  seed?: number;
+  class?: string;
+}
+const { kind, seed = 1, class: className } = Astro.props;
+
+const gen = rough.generator();
+let s = seed * 37 + 11;
+const opts = (o: Parameters<typeof gen.path>[1] = {}) => ({
+  seed: s++,
+  roughness: 1.15,
+  bowing: 1.6,
+  maxRandomnessOffset: 2.4,
+  stroke: '#000',
+  strokeWidth: 1,
+  ...o,
+});
+
+// A 48 x 48 box. The randomness is in box units, so a roomy box keeps the wobble small next to the mark.
+const drawn =
+  kind === 'tick'
+    ? [gen.path('M6 25Q11 28 17.5 38Q25 20 43 6', opts({ roughness: 1 }))]
+    : kind === 'dash'
+      ? [gen.path('M8 25Q22 22.5 40 23.5', opts())]
+      : [gen.line(11, 11, 37, 38, opts()), gen.line(38, 10, 12, 37, opts())];
+const paths = drawn.flatMap((d) => gen.toPaths(d)).filter((p) => p.stroke !== 'none');
+const fid = uid('pm');
+---
+<svg class:list={['n-pencil', `n-pencil--${kind}`, className]} viewBox="0 0 48 48" fill="none" aria-hidden="true">
+  <defs>
+    <filter id={fid} x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed={seed} result="tooth" />
+      <feColorMatrix in="tooth" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.2 1.55" result="grain" />
+      <feComposite in="SourceGraphic" in2="grain" operator="in" />
+    </filter>
+  </defs>
+  <g filter={`url(#${fid})`} stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    {paths.map((p, i) => (
+      <path d={p.d} stroke-width={i % 2 ? 1.2 : 1.7} stroke-opacity={i % 2 ? 0.6 : 0.95} vector-effect="non-scaling-stroke" />
+    ))}
+  </g>
+</svg>
+
+<style>
+  .n-pencil {
+    display: block;
+    flex: none;
+    width: 1.375rem;
+    height: 1.375rem;
+    overflow: visible;
+  }
+</style>
