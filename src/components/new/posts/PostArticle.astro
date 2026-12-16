@@ -1,7 +1,7 @@
 ---
-// A blog post or guide in the new design. The header: a mono meta line (category, date,
-// read time), the title, summary, byline and share links. The body: a sticky aside ("On this page" when
-// the post has sections, and the talk-to-us card) beside the main image and the rich text in .n-prose.
+// A blog post or guide in the new design, laid out like the case studies: one centred reading column
+// (.n-read) with the main image and pictures stepping out a little wider. The header, in the same column:
+// a mono meta line (category, date, read time), the title, summary, byline and share links. No sidebar.
 import type { Post } from '../../../lib/types';
 import { srcset } from '../../../lib/images';
 import { richText } from '../../../lib/cms';
@@ -12,7 +12,6 @@ import { SITE } from '../../../lib/site';
 import { newHref } from '../../../lib/design';
 import Grid from '../ui/Grid.astro';
 import Icon from '../ui/Icon.astro';
-import TalkCard from '../page/TalkCard.astro';
 import { shortDate, readTime, stripLeadingTitle, cleanBody, outline } from './post-utils';
 
 interface Props {
@@ -43,50 +42,52 @@ const updated = post.updatedAt && shortDate(post.updatedAt) !== shortDate(post.p
 ---
 <section class="pa-head n-has-grid">
   <Grid variant="top" soft interactive />
-  <div class="n-container pa-head__inner">
-    <p class="pa-head__meta">
-      {post.category && <span class="pa-head__cat">{post.category.name}</span>}
-      <time datetime={post.publishedAt}>{shortDate(post.publishedAt)}</time>
-      <span>{minutes} min read</span>
-    </p>
-    <h1 class="pa-head__title">{post.title}</h1>
-    {post.summary && <p class="n-lead pa-head__summary">{post.summary}</p>}
-    <div class="pa-head__foot">
-      <div class="pa-byline">
-        <img
-          class:list={['pa-byline__img', !author && 'pa-byline__img--brand']}
-          src={avatar}
-          alt=""
-          width="44"
-          height="44"
-          decoding="async"
-        />
-        <div>
-          <p class="pa-byline__name">{author?.name ?? SITE.name}</p>
-          {(author?.role || updated) && <p class="pa-byline__sub">{author?.role ?? `Updated ${updated}`}</p>}
+  <div class="n-container">
+    <div class="n-read pa-head__inner">
+      <p class="pa-head__meta">
+        {post.category && <span class="pa-head__cat">{post.category.name}</span>}
+        <time datetime={post.publishedAt}>{shortDate(post.publishedAt)}</time>
+        <span>{minutes} min read</span>
+      </p>
+      <h1 class="pa-head__title">{post.title}</h1>
+      {post.summary && <p class="n-lead pa-head__summary">{post.summary}</p>}
+      <div class="pa-head__foot">
+        <div class="pa-byline">
+          <img
+            class:list={['pa-byline__img', !author && 'pa-byline__img--brand']}
+            src={avatar}
+            alt=""
+            width="44"
+            height="44"
+            decoding="async"
+          />
+          <div>
+            <p class="pa-byline__name">{author?.name ?? SITE.name}</p>
+            {(author?.role || updated) && <p class="pa-byline__sub">{author?.role ?? `Updated ${updated}`}</p>}
+          </div>
         </div>
-      </div>
-      <div class="pa-share">
-        <span class="pa-share__label">Share</span>
-        <ul role="list">
-          {share.map((s) => (
-            <li>
-              <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`Share on ${s.label}`}>
-                {s.icon === 'linkedin' ? (
-                  <Icon name="linkedin" size={16} />
-                ) : s.icon === 'x' ? (
-                  <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
-                    <path fill="currentColor" d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.77L17.75 3Zm-1.08 16.2h1.7L7.4 4.73H5.58L16.67 19.2Z" />
-                  </svg>
-                ) : (
-                  <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
-                    <path fill="currentColor" d="M13.5 21v-7.5h2.53l.38-2.94H13.5V8.69c0-.85.24-1.43 1.46-1.43h1.55V4.63a20.8 20.8 0 0 0-2.27-.12c-2.25 0-3.79 1.37-3.79 3.9v2.15H7.92v2.94h2.53V21h3.05Z" />
-                  </svg>
-                )}
-              </a>
-            </li>
-          ))}
-        </ul>
+        <div class="pa-share">
+          <span class="pa-share__label">Share</span>
+          <ul role="list">
+            {share.map((s) => (
+              <li>
+                <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`Share on ${s.label}`}>
+                  {s.icon === 'linkedin' ? (
+                    <Icon name="linkedin" size={16} />
+                  ) : s.icon === 'x' ? (
+                    <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+                      <path fill="currentColor" d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.77L17.75 3Zm-1.08 16.2h1.7L7.4 4.73H5.58L16.67 19.2Z" />
+                    </svg>
+                  ) : (
+                    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                      <path fill="currentColor" d="M13.5 21v-7.5h2.53l.38-2.94H13.5V8.69c0-.85.24-1.43 1.46-1.43h1.55V4.63a20.8 20.8 0 0 0-2.27-.12c-2.25 0-3.79 1.37-3.79 3.9v2.15H7.92v2.94h2.53V21h3.05Z" />
+                    </svg>
+                  )}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </div>
   </div>
@@ -94,20 +95,20 @@ const updated = post.updatedAt && shortDate(post.updatedAt) !== shortDate(post.p
 
 <div class="pa-wrap">
   <div class="n-container pa">
-    <article class="pa__article">
+    <article class="n-read pa__article">
       {post.mainImage && (
-        <figure class="pa__image">
+        <figure class="pa__image n-read__wide">
           <img
             src={post.mainImage.url}
             srcset={srcset(post.mainImage.url)}
-            sizes="(max-width: 991px) 100vw, 704px"
+            sizes="(max-width: 991px) 100vw, 832px"
             alt={post.mainImage.alt ?? ''}
             fetchpriority="high"
             decoding="async"
           />
         </figure>
       )}
-      <div class:list={['n-prose pa__prose', topLevel > 2 && 'pa__prose--sections']} data-top={topLevel} set:html={html} />
+      <div class:list={['n-prose n-read pa__prose n-read__wide', topLevel > 2 && 'pa__prose--sections']} data-top={topLevel} set:html={html} />
       <div class="pa__end">
         <a class="pa__back" href={section.href}>
           <Icon name="arrow-right" size={14} class="pa__back-icon" />
@@ -121,25 +122,6 @@ const updated = post.updatedAt && shortDate(post.updatedAt) !== shortDate(post.p
       </div>
     </article>
 
-    <aside class="pa__aside" aria-label="On this page and next steps">
-      <div class="pa__sticky">
-        {sections.length > 1 && (
-          <nav class="pa__toc" aria-label="On this page" data-pa-toc>
-            <p class="pa__toc-title">On this page</p>
-            <ol role="list">
-              {sections.map((t) => <li><a href={`#${t.id}`}>{t.text}</a></li>)}
-            </ol>
-          </nav>
-        )}
-        <TalkCard
-          title={isGuide ? 'Need a hand with your research?' : 'Talk to our research team'}
-          text={isGuide
-            ? 'Our researchers design, field and analyse studies like this every week. Tell us your question.'
-            : "Tell us your question and we'll show you how Bounce answers it, in days."}
-          href={isGuide ? undefined : '#contact-form'}
-        />
-      </div>
-    </aside>
   </div>
 </div>
 
@@ -153,11 +135,7 @@ const updated = post.updatedAt && shortDate(post.updatedAt) !== shortDate(post.p
   }
   .pa-head__inner {
     position: relative;
-    display: grid;
     justify-items: start;
-  }
-  .pa-head__inner > :global(*) {
-    max-width: 44rem;
   }
   .pa-head__meta {
     display: flex;
@@ -177,6 +155,7 @@ const updated = post.updatedAt && shortDate(post.updatedAt) !== shortDate(post.p
     color: var(--pink-text);
   }
   .pa-head__title {
+    grid-column: text-start / wide-end;
     max-width: 22ch;
     font-size: clamp(2.125rem, 1.4rem + 2.4vw, 3.5rem);
     font-weight: 500;
@@ -263,57 +242,7 @@ const updated = post.updatedAt && shortDate(post.updatedAt) !== shortDate(post.p
     overflow-x: clip;
   }
   .pa {
-    display: grid;
-    grid-template-columns: minmax(0, 44rem) 16rem;
-    grid-template-areas: 'article aside';
-    justify-content: space-between;
-    gap: 4rem;
     padding-block: clamp(2.5rem, 1.5rem + 3vw, 4.5rem) clamp(4rem, 2.5rem + 4vw, 6.5rem);
-  }
-  .pa__sticky {
-    position: sticky;
-    top: calc(var(--nav-h) + 2rem);
-    display: grid;
-    gap: 2rem;
-  }
-  .pa__toc-title {
-    margin-bottom: 0.75rem;
-    color: var(--ink-3);
-    font-size: var(--fs-xs);
-    font-weight: 500;
-  }
-  .pa__toc ol {
-    display: grid;
-    margin: 0;
-    border-left: 1px solid var(--line);
-  }
-  .pa__toc a {
-    display: block;
-    margin-left: -1px;
-    padding: 0.4rem 0 0.4rem 1rem;
-    border-left: 1px solid transparent;
-    color: var(--ink-3);
-    font-size: var(--fs-sm);
-    line-height: 1.35;
-    text-decoration: none;
-    transition:
-      color 0.2s var(--ease),
-      border-color 0.2s var(--ease);
-  }
-  .pa__toc a:hover {
-    color: var(--ink);
-  }
-  .pa__toc a[aria-current='true'] {
-    border-left-color: var(--pink);
-    color: var(--ink);
-    font-weight: 500;
-  }
-  .pa__article {
-    grid-area: article;
-    min-width: 0;
-  }
-  .pa__aside {
-    grid-area: aside;
   }
   .pa__image {
     overflow: hidden;
@@ -348,7 +277,9 @@ const updated = post.updatedAt && shortDate(post.updatedAt) !== shortDate(post.p
   .pa__prose :global(h2.heading-style-h1) {
     font-size: clamp(1.625rem, 1.3rem + 1vw, 2.25rem);
   }
-  .pa__prose :global(figure) {
+  /* Pictures in the text step out to the wide column, as on the case studies */
+  .pa__prose > :global(figure) {
+    grid-column: wide;
     margin-block: 2em;
   }
   .pa__prose :global(figure img) {
@@ -399,16 +330,6 @@ const updated = post.updatedAt && shortDate(post.updatedAt) !== shortDate(post.p
     color: var(--ink);
   }
 
-  @media (max-width: 991px) {
-    .pa {
-      grid-template-columns: minmax(0, 1fr);
-      grid-template-areas: 'article';
-      gap: 0;
-    }
-    .pa__aside {
-      display: none;
-    }
-  }
   @media (max-width: 600px) {
     .pa-head__foot {
       align-items: flex-start;
@@ -419,30 +340,3 @@ const updated = post.updatedAt && shortDate(post.updatedAt) !== shortDate(post.p
     }
   }
 </style>
-
-<script>
-  // Highlight the section you're reading in "On this page" (same approach as the case studies).
-  const toc = document.querySelector<HTMLElement>('[data-pa-toc]');
-  if (toc) {
-    const links = new Map([...toc.querySelectorAll<HTMLAnchorElement>('a')].map((a) => [decodeURIComponent(a.hash.slice(1)), a]));
-    const heads = [...links.keys()].map((id) => document.getElementById(id)).filter((h): h is HTMLElement => !!h);
-    const set = (id: string) => links.forEach((a, k) => a.setAttribute('aria-current', String(k === id)));
-    const update = () => {
-      const line = window.innerHeight * 0.3;
-      let current = heads[0]?.id;
-      for (const h of heads) if (h.getBoundingClientRect().top <= line) current = h.id;
-      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) current = heads.at(-1)?.id ?? current;
-      if (current) set(current);
-    };
-    let raf = 0;
-    window.addEventListener(
-      'scroll',
-      () => {
-        cancelAnimationFrame(raf);
-        raf = requestAnimationFrame(update);
-      },
-      { passive: true },
-    );
-    update();
-  }
-</script>

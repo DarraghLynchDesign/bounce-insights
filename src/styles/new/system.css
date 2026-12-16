@@ -53,6 +53,8 @@
   --shadow-lg: 0 2px 4px rgba(17, 17, 16, 0.04), 0 28px 56px -16px rgba(17, 17, 16, 0.16);
   --ease: cubic-bezier(0.22, 0.7, 0.2, 1);
   --nav-h: 4.25rem;
+  --read: 42rem;          /* reading column: case studies, blog posts, guides */
+  --read-wide: 52rem;     /* pictures, quotes and embeds step out to this */
 }
 
 /* ---------------- Base ---------------- */
@@ -163,6 +165,18 @@ ul[role='list'], ol[role='list'] { list-style: none; padding: 0; }
 .n-link:hover { background-size: 100% 1px; }
 .n-link svg { width: 1em; height: 1em; transition: transform 0.25s var(--ease); }
 .n-link:hover svg { transform: translateX(3px); }
+
+/* ---------------- Reading column ---------------- */
+/* One centred column for text (case studies, blog posts, guides). Children sit in the text column;
+   .n-read__wide steps a picture, quote or embed out a little either side. */
+.n-read {
+  display: grid;
+  grid-template-columns: [wide-start] minmax(0, 1fr) [text-start] minmax(0, var(--read)) [text-end] minmax(0, 1fr) [wide-end];
+  max-width: var(--read-wide);
+  margin-inline: auto;
+}
+.n-read > * { grid-column: text; }
+.n-read > .n-read__wide { grid-column: wide; }
 
 /* ---------------- Eyebrows ---------------- */
 /* 1. Default: a quiet mono label in pink */
